@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "CI.Server.Plugins.Common": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:6652;http://localhost:6653"
+    }
+  }
+}

@@ -1,0 +1,2158 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.MRB</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.GetDatas(System.String,System.String,System.String,System.Int32,System.String,System.Int32,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            MRB报废查询
+            </summary>
+            <param name="condition"></param>
+            <param name="process"></param>
+            <param name="product"></param>
+            <param name="defect"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.AddData(CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN)">
+            <summary>
+            新增
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.CheckCpproval(CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL)">
+            <summary>
+            审批流程
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.UpdateData2(CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL)">
+            <summary>
+            更新  仅更新责任工序、责任工艺、缺陷名称
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.UpdateData(CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL)">
+            <summary>
+            更新
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.DeleteData(CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL)">
+            <summary>
+            删除
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.AddRedChong(CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG)">
+            <summary>
+            红冲
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.GetRedChong(System.Int64)">
+            <summary>
+            红冲记录查询
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.GetItemExt(System.String)">
+            <summary>
+            根据产品编码 查询EXT S U  方法
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.GetProcess(System.String)">
+            <summary>
+            查询工序
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.GetTechnology(System.Int64)">
+            <summary>
+            责任工艺
+            </summary>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.GetInfoByMo(System.String)">
+            <summary>
+            通过工单获取信息
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.MrbErpApi(CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN)">
+            <summary>
+            回写ERP系统
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.UploadImages(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            文件上传流
+            </summary>
+            <param name="formFile"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.ApplyController.SaveImages(System.Collections.Generic.List{CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE})">
+            <summary>
+            检验图片上传
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetProcesssEffectInfoByTag(System.Int32)">
+            <summary>
+            获取工序 缺陷信息
+            </summary>
+            <param name="tag">0 工序 1 缺陷</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetQmDefectReportByTimeRangsOrName(CI.Server.Plugins.QM.MRB.DTO.DefectReportQueryDTO)">
+            <summary>
+            报废报表 
+                按照月、周、天 
+                工序 工序名
+                缺陷 缺陷名
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetDateStringsInRange(System.DateTime,System.DateTime,System.String)">
+            <summary>
+            获取范围内的日期
+            </summary>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <param name="format"></param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentException"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetWeekStringsInRange(System.DateTime,System.DateTime,System.DayOfWeek)">
+            <summary>
+            获取时间范围内的所有周（格式：yyyy-ww）
+            </summary>
+            <param name="startDate">开始日期</param>
+            <param name="endDate">结束日期</param>
+            <param name="weekStart">一周的开始（默认周一）</param>
+            <returns>周字符串集合，格式：yyyy-ww</returns>
+            <exception cref="T:System.ArgumentException">开始日期不能晚于结束日期</exception>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetWeekStart(System.DateTime,System.DayOfWeek)">
+            <summary>
+            获取日期所在周的开始日期
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetWeekOfYear(System.DateTime,System.DayOfWeek)">
+            <summary>
+            获取日期所在的ISO周数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetYearForWeek(System.DateTime,System.DayOfWeek)">
+            <summary>
+            获取日期所在周的年份（处理跨年周）
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.ReportController.GetMonthStringsInRange(System.DateTime,System.DateTime,System.String)">
+            <summary>
+            获取时间范围内的所有年月（格式：yyyy-MM）
+            </summary>
+            <param name="startDate">开始日期</param>
+            <param name="endDate">结束日期</param>
+            <param name="format">日期格式（默认：yyyy-MM）</param>
+            <returns>年月字符串集合</returns>
+            <exception cref="T:System.ArgumentException">开始日期不能晚于结束日期</exception>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.SyncController.SYNC_TBL_QM_MRB_MODEL">
+            <summary>
+            创建表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MRB.Controllers.SyncController.softDeleteBatchAsync(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            聚合根用不了 所以直接使用这个实体
+            这样导致新增表必须写一次软删除
+            封装方式可以采用新的聚合实体在T里面加WHERE CLASS
+            </summary>
+            <param name="cids"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.DTO.DefectReportQueryDTO">
+            <summary>
+            缺陷报表查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportQueryDTO.QueryType">
+            <summary>
+            查询类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportQueryDTO.CProcess_Name">
+            <summary>
+            缺陷工序工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportQueryDTO.CScrap_Name">
+            <summary>
+            缺陷名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportQueryDTO.StartDate">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportQueryDTO.EndDate">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.DTO.QueryType">
+            <summary>
+            缺陷报表查询类型
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MRB.DTO.QueryType.Month">
+            <summary>
+            月
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MRB.DTO.QueryType.Week">
+            <summary>
+            周
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MRB.DTO.QueryType.Day">
+            <summary>
+            日
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MRB.DTO.QueryType.ProcessName">
+            <summary>
+            工序统计
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MRB.DTO.QueryType.DefectName">
+            <summary>
+            缺陷统计
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult">
+            <summary>
+            缺陷报表查询结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.DateTitle">
+            <summary>
+            标题 
+                时间
+                工序名
+                项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.ProcessTitle">
+            <summary>
+            报废工序名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.ProcessId">
+            <summary>
+            报废工序Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.ParentProcessId">
+            <summary>
+            父工序Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.Package_ProcessId">
+            <summary>
+            包装
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.DefectNameTitle">
+            <summary>
+            缺陷名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.Scrapped_Area">
+            <summary>
+            报废毛面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.Totle_Scrapped_Area">
+            <summary>
+            总报废面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.Output_Area">
+            <summary>
+            产出面积 = 工序过数记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.Output_Scrapped_Rate">
+            <summary>
+            产出报废率 = 工序报废面积 / （工序报废面积 + 产出面积）*100
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.Warehouse_Area">
+            <summary>
+            入库面积 = 包装工序过数记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.DTO.DefectReportResult.Scrapped_Rate">
+            <summary>
+            报废率 工序报废面积 / （工序报废面积 + 入库面积） *100
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.DTO.ProcessInfo">
+            <summary>
+            工序信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.DTO.EffectInfo">
+            <summary>
+            缺陷信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FlowCardOperation.ProductID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FlowCardOperation.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FlowCardOperation.Unit">
+            <summary>
+            单位（P=件）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FlowCardOperation.ProcessID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FlowCardOperation.DeleteReason">
+            <summary>
+            删除原因（如：流程卡作废）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FlowCardOperation.Operator">
+            <summary>
+            操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FlowCardOperation.OperationTime">
+            <summary>
+            操作时间（格式：yyyy-MM-dd HH:mm:ss）
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.FaSpliteLotDto">
+            <summary>
+            工单Info
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FaSpliteLotDto.CalculatedPnl">
+            <summary>
+            计算PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.FaSpliteLotDto.CalculatedPcs">
+            <summary>
+            计算PCS数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG">
+            <summary>
+            TBL_SFC_WIP_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CITEM_NO">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CITEM_NAME">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CITEM_SPEC">
+            <summary>
+            产品规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPRE_SCAN_DATETIME">
+            <summary>
+            前一个工序扫描时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPRE_PROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CIS_NG">
+            <summary>
+            是否维修
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CHOST_NAME">
+            <summary>
+            电脑名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CSCAN_DATE">
+            <summary>
+            扫描日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CWIP_ID">
+            <summary>
+            WIP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CBARCODE_CATEGORY">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPROCESS_ACTION_ID">
+            <summary>
+            上一工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CSCAN_TYPE">
+            <summary>
+            类型：1自动、2人工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPROD_TYPE">
+            <summary>
+            生产类型：1生产生产、2返工生产、3外发生产
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SFC.TBL_SFC_WIP_LOG.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.Models.SyncModels.SYNC_TBL_QM_MRB_MODEL">
+            <summary>
+            MRB报废明细 同步表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.Models.SyncModels.SYNC_TBL_QM_MRB_MODEL.IsDeleted">
+            !!框架部分字段无法修改 比如创建时间 修改时间 没办法修改 只能创建新字段
+             <summary>
+             软删除
+             1删除 0未删除
+             未使用 使用到CSTATE 里面存储字符串deleted
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_ONLINE.ProductID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_ONLINE.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_ONLINE.Wip">
+            <summary>
+            WIP数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_ONLINE.Unit">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_ONLINE.ProcessID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_ONLINE.ScrapUnit">
+            <summary>
+            报废数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_ONLINE.IsRework">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.ProductID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.PassType">
+            <summary>
+            过数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.OutQty">
+            <summary>
+            出板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.OutWip">
+            <summary>
+            出板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.OutUnit">
+            <summary>
+            出板单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.OutProcessID">
+            <summary>
+            出板工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.InQty">
+            <summary>
+            收板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.InWIP">
+            <summary>
+            收板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.InUnit">
+            <summary>
+            收板单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.InProcessID">
+            <summary>
+            收板工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.ScrapUnit">
+            <summary>
+            报废数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.ERP_WIP_PASS.IsRework">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_3RD_API_INTERACTION_LOG">
+            <summary>
+            接口日志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_3RD_API_INTERACTION_LOG.CAPI_URL">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_3RD_API_INTERACTION_LOG.CREQUEST_MESSAGE">
+            <summary>
+            请求报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_3RD_API_INTERACTION_LOG.CRESPONSE_MESSAGE">
+            <summary>
+            响应报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_3RD_API_INTERACTION_LOG.CPLUGIN_NAME">
+            <summary>
+            插件名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_3RD_API_INTERACTION_LOG.CCONTROLLER_NAME">
+            <summary>
+            controller名字
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER">
+            <summary>
+            TBL_BD_CUSTOMER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CUSTOMER_NO">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CUSTOMER_SHORT_NO">
+            <summary>
+            客户简码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CUSTOMER_SHORT">
+            <summary>
+            客户简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CADDRESS">
+            <summary>
+            客户地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CPHONE">
+            <summary>
+            联系电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CUSER">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CSOURCE_ID">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CUSTOMER_DESC">
+            <summary>
+            客户描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CBUSINESS_TYPE">
+            <summary>
+            商机类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CRECORD_DATE">
+            <summary>
+            商机登记日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CGROUP_COMPANY">
+            <summary>
+            集团公司
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CCUSTOMER_TYPE">
+            <summary>
+            客户分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CSALES_ID">
+            <summary>
+            销售人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CBUSINESS_STATUS">
+            <summary>
+            商机状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CINDUSTRY_ID">
+            <summary>
+            所属行业
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CPROVINCE_ID">
+            <summary>
+            所属省
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CCITY_ID">
+            <summary>
+            所属市
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CTEL">
+            <summary>
+            固定电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CFAX">
+            <summary>
+            传真
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CREGISTER_DATE">
+            <summary>
+            成立日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CREGISTERED_CAPITAL">
+            <summary>
+            注册资金（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CSTAFF_SIZE">
+            <summary>
+            人员规模（人）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CYEARLY_OUTPUT_VALUE">
+            <summary>
+            年产值（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CAUDIT_STATUS">
+            <summary>
+            审核状态(10:审核中,20:审核通过,30:审核未通过)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_CUSTOMER.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_PRODUCT_EXT.CPRODUCT_TYPE">
+            <summary>
+            产品类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_PRODUCT_EXT.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_PRODUCT_EXT.CPRO_PCS_AREA">
+            <summary>
+            产品面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_PRODUCT_EXT.CSALE_PCS_AREA">
+            <summary>
+            销售面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_BD_PRODUCT_EXT.CBOARD_TYPE">
+            <summary>
+            板型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_BD_SUPPLIER">
+            <summary>
+            TBL_BD_SUPPLIER
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_MI_LAYOUT">
+            <summary>
+            TBL_MI_LAYOUT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_MI_PROCESS_FLOW">
+            <summary>
+            MI工艺流程信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MI_PROCESS_FLOW.CFLOW_INDEX">
+            <summary>
+            步骤号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_MI_STRUCT">
+            <summary>
+            TBL_MI_STRUCT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CCUT_TYPE">
+            <summary>
+            切割类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            来源单号：配料单或生产批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CMO_LOT">
+            <summary>
+            流程卡号或LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CSEQ">
+            <summary>
+            批次顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CSTATUS">
+            <summary>
+            工单状态：来源数据字典SFC_MO_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型：10正常拆卡、11返工拆卡,14 FA拆卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CPLAN_QTY_PCS">
+            <summary>
+            计划PCS数=报废数+完工数+在线数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CSCRAP_QTY_PCS">
+            <summary>
+            报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.PLAN_CSCRAP_QTY_PCS">
+            <summary>
+            待报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.PLAN_CSCRAP_QTY_PNL">
+            <summary>
+            待报废PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.PLAN_CSCRAP_QTY_SET">
+            <summary>
+            待报废SET数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工入库数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID：ERP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CCUST_ORDER">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CEND_CUSTOMER">
+            <summary>
+            终端客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CUST_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT">
+            <summary>
+            缺陷代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CPROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CDEFECT_NO">
+            <summary>
+            缺陷代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CDEFECT_DET">
+            <summary>
+            缺陷明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CDEFECT_DIGITALNO">
+            <summary>
+            缺陷数字代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CDEFECT_ENGLISHNO">
+            <summary>
+            缺陷英文代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CDEFECT_NAME">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CDEFECT_DESC">
+            <summary>
+            缺陷描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CIS_KEY_DEFECT">
+            <summary>
+            是否重点确定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CIS_SCRAP">
+            <summary>
+            是否报废统计
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_DEFECT.CIS_FQC">
+            <summary>
+            是否FQC检验项
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL" -->
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CMRB_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CAPPROVAL_NODE">
+            <summary>
+            审批节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CAPPROVAL_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CAPPROVAL_TIME">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CAPPROVAL_RESULT">
+            <summary>
+            审批结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CAPPROVAL_DESC">
+            <summary>
+            审批描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CAPPROVAL_NAME">
+            <summary>
+            审批职位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_APPROVAL.CAPPROVAL_TYPE">
+            <summary>
+            审批部门
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL">
+            <summary>
+            MRB报废明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CMAIN_ID">
+            <summary>
+            报废主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CRESPONSIBLE_PROCESS_ID">
+            <summary>
+            责任工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CPARENT_PROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSCRAP_TYPE">
+            <summary>
+            报废类别：内部、外部
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CDEFECT_ID">
+            <summary>
+            缺陷
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSCRAP_QTY_PNL">
+            <summary>
+            报废数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSCRAP_QTY_SET">
+            <summary>
+            报废数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSCRAP_QTY_UNIT">
+            <summary>
+            报废数量UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSCRAP_UNIT">
+            <summary>
+            报废单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSCRAP_GROSS_AREA">
+            <summary>
+            报废毛面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSCRAP_GROSS_NET_AREAS">
+            <summary>
+            报废净面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CPROCESS_CYCLE">
+            <summary>
+            报废责任工序周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CIS_RED_CHONG">
+            <summary>
+            是否红冲
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CRED_CHONG_QTY_PNL">
+            <summary>
+            红冲数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CRED_CHONG_QTY_SET">
+            <summary>
+            红冲数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CRED_CHONG_QTY_UNIT">
+            <summary>
+            红冲数量UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CIS_REWORK">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CIS_OUTGOING">
+            <summary>
+            是否外发
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CIS_OUTSOURCING">
+            <summary>
+            是否外协
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CIS_MATERIAL">
+            <summary>
+            是否材料质量报废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CIS_MATERIAL_SUPPLIER">
+            <summary>
+            材料供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CIS_OUTSOURCING_SUPPLIER">
+            <summary>
+            外协厂商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CSTATUS">
+            <summary>
+            状态：1未红冲、2已红冲、3已取消
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_DETAIL.CQR_CODE">
+            <summary>
+            二维码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE.CMRB_ID">
+            <summary>
+            报废ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE.CMRB_DETAIL_ID">
+            <summary>
+            报废明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE.CFILE_PATH">
+            <summary>
+            附件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE.CFILE_NAME">
+            <summary>
+            附件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE.CTYPE">
+            <summary>
+            类型 78 = IPC文件列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FILE.CDESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FLOW">
+            <summary>
+            TBL_QM_MRB_FLOW
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FLOW.CPROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FLOW.CAPPROVAL_TYPE">
+            <summary>
+            审批部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FLOW.CAPPROVAL_NODE">
+            <summary>
+            审批职位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FLOW.CAPPROVAL_NAME">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_FLOW.CLASS">
+            <summary>
+            审批等级 1 2 3
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN">
+            <summary>
+            MRB报废主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSCRAP_NO">
+            <summary>
+            报废单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSCRAP_DATE">
+            <summary>
+            报废时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSCRAP_USER">
+            <summary>
+            报废人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSCRAP_PROCESS_ID">
+            <summary>
+            报废工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CPROCESS_SEQ">
+            <summary>
+            报废时，作业单所在步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CCUSTOMER_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CITEM_ID">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CORDER_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSTATUS">
+            <summary>
+            状态：1待审批、2审批中 3 已报废 4重新提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSCRAP_TYPE">
+            <summary>
+            报废类型：1生产报废,2盘点报废,3成品报废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CPPROVAL">
+            <summary>
+            当前审批节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSPLICING">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CBATCH_CODE">
+            <summary>
+            批量管控号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CORDER_QTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CBOARD_LEVEL">
+            <summary>
+            产品层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CLAYER">
+            <summary>
+            层次：内层、外层
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CPRODUCTION_TYPE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CPRODUCT_TYPE">
+            <summary>
+            产品类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CBOARD_TYPE">
+            <summary>
+            板型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSCRAP_NET_AREA">
+            <summary>
+            报废净面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CSCRAP_AREA">
+            <summary>
+            报废毛面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MAIN.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL">
+            <summary>
+            这个类需要尽可能保持稳定 涉及到了同步任务 如果此处修改需要去重新执行同步 或者加上忽略字段 但是数据仓库就无法获取这个新增的字段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CSCRAP_NO">
+            <summary>
+            报废单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CSCRAP_DATE">
+            <summary>
+            报废时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CSCRAP_USER">
+            <summary>
+            报废人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CSCRAP_PROCESS_ID">
+            <summary>
+            报废工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CCUSTOMER_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CITEM_ID">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CORDER_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CSPLICING">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CBATCH_CODE">
+            <summary>
+            批量管控号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CORDER_QTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CBOARD_LEVEL">
+            <summary>
+            板层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CLAYER">
+            <summary>
+            层次：内层、外层
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CPRODUCTION_TYPE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CPRODUCT_TYPE">
+            <summary>
+            产品类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CSCRAP_AREA">
+            <summary>
+            报废毛面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CSCRAP_NET_AREA">
+            <summary>
+            报废净面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_MODEL.CBOARD_TYPE">
+            <summary>
+            板型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG">
+            <summary>
+            MRB报废红冲
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CMRB_DETAIL_ID">
+            <summary>
+            报废明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CRED_CHONG_UNIT">
+            <summary>
+            红冲单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CRED_CHONG_QTY_PNL">
+            <summary>
+            红冲数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CRED_CHONG_QTY_SET">
+            <summary>
+            红冲数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CRED_CHONG_QTY_UNIT">
+            <summary>
+            红冲数量UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CRED_CHONG_ITEM_ID">
+            <summary>
+            红冲型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CRED_CHONG_PROCESS_ID">
+            <summary>
+            红冲工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CRED_CHONG_PARENT_PROCESS_ID">
+            <summary>
+            红冲工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CSTATUS">
+            <summary>
+            状态：1待报废、2已报废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_MRB_RED_CHONG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_QM_UNQUALIFIED_FLOW">
+            <summary>
+            不合格品审批流程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_UNQUALIFIED_FLOW.CPROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_TYPE">
+            <summary>
+            审批部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_NODE">
+            <summary>
+            审批职位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_NAME">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_UNQUALIFIED_FLOW.CLASS">
+            <summary>
+            审批等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_NAMES">
+            <summary>
+            批量选择审批人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CIS_PRINT">
+            <summary>
+            是否打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH">
+            <summary>
+            TBL_UD_EMOBILE_PUSH
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CCLASS">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CUSER_CODE">
+            <summary>
+            用户账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CUSER_NAME">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CLOT_NO">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CMSG">
+            <summary>
+            推送消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CIS_PUSH">
+            <summary>
+            是否推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CNEED_LOCK">
+            <summary>
+            (备用字段)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CTYPE_CODE">
+            <summary>
+            类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CTYPE_NAME">
+            <summary>
+            类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CLINK_ID">
+            <summary>
+            链接ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CPUSH_USERS">
+            <summary>
+            推送用户，多个用户使用英文分号分开
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_UD_EMOBILE_PUSH.CSOURCE_NAME">
+            <summary>
+            数据来源名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,750 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.Common</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.Common.CodeBuildHelper">
+            <summary>
+            编码规则生成帮助类
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.CodeBuildHelper.BuildCodeAsync(CI.Server.Plugins.Common.CodeBuildModel)">
+            <summary>
+            编码生成器
+            </summary>
+            <param name="postData">编码生成参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.CodeBuildHelper.GetCodeByRuleIdAsync(CI.Server.Plugins.Common.CodeBuildModel)">
+            <summary>
+            根据规则ID获取编码
+            </summary>
+            <param name="postData">编码生成参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.CodeBuildHelper.GetCodeFromApiAsync(CI.Server.Plugins.Common.CodeBuildModel,System.String)">
+            <summary>
+            调用API获取编码
+            </summary>
+            <param name="postData">编码生成参数</param>
+            <param name="apiEndpoint">API节点</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Common.CommonDomain.#ctor(SqlSugar.SqlSugarClient)">
+            <summary>
+            
+            </summary>
+            <param name="db">DBProvider.MainDB</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Common.CommonDomain.GetUserInfo(System.String)">
+            <summary>
+            获取用户信息
+            </summary>
+            <param name="userNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Common.CommonDomain.GetDictionaryList(System.String)">
+            <summary>
+            获取字典
+            </summary>
+            <param name="parent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Common.CommonDomain.GetDeptList">
+            <summary>
+            获取部门
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Common.DataSyncHelper">
+            <summary>
+            数据同步类
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.DataSyncHelper.PushData(System.Object,SqlSugar.ISqlSugarClient,System.String,System.Func{System.String,System.String,System.Threading.Tasks.Task{CI.Server.Infrastructure.Dto.WebApiResponse{CI.Server.Infrastructure.FunctionResult}}})">
+            <summary>
+            推送数据
+            </summary>
+            <param name="data">数据</param>
+            <param name="db">数据库实例</param>
+            <param name="path">接口路径</param>
+            <param name="ApiDataCall">http请求回调</param>
+            <returns>返回数据推送结果</returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Common.DbTypeHelper">
+            <summary>
+            数据库辅助类
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.DbTypeHelper.GetDB(System.String,System.String,System.Int32,System.String,System.String,System.String)">
+            <summary>
+            获取数据源连接的数据库
+            </summary>
+            <param name="typeCode">数据库类型</param>
+            <param name="ip">数据库IP</param>
+            <param name="port">数据库端口号</param>
+            <param name="dbName">数据库名称</param>
+            <param name="userName">数据库账号</param>
+            <param name="password">数据库密码</param>
+            <returns>返回数据源连接的数据库</returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Common.ExcelHelper">
+            <summary>
+            Excel辅助类
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.TemplateToExcel(CI.Server.Plugins.Common.ExportModel)">
+            <summary>
+            模板导出
+            </summary>
+            <param name="model">导出配置</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.ExportToPDF(System.IO.Stream)">
+            <summary>
+            导出PDF
+            </summary>
+            <param name="fileStream">文件流</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.ExportToFile``1(System.Collections.Generic.List{``0},System.Collections.Generic.Dictionary{System.Int32,System.Int32})">
+            <summary>
+            导出文件
+            </summary>
+            <param name="list">导出数据</param>
+            <param name="columnWidth">列宽</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.XlsToXlsx(System.IO.Stream)">
+            <summary>
+            XLS文件转XLSX文件
+            </summary>
+            <param name="fileStream">XLS文件流</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.XlsxToXls(System.IO.Stream)">
+            <summary>
+            XLSX文件转XLS文件
+            </summary>
+            <param name="fileStream">XLS文件流</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.SetCellValue(NPOI.SS.UserModel.ISheet,System.Int32,System.Int32,System.Object)">
+            <summary>
+            设置单元格值
+            </summary>
+            <param name="sheet">Sheet实例</param>
+            <param name="rowNum">行号</param>
+            <param name="cellNum">列号</param>
+            <param name="value">值</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.CreatePicture(NPOI.SS.UserModel.IWorkbook,NPOI.SS.UserModel.ISheet,System.Byte[],CI.Server.Plugins.Common.ImageCellModel)">
+            <summary>
+            插入图片
+            </summary>
+            <param name="workbook">工作簿</param>
+            <param name="sheet">工作表</param>
+            <param name="pictureData">图片流</param>
+            <param name="cell">指定插入的单元格</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.ExcelHelper.CharToInt(System.String,System.Int32@,System.Int32@)">
+            <summary>
+            字符转数字
+            </summary>
+            <param name="cell">单元格字符串</param>
+            <param name="rowIndex">行</param>
+            <param name="colIndex">列</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.ZipCompress(System.Collections.Generic.List{System.String},System.String,System.Int32)">
+            <summary>
+            Zip文件压缩
+            ZipOutputStream：相当于一个压缩包；
+            ZipEntry：相当于压缩包里的一个文件；
+            以上两个类是SharpZipLib的主类。
+            </summary>
+            <param name="sourceFileLists"></param>
+            <param name="descFile">压缩文件保存的目录</param>
+            <param name="compression">压缩级别</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.ZipDeCompress(System.String,System.String)">
+            <summary>
+            unZip文件解压缩
+            </summary>
+            <param name="sourceFile">要解压的文件</param>
+            <param name="path">要解压到的目录</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.ZipCompress(System.String)">
+            <summary>
+            字符串压缩
+            </summary>
+            <param name="text">待压缩的字符串</param>
+            <returns>已压缩的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.ZipDeCompress(System.String)">
+            <summary>
+            字符串解压
+            </summary>
+            <param name="text">待解压的字符串</param>
+            <returns>已解压的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.ZipCompress(System.Byte[],System.Boolean)">
+            <summary>
+            字节数组压缩
+            </summary>
+            <param name="data">待压缩的字节数组</param>
+            <param name="isClearData">压缩完成后，是否清除待压缩字节数组里面的内容</param>
+            <returns>已压缩的字节数组</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.ZipDeCompress(System.Byte[],System.Boolean)">
+            <summary>
+            字节数组解压缩
+            </summary>
+            <param name="data">待解压缩的字节数组</param>
+            <param name="isClearData">解压缩完成后，是否清除待解压缩字节数组里面的内容</param>
+            <returns>已解压的字节数组</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.GZipCompress(System.String)">
+            <summary>
+            压缩字符串
+            </summary>
+            <param name="text">待压缩的字符串组</param>
+            <returns>已压缩的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.GZipDeCompress(System.String)">
+            <summary>
+            解压缩字符串
+            </summary>
+            <param name="text">待解压缩的字符串</param>
+            <returns>已解压缩的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.GZipCompress(System.Byte[],System.Boolean)">
+            <summary>
+            压缩字节数组
+            </summary>
+            <param name="data">待压缩的字节数组</param>
+            <param name="isClearData">压缩完成后，是否清除待压缩字节数组里面的内容</param>
+            <returns>已压缩的字节数组</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.GZipDeCompress(System.Byte[],System.Boolean)">
+            <summary>
+            解压缩字节数组
+            </summary>
+            <param name="data">待解压缩的字节数组</param>
+            <param name="isClearData">解压缩完成后，是否清除待解压缩字节数组里面的内容</param>
+            <returns>已解压的字节数组</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.TarCompress(System.String)">
+            <summary>
+            压缩字符串
+            </summary>
+            <param name="text">待压缩的字符串组</param>
+            <returns>已压缩的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.TarDeCompress(System.String)">
+            <summary>
+            解压缩字符串
+            </summary>
+            <param name="text">待解压缩的字符串</param>
+            <returns>已解压的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.TarCompress(System.Byte[],System.Boolean)">
+            <summary>
+            压缩字节数组
+            </summary>
+            <param name="data">待压缩的字节数组</param>
+            <param name="isClearData">压缩完成后，是否清除待压缩字节数组里面的内容</param>
+            <returns>已压缩的字节数组</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.TarDeCompress(System.Byte[],System.Boolean)">
+            <summary>
+            解压缩字节数组
+            </summary>
+            <param name="data">待解压缩的字节数组</param>
+            <param name="isClearData">解压缩完成后，是否清除待解压缩字节数组里面的内容</param>
+            <returns>已解压的字节数组</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.BZipCompress(System.String)">
+            <summary>
+            压缩字符串
+            </summary>
+            <param name="text">待压缩的字符串组</param>
+            <returns>已压缩的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.BZipDeCompress(System.String)">
+            <summary>
+            解压缩字符串
+            </summary>
+            <param name="text">待解压缩的字符串</param>
+            <returns>已解压的字符串</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.BZipCompress(System.Byte[],System.Boolean)">
+            <summary>
+            压缩字节数组
+            </summary>
+            <param name="data">待压缩的字节数组</param>
+            <param name="isClearData">压缩完成后，是否清除待压缩字节数组里面的内容</param>
+            <returns>已压缩的字节数组</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.GZIPHelper.BZipDeCompress(System.Byte[],System.Boolean)">
+            <summary>
+            解压缩字节数组
+            </summary>
+            <param name="data">待解压缩的字节数组</param>
+            <param name="isClearData">解压缩完成后，是否清除待解压缩字节数组里面的内容</param>
+            <returns>已解压的字节数组</returns>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.CodeBuildModel.RuleCode">
+            <summary>
+            编码规则编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.CodeBuildModel.RuleID">
+            <summary>
+            编码规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.CodeBuildModel.DicParam">
+            <summary>
+            编码规则参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.CodeBuildModel.Qty">
+            <summary>
+            生成编码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.CodeBuildModel.IsUpdate">
+            <summary>
+            是否更新数据库
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Common.Dto.PrimaryKeyDto">
+            <summary>
+            主键Dto
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Dto.PrimaryKeyDto.CID">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.SheetModel.ListModel">
+            <summary>
+            列表模式(0:保留空行,1:删除空行,2:逐行递增)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.SheetModel.IsPage">
+            <summary>
+            是否分页
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Common.EnterpriseDatasourceUtil">
+            <summary>
+            企业数据源辅助类
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.Common.EnterpriseDatasourceUtil.MainBusiness">
+            <summary>
+            主业务
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.Common.EnterpriseDatasourceUtil.ReportBusiness">
+            <summary>
+            报告业务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.CloneBase.CloneTo``1">
+            <summary>
+            类型转换（仅支持浅拷贝）
+            </summary>
+            <typeparam name="Out"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.CloneBase.CloneToWithOutBase``1">
+            <summary>
+            类型转换，忽略ModelBase基类的属性赋值（仅支持浅拷贝）
+            </summary>
+            <typeparam name="Out"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.CloneBase.SetValueTo``1(``0)">
+            <summary>
+            同名属性赋值给B（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <param name="obj">赋值的对象</param>
+            <param name="ret">被赋值的对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.CloneBase.SetValueToWithOutBase``1(``0)">
+            <summary>
+            同名属性赋值给B，忽略ModelBase基类的属性赋值（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <param name="obj">赋值的对象</param>
+            <param name="ret">被赋值的对象</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Common.Model.Entitys.EntityBase">
+            <summary>
+            重写实体类基类，用于给框架基类加特性用于数据库表的自动生成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CID">
+            <summary>
+            主键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CDATETIME_CREATED">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CUSER_MODIFIED">
+            <summary>
+            修改人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CDATETIME_MODIFIED">
+            <summary>
+            修改时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CSTATE">
+            <summary>
+            状态A/D
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CINSTANCE_ID">
+            <summary>
+            实例ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CROWREMARK">
+            <summary>
+            行备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CENTERPRISE_CODE">
+            <summary>
+            企业编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CORG_CODE">
+            <summary>
+            组织编码
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CloneTo``1">
+            <summary>
+            类型转换（仅支持浅拷贝）
+            </summary>
+            <typeparam name="Out"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.Entitys.EntityBase.CloneToWithOutBase``1">
+            <summary>
+            类型转换，忽略ModelBase基类的属性赋值（仅支持浅拷贝）
+            </summary>
+            <typeparam name="Out"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.Entitys.EntityBase.SetValueTo``1(``0)">
+            <summary>
+            同名属性赋值给B（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <param name="obj">赋值的对象</param>
+            <param name="ret">被赋值的对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.Entitys.EntityBase.SetValueToWithOutBase``1(``0)">
+            <summary>
+            同名属性赋值给B，忽略ModelBase基类的属性赋值（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <param name="obj">赋值的对象</param>
+            <param name="ret">被赋值的对象</param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.FunctionResultT`1.Content">
+            <summary>
+            返回的文本
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.FunctionResultT`1.AddContent(System.String)">
+            <summary>
+            多文本内容可以用这个方法添加，最后会用逗号拼接成一个字符串
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.FunctionResultT`1.OK(System.String)">
+            <summary>
+            成功
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.FunctionResultT`1.OK(System.Collections.Generic.List{System.String})">
+            <summary>
+            成功
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.FunctionResultT`1.Fail(System.String)">
+            <summary>
+            失败
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Model.FunctionResultT`1.Fail(System.Collections.Generic.List{System.String})">
+            <summary>
+            失败
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.RequestUserInfo.CID">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.RequestUserInfo.Code">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.RequestUserInfo.Name">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.RequestUserInfo.View">
+            <summary>
+            账号|名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.RequestUserInfo.EnterpriseId">
+            <summary>
+            企业ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Common.Model.RequestUserInfo.OrgId">
+            <summary>
+            组织ID
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.CacheHelper.Get``1(System.String)">
+            <summary>
+            获取缓存
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.CacheHelper.Get(System.String)">
+            <summary>
+            获取缓存
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.CacheHelper.Set``1(System.String,``0,System.Int32)">
+            <summary>
+            设置缓存
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="key"></param>
+            <param name="value"></param>
+            <param name="timeoutSecond"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.CacheHelper.Set(System.String,System.String,System.Int32)">
+            <summary>
+            设置缓存
+            </summary>
+            <param name="key"></param>
+            <param name="value"></param>
+            <param name="timeoutSecond"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.CacheHelper.Del(System.String)">
+            <summary>
+            删除缓存
+            </summary>
+            <param name="key"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.CacheHelper.Clear(System.String)">
+            <summary>
+            清除指定匹配的缓存
+            </summary>
+            <param name="keyPartiton"></param>
+        </member>
+        <member name="F:CI.Server.Plugins.Common.Utils.FileHelper.RootPath">
+            <summary>
+            当前程序所在磁盘根目录 + WebApiLog，如 E:\WebApiLog
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.FileHelper.SaveFile(System.String,System.String,Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            保存文件
+            </summary>
+            <param name="filePath">相对路径，并且以"\"结尾</param>
+            <param name="fileName">文件名，包含后缀</param>
+            <param name="formFile"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.GetCronExecutedTimes(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            获取cron表达式执行时间
+            </summary>
+            <param name="cronstr">cron表达式</param>
+            <param name="stime">执行时间范围开始UTC时间</param>
+            <param name="etime">执行时间范围结束UTC时间</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.GetCronExecutedTimes(System.String,System.Nullable{System.DateTime},System.Int32)">
+            <summary>
+            获取cron表达式执行时间
+            </summary>
+            <param name="cronstr">cron表达式</param>
+            <param name="time">执行时间范围开始UTC时间</param>
+            <param name="count">返回数量</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.ShiftNo(System.DateTime)">
+            <summary>
+            获取班次
+            </summary>
+            <param name="time"></param>
+            <returns>A:白班，B:晚班</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.ShiftDate(System.DateTime)">
+            <summary>
+            获取班次归属日期
+            </summary>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.GetDefaultValue(SqlSugar.SqlSugarClient,System.String)">
+            <summary>
+            获取默认值
+            </summary>
+            <param name="db"></param>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.GetEnumDic(System.Type)">
+            <summary>
+            枚举转换成字典
+            </summary>
+            <param name="enums"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.IsNumb(System.String)">
+            <summary>
+            判断字符串是不是数字
+            </summary>
+            <param name="numbstr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.CloneTo``2(``0)">
+            <summary>
+            类型转换（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.CloneToWithOutBase``2(``0)">
+            <summary>
+            类型转换，忽略ModelBase基类的属性赋值（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.SetValueTo``2(``0,``1)">
+            <summary>
+            同名属性赋值给B（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <param name="thisin">赋值的对象</param>
+            <param name="ret">被赋值的对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.Utils.SetValueToWithOutBase``2(``0,``1)">
+            <summary>
+            同名属性赋值给B，忽略ModelBase基类的属性赋值（仅支持浅拷贝）
+            </summary>
+            <typeparam name="In"></typeparam>
+            <typeparam name="Out"></typeparam>
+            <param name="obj">赋值的对象</param>
+            <param name="ret">被赋值的对象</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Common.Utils.WebApiLogger">
+            <summary>
+            WebApi 调用日志：当前项目磁盘根目录\WebApiLog\yyyy-MM-dd\Controller名\HH.txt
+            每行格式：时间：接口名称传入数据
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.Common.Utils.WebApiLogger.RootPath">
+            <summary>
+            当前程序所在磁盘根目录 + WebApiLog，如 E:\WebApiLog
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Common.Utils.WebApiLogger.Write(System.String,System.String,System.Object)">
+            <summary>
+            写入接口调用日志
+            </summary>
+            <param name="controllerName">控制器名称，如 ERPController</param>
+            <param name="actionName">接口名称</param>
+            <param name="inputData">传入参数</param>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_SYS_USER">
+            <summary>
+            用户信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_SYS_USER.CUSER_NAME">
+            <summary>
+            用户账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_SYS_USER.CDISPLAY_NAME">
+            <summary>
+            用户姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_SYS_USER.CIS_DEPT_MANAGER">
+            <summary>
+            是否部门负责人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_SYS_USER_ORG_MAP">
+            <summary>
+            用户组织关系
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_SYS_USER_ORG_MAP.CUSER_ID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_SYS_USER_ORG_MAP.CORG_ID">
+            <summary>
+            组织ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_SYS_USER_ORG_MAP.CIS_DEFAULT">
+            <summary>
+            是否默认组织
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_SYS_USER_ORG_MAP.CIS_DEPT_MANAGER">
+            <summary>
+            是否部门负责人
+            </summary>
+        </member>
+    </members>
+</doc>

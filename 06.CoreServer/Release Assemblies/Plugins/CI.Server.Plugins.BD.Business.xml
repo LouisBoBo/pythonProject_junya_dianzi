@@ -1,0 +1,1286 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.BD.Business</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.BD.Business.Controllers.AssemblyController">
+            <summary>
+            业务原子
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.AssemblyController.GetAssemblyByGroup(System.String,System.String)">
+            <summary>
+            通过分组获取原子
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.AssemblyController.GetAssemblyGroups">
+            <summary>
+            获取原子分组
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.AssemblyController.UpdateAssemblyParam(System.Collections.Generic.List{CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM})">
+            <summary>
+            更新原子参数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Controllers.AssemblyGroupController">
+            <summary>
+            原子分组
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.AssemblyGroupController.Import(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            导入原子分组
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.AssemblyGroupController.Export(CI.Server.Plugins.BD.Business.DTO.ExportParameter)">
+            <summary>
+            导出原子分组
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController">
+            <summary>
+            业务策略原子
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.GetAssemblyParam(System.Int64)">
+            <summary>
+            获取当前选中策略原子中的参数集合
+            </summary>
+            <param name="CID">策略原子ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.SetAssemblyParamValue(CI.Server.Plugins.BD.Business.DTO.AssemblyParamRequest)">
+            <summary>
+            更新策略原子参数
+            </summary>
+            <param name="model">策略原子参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.SetAssemblyParamValues(CI.Server.Plugins.BD.Business.DTO.SetAssemblyRequest)">
+            <summary>
+            批量更新策略原子参数
+            </summary>
+            <param name="model">策略原子参数列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.GetAllAssemblyParam">
+            <summary>
+            获取所有原子参数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.GetAssemblyParamByID(System.Int64)">
+            <summary>
+            根据原子ID获取原子参数集
+            </summary>
+            <param name="CID">原子ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.AddStrategyAssemblyParam(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM)">
+            <summary>
+            添加策略原子参数
+            </summary>
+            <param name="model">策略原子参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.DeleteAssemblyParam(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM)">
+            <summary>
+            删除单个策略原子参数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.DeleteAssemblyParamByID(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM)">
+            <summary>
+            删除选中策略原子的参数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.CopyStrategy(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY)">
+            <summary>
+            复制
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.GetFlowStepLog(System.String,System.String)">
+            <summary>
+            获取当前策略的流程图
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyAssemblyController.ForEachAssemblyAsync(System.Collections.Generic.List{CI.Server.Plugins.BD.Business.DTO.StrategyAssemblyDTO},System.Collections.Generic.Dictionary{System.Int64,CI.Server.Plugins.BD.Business.DTO.StrategyAssemblyDTO})">
+            <summary>
+            递归获取流程树
+            </summary>
+            <param name="assemblys">当前原子集</param>
+            <param name="allAssemblys">所有原子集</param>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Controllers.StrategyController">
+            <summary>
+            业务策略
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyController.GetStrategyAssembly(System.Int64)">
+            <summary>
+            获取当前选中策略中的所有原子
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyController.GetFlowStep(System.Collections.Generic.List{CI.Server.Plugins.BD.Business.DTO.StrategyAssemblyDTO})">
+            <summary>
+            获取当前策略的流程图
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyController.ForEachAssemblyAsync(System.Collections.Generic.List{CI.Server.Plugins.BD.Business.DTO.StrategyAssemblyDTO},System.Collections.Generic.Dictionary{System.Int64,CI.Server.Plugins.BD.Business.DTO.StrategyAssemblyDTO})">
+            <summary>
+            递归获取流程树
+            </summary>
+            <param name="assemblys">当前原子集</param>
+            <param name="allAssemblys">所有原子集</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyController.Import(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            导入业务策略
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyController.Export(CI.Server.Plugins.BD.Business.DTO.ExportParameter)">
+            <summary>
+            导出业务策略
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController">
+            <summary>
+            策略规则配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetList(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            分页获取策略规则配置列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetDetails(System.Int64,System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            分页获取策略规则配置列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetByID(System.Int64)">
+            <summary>
+            根据策略规则ID获取规则
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.Add(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE)">
+            <summary>
+            添加策略规则配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetBinding(System.Int64)">
+            <summary>
+            获取策略规则绑定
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.UpdateBinding(CI.Server.Plugins.BD.Business.DTO.BindingParameter)">
+            <summary>
+            更新策略规则绑定
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.Update(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE)">
+            <summary>
+            更新策略规则配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.UpdateStatus(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE)">
+            <summary>
+            更新策略规则配置状态
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.Delete(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE)">
+            <summary>
+            删除策略规则配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetProcessList(System.String,System.Nullable{System.Int64})">
+            <summary>
+            获取工序列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetEquipmentList(System.Nullable{System.Int64},System.Nullable{System.Int64},System.String)">
+            <summary>
+            获取设备列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetItemTypeList(System.Nullable{System.Int64})">
+            <summary>
+            获取产品类型列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetItemList(System.Nullable{System.Int64},System.String,System.String)">
+            <summary>
+            获取产品列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetCustomerList(System.Nullable{System.Int64},System.String)">
+            <summary>
+            获取客户列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.GetProcessAction(System.Nullable{System.Int32})">
+            <summary>
+            获取工序操作
+            </summary>
+            <param name="type">类型(0:操作,1:自动)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.CreateTask(CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE)">
+            <summary>
+            创建任务
+            </summary>
+            <param name="model">策略规则</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.Import(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            导入策略规则配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.Export(CI.Server.Plugins.BD.Business.DTO.ExportParameter)">
+            <summary>
+            导出策略规则配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.TemplateFile">
+            <summary>
+            下载模板文件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Controllers.StrategyRuleController.TableToExcel(System.Data.DataTable,System.String)">
+            <summary>
+            Datable导出成Excel
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.AssemblyParamRequest">
+            <summary>
+            策略原子参数
+            </summary>
+            <param name="CID">原子参数ID</param>
+            <param name="CVALUE">原子参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.DTO.AssemblyParamRequest.#ctor(System.Int64,System.String)">
+            <summary>
+            策略原子参数
+            </summary>
+            <param name="CID">原子参数ID</param>
+            <param name="CVALUE">原子参数</param>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyParamRequest.CID">
+            <summary>原子参数ID</summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyParamRequest.CVALUE">
+            <summary>原子参数</summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest">
+            <summary>
+            策略原子
+            </summary>
+            <param name="CID">策略原子ID</param>
+            <param name="CSTRATEGY_ID">策略ID</param>
+            <param name="CRELATION">关系</param>
+            <param name="CPRE_ASSEMBLY">前置原子</param>
+            <param name="CNEXT_ASSEMBLY">后置原子</param>
+            <param name="CEXPRESSION">分支表达式</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest.#ctor(System.Int64,System.Int64,System.Int32,System.Collections.Generic.List{System.Int64},System.Collections.Generic.List{System.Int64},System.String)">
+            <summary>
+            策略原子
+            </summary>
+            <param name="CID">策略原子ID</param>
+            <param name="CSTRATEGY_ID">策略ID</param>
+            <param name="CRELATION">关系</param>
+            <param name="CPRE_ASSEMBLY">前置原子</param>
+            <param name="CNEXT_ASSEMBLY">后置原子</param>
+            <param name="CEXPRESSION">分支表达式</param>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest.CID">
+            <summary>策略原子ID</summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest.CSTRATEGY_ID">
+            <summary>策略ID</summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest.CRELATION">
+            <summary>关系</summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest.CPRE_ASSEMBLY">
+            <summary>前置原子</summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest.CNEXT_ASSEMBLY">
+            <summary>后置原子</summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.AssemblyRequest.CEXPRESSION">
+            <summary>分支表达式</summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.SetAssemblyRequest">
+            <summary>
+            保存策略原子和参数
+            </summary>
+            <param name="Assemblys">策略原子集合</param>
+            <param name="Params">原子参数集合</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.DTO.SetAssemblyRequest.#ctor(System.Collections.Generic.List{CI.Server.Plugins.BD.Business.DTO.AssemblyRequest},System.Collections.Generic.List{CI.Server.Plugins.BD.Business.DTO.AssemblyParamRequest})">
+            <summary>
+            保存策略原子和参数
+            </summary>
+            <param name="Assemblys">策略原子集合</param>
+            <param name="Params">原子参数集合</param>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.SetAssemblyRequest.Assemblys">
+            <summary>策略原子集合</summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.SetAssemblyRequest.Params">
+            <summary>原子参数集合</summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.ExecutorLogTypeEnum">
+            <summary>
+            日志类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.ExecutorTypeEnum">
+            <summary>
+            执行类型(单个原子/策略原子/策略规则)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ExportParameter.Ids">
+            <summary>
+            ID列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation">
+            <summary>
+            策略规则操作类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation.COPERATION_ID">
+            <summary>
+            操作类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation.COPERATION_NAME">
+            <summary>
+            操作类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation.CSTRATEGY_ID">
+            <summary>
+            策略ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation.CSTRATEGY_CODE">
+            <summary>
+            策略编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation.CSTRATEGY_NAME">
+            <summary>
+            策略名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyOperation.CASSEMBLYS">
+            <summary>
+            原子集合
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly">
+            <summary>
+            策略规则操作原子
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CID">
+            <summary>
+            策略原子ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CASSEMBLY_TYPE">
+            <summary>
+            原子类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CASSEMBLY_TYPE_NAME">
+            <summary>
+            原子类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CASSEMBLY_ID">
+            <summary>
+            原子ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CSHORT_CODE">
+            <summary>
+            原子简码(唯一标识)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CASSEMBLY_CODE">
+            <summary>
+            原子编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CASSEMBLY_NAME">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CASSEMBLY_FILE_NAME">
+            <summary>
+            原子文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CPARAMS">
+            <summary>
+            参数集合
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CRELATION">
+            <summary>
+            关系(0:无,1:且,2:或)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CPRE_ASSEMBLY">
+            <summary>
+            前置原子
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CNEXT_ASSEMBLY">
+            <summary>
+            后置原子
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssembly.CEXPRESSION">
+            <summary>
+            分支表达式
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam">
+            <summary>
+            策略规则操作原子参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam.CID">
+            <summary>
+            策略原子参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam.CPARAM_ID">
+            <summary>
+            参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam.CPARAM_CODE">
+            <summary>
+            参数代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam.CPARAM_NAME">
+            <summary>
+            参数名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam.CPARAM_VALUE">
+            <summary>
+            参数值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam.CPARAM_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.ModelStrategyAssemblyParam.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.BindingParameter.CSTRATEGY_RULE_ID">
+            <summary>
+            策略规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.BindingParameter.CPROCESS_LIST">
+            <summary>
+            工序列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.BindingParameter.CEQUIPMENT_LIST">
+            <summary>
+            设备列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.BindingParameter.CCITEMTYPE_LIST">
+            <summary>
+            产品类型列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.BindingParameter.CITEM_LIST">
+            <summary>
+            产品列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.BindingParameter.CCUSTOMER_LIST">
+            <summary>
+            客户列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.DTO.StrategyAssemblyDTO.CSTATUS">
+            <summary>
+            执行状态(执行中|OK|NG)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY">
+            <summary>
+            业务原子
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CCODE">
+            <summary>
+            编码(默认为原子的类名,可修改)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CASSEMBLY_CODE">
+            <summary>
+            原子编码(原子的类名,含命名空间)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CASSEMBLY_NAME">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CAUTHOR">
+            <summary>
+            原子作者
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CASSEMBLY_DESC">
+            <summary>
+            原子描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CASSEMBLY_FILE_NAME">
+            <summary>
+            原子文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CTYPE">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CGROUP_NO">
+            <summary>
+            原子分组编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CVERSION_NO">
+            <summary>
+            原子版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CGROUP_NAME">
+            <summary>
+            原子分组名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY.CPARAMETERS">
+            <summary>
+            原子参数集
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM">
+            <summary>
+            原子参数表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM.CASSEMBLY_ID">
+            <summary>
+            原子ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM.CSEQ">
+            <summary>
+            顺序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM.CPARAM_NO">
+            <summary>
+            参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM.CPARAM_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM.CDEFAULT_VALUE">
+            <summary>
+            默认值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_ASSEMBLY_PARAM.CPARAM_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER">
+            <summary>
+            TBL_BD_CUSTOMER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CUSTOMER_NO">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CUSTOMER_SHORT_NO">
+            <summary>
+            客户简码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CUSTOMER_SHORT">
+            <summary>
+            客户简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CADDRESS">
+            <summary>
+            客户地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CPHONE">
+            <summary>
+            联系电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CUSER">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CEMAIL">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CSOURCE_ID">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CUSTOMER_DESC">
+            <summary>
+            客户描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CBUSINESS_TYPE">
+            <summary>
+            商机类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CRECORD_DATE">
+            <summary>
+            商机登记日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CGROUP_COMPANY">
+            <summary>
+            集团公司
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CCUSTOMER_TYPE">
+            <summary>
+            客户分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CSALES_ID">
+            <summary>
+            销售人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CBUSINESS_STATUS">
+            <summary>
+            商机状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CINDUSTRY_ID">
+            <summary>
+            所属行业
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CPROVINCE_ID">
+            <summary>
+            所属省
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CCITY_ID">
+            <summary>
+            所属市
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CTEL">
+            <summary>
+            固定电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CFAX">
+            <summary>
+            传真
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CREGISTER_DATE">
+            <summary>
+            成立日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CREGISTERED_CAPITAL">
+            <summary>
+            注册资金（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CSTAFF_SIZE">
+            <summary>
+            人员规模（人）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CYEARLY_OUTPUT_VALUE">
+            <summary>
+            年产值（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CAUDIT_BY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CAUDIT_STATUS">
+            <summary>
+            审核状态(10:审核中,20:审核通过,30:审核未通过)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_CUSTOMER.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_PROCESS">
+            <summary>
+            工序表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY.CRELATION">
+            <summary>
+            关系(0:无,1:且,2:或)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY.CPRE_ASSEMBLY">
+            <summary>
+            前置原子
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY.CNEXT_ASSEMBLY">
+            <summary>
+            后置原子
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY.CEXPRESSION">
+            <summary>
+            分支表达式
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_LINE">
+            <summary>
+            策略配置多个原子线路连接表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_LINE.CSTRATEGY_ID">
+            <summary>
+            策略配置ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_LINE.CSTRATEGY_ASSEMBLY_ID">
+            <summary>
+            策略原子ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_LINE.CTYPE">
+            <summary>
+            类型(10:策略配置,20:策略规则)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_LINE.CLINE_TYPE">
+            <summary>
+            连接类型(10:前置原子,20:后置原子)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_LINE.CASSEMBLY_ID">
+            <summary>
+            原子ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_LINE.CRELATION">
+            <summary>
+            关系(0:无,1:且,2:或)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM">
+            <summary>
+            策略原子参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM.CSTRATEGY_ASSEMBLY_ID">
+            <summary>
+            策略原子ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM.CASSEMBLY_PARAM_ID">
+            <summary>
+            原子参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM.CSEQ">
+            <summary>
+            参数值顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ASSEMBLY_PARAM.CVALUE">
+            <summary>
+            参数值
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_CUSTOMER_LINK">
+            <summary>
+            策略规则客户关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_CUSTOMER_LINK.CSTRATEGY_RULE_ID">
+            <summary>
+            策略规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_CUSTOMER_LINK.CCUSTOMER_ID">
+            <summary>
+            客户ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_EQUIPMENT_LINK">
+            <summary>
+            策略规则设备关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_EQUIPMENT_LINK.CSTRATEGY_RULE_ID">
+            <summary>
+            策略规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_EQUIPMENT_LINK.CEQUIPMENT_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ITEMTYPE_LINK">
+            <summary>
+            策略规则产品类型关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ITEMTYPE_LINK.CSTRATEGY_RULE_ID">
+            <summary>
+            策略规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ITEMTYPE_LINK.CITEM_TYPE_ID">
+            <summary>
+            产品类型ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ITEM_LINK">
+            <summary>
+            策略规则产品关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ITEM_LINK.CSTRATEGY_RULE_ID">
+            <summary>
+            策略规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_ITEM_LINK.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_PROCESS_LINK">
+            <summary>
+            策略规则工序关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_PROCESS_LINK.CSTRATEGY_RULE_ID">
+            <summary>
+            策略规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_PROCESS_LINK.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE">
+            <summary>
+            策略规则配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CCODE">
+            <summary>
+            规则配置编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CNAME">
+            <summary>
+            规则配置名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CTRIGGER_TYPE">
+            <summary>
+            触发类型(定时/操作)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CBARCODE_TYPE">
+            <summary>
+            条码类型(批次/单件)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CDETAIL_ID">
+            <summary>
+            策略规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CDETAIL">
+            <summary>
+            策略规则明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CIS_DEFAULT">
+            <summary>
+            是否默认策略(工序、客户、产品类别、产品、工作中心、工序操作、操作时间组合只能有一个默认策略)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CIS_GLOBAL">
+            <summary>
+            是否全局策略(不管任何操作，该工序都需要执行的策略；
+            工序、客户、产品类别、产品、工作中心、工序操作、操作时间组合只能有一个默认策略)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CSTART_TIME">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CEND_TIME">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CEQUIPMENT_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CEQUIPMENT_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CITEM_TYPE_ID">
+            <summary>
+            产品类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CITEM_TYPE_NAME">
+            <summary>
+            产品类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CITEM_NAME">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CCUSTOMER_ID">
+            <summary>
+            客户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CCUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE.CSCHEDULE_TASK_ID">
+            <summary>
+            调度任务ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE_DETAIL">
+            <summary>
+            策略规则配置明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_STRATEGY_RULE_DETAIL.CSTRATEGY_CONTENT">
+            <summary>
+            策略规则内容
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC">
+            <summary>
+            工作中心实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CWC_NO">
+            <summary>
+            编号，唯一
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CWC_NAME">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CWC_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CWC_TYPE">
+            <summary>
+            类别，取于数据字典编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CWC_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CMAP_ID">
+            <summary>
+            映射ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CPARENT">
+            <summary>
+            父ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CPARENT_WC_NO">
+            <summary>
+            父级编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CNAME_PATH">
+            <summary>
+            工作中心名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CIS_SCHEDULE">
+            <summary>
+            排产中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CIS_STATS">
+            <summary>
+            是否统计
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CWC_ROUTE_TAG">
+            <summary>
+            工站工艺两路线标志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            是否叶子节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.Parent">
+            <summary>
+            父工作中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.Children">
+            <summary>
+            子工作中心列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.ComTree(System.Collections.Generic.ICollection{CI.Server.Plugins.BD.Business.Models.TBL_BD_WC})">
+            <summary>
+            组合树
+            </summary>
+            <param name="coll">收藏</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.ComChildrenTree(System.Collections.Generic.ICollection{CI.Server.Plugins.BD.Business.Models.TBL_BD_WC},System.Int64)">
+            <summary>
+            组合子树
+            </summary>
+            <param name="coll">收藏</param>
+            <param name="parent">父ID</param>
+            <returns>子工作中心列表</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Business.Models.TBL_BD_WC.ComParentTree(System.Collections.Generic.ICollection{CI.Server.Plugins.BD.Business.Models.TBL_BD_WC},CI.Server.Plugins.BD.Business.Models.TBL_BD_WC)">
+            <summary>
+            组合父树
+            </summary>
+            <param name="coll">收藏</param>
+            <param name="parent">父工作中心</param>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG">
+            <summary>
+            原子操作记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CLOG_TYPE">
+            <summary>
+            日志类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CEXECUTOR_TYPE">
+            <summary>
+            执行类型(单个原子/策略原子/策略规则)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CIS_SCHEDULE_TASK">
+            <summary>
+            是否为定时调度任务
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CCONTENT">
+            <summary>
+            日志内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CDATA_CONTEXT">
+            <summary>
+            数据上下文,原子之间传递的数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CCOMMON_CONTEXT">
+            <summary>
+            固定的上下文，例如当前工序、设备、产品信息等
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CSTRATEGY_CODE">
+            <summary>
+            策略编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CSTRATEGY_NAME">
+            <summary>
+            策略名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CASSEMBLY_CODE">
+            <summary>
+            原子编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CASSEMBLY_NAME">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CSTART_TIME">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CEND_TIME">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CIS_LAST_UPDATE">
+            <summary>
+            是否最后一次更新
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CBATCH_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Business.Models.TBL_SFC_EXECUTOR_LOG.CSTATUS">
+            <summary>
+            执行状态(执行中|OK|NG)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Business.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

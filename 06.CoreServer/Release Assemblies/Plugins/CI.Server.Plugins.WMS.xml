@@ -1,0 +1,5116 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.WMS</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.WMS.AppController">
+            <summary>
+            APP接口
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetPoDetailList(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取采购单明细数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReceivingLikeNo(System.String)">
+            <summary>
+            根据送货单号获取信息
+            </summary>
+            <param name="rn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.CheckBarcodeInfo(System.String,System.String,System.Int32)">
+            <summary>
+            验证条码并获取条码信息
+            </summary>
+            <param name="barcode"></param>
+            <param name="CPO"></param>
+             <param name="type">判断是采购单还是送货单</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.UIDReceiving(CI.Server.Plugins.WMS.SubmitUIDReceviing)">
+            <summary>
+            来料暂收提交接口
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetQtyPoDetail(System.String,System.Int32,System.Int32)">
+            <summary>
+            数量收货数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.QtyReceiving(System.Collections.Generic.List{CI.Server.Plugins.WMS.SubmitQtyReceiving})">
+            <summary>
+            数量收货提交接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.OfflineBarcodes(System.Collections.Generic.List{CI.Server.Plugins.WMS.SubmitBarcode})">
+            <summary>
+            离线条码收货接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetInspectionDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取来料检验数据
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.UpdateInsepectData(System.Collections.Generic.List{CI.Server.Plugins.WMS.SubmitInspect})">
+            <summary>
+            检验合格/不合格提交接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetPoDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取采购订单数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReturnByPO(System.Collections.Generic.List{System.Nullable{System.Int64}})">
+            <summary>
+            获取送货单
+            </summary>
+            <param name="poDeliveryId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReturnLikeNo(System.String)">
+            <summary>
+            根据送货单号获取送货单退货数据
+            </summary>
+            <param name="rn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReturnByBarcode(System.String)">
+            <summary>
+            根据条码获取收货单数据
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReturnBarCode(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            根据送货单明细ID获取条码
+            </summary>
+            <param name="Ids">送货单明细ID集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.UpdateReturn(CI.Server.Plugins.WMS.SubmitReceiving)">
+            <summary>
+            确认退货
+            </summary>
+            <param name="Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReceivingData(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取入库上架的数据(根据送货单)
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetPoData(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取入库上架的数据(根据采购单)
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReceivingOneData(System.String)">
+            <summary>
+            通过物料条码获取送货单信息（入库上架）
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetReceivingName(System.String)">
+            <summary>
+            通过物料条码获取送货单号(来料暂收) 
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetLocationInfo(System.String)">
+            <summary>
+            获取货位数据
+            </summary>
+            <param name="code">货位条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetBarcodeInfos(System.String,System.String,System.Int32,System.Int64)">
+            <summary>
+            根据条码获取物料条码数据
+            </summary>
+            <param name="code">包装或者物料条码</param>
+            <param name="CRECEIVING_NO">采购单号/送货单号,CRECEIVING_NO</param>
+            <param name="type">0 采购单，1 送货单</param>
+            <param name="RECEIVING_DTL_CID">送货单明细CID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetBarcodeData(System.String,System.String,System.Int32)">
+            <summary>
+            根据条码获取物料条码数据（志博信）
+            </summary>
+            <param name="code">包装或者物料条码</param>
+            <param name="CRECEIVING_NO">采购单号/送货单号,CRECEIVING_NO</param>
+            <param name="type">0 采购单，1 送货单</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetAllBarcodes(System.Int64)">
+            <summary>
+            获取入库条码
+            </summary>
+            <param name="Id">送货单明细表ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SaveInstorageData(CI.Server.Plugins.WMS.Controllers.SaveData)">
+            <summary>
+            提交入库数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.InstorageData(System.Collections.Generic.List{CI.Server.Plugins.WMS.Controllers.SaveData})">
+            <summary>
+            提交入库数据（志博信）
+            </summary>
+            <param name="models"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SelAllBarcodeInfo(System.String)">
+            <summary>
+            通过条码获取跟这个条码相关物料的所有库存信息
+            </summary>
+            <param name="BarCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetBarcodesByLoc(System.String)">
+            <summary>
+            通过储位条码获取这个储位的所有库存信息
+            </summary>
+            <param name="LocNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.RePrint(System.String)">
+            <summary>
+            条码补打
+            </summary>
+            <param name="barcode">条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetBarcodeInfo(System.String)">
+            <summary>
+            获取条码信息
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SplitBarcode(CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE)">
+            <summary>
+            条码拆分提交接口
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetTranslateBarcode(System.String)">
+            <summary>
+            获取被转移的条码
+            </summary>
+            <param name="barcode">条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.TransferBarcode(CI.Server.Plugins.WMS.Controllers.TransferData)">
+            <summary>
+            货位转移
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetMiDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取领料单数据
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetUid(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            获取备料下架在库的条码
+            </summary>
+            <param name="ItemId"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.CheckUID(System.Int64,System.String,System.Nullable{System.Decimal})">
+            <summary>
+            扫描UID备料
+            </summary>
+            <param name="cid">领料明细ID</param>
+            <param name="barcode">扫描的UID条码</param>
+            <param name="already_scan_qty">已扫描数量</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SaveSend(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_MI_BARCODE})">
+            <summary>
+            备料下架提交
+            </summary>
+            <param name="uidDatas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.CheckAllUID(System.String,System.String)">
+            <summary>
+            扫描UID备料
+            </summary>
+            <param name="CMI_NO">领料单号</param>
+            <param name="cid">领料明细ID</param>
+            <param name="barcode">扫描的UID条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SaveAllSend(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_MI_BARCODE})">
+            <summary>
+            备料下架批量提交
+            </summary>
+            <param name="uidDatas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetMiDatas1(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取已备料领料单数据
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.Handover(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            发料交接提交
+            </summary>
+            <param name="MidtlIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetSendBarcode(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            已发料条码查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetPanalReBackBarcodeInfo(System.String)">
+            <summary>
+            领料单退仓扫描条码
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetPanalReBackInfo(System.String,System.Decimal,System.String)">
+            <summary>
+            领料单退仓
+            </summary>
+            <param name="BarCode"></param>
+            <param name="Qty"></param>
+            <param name="locationSN">货位条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SurplusBackWarehouse(System.String,System.Decimal,System.String,System.String)">
+            <summary>
+            余料退仓
+            </summary>
+            <param name="barcode">条码</param>
+            <param name="qty">数量</param>
+            <param name="unit">单位</param>
+            <param name="remark">备注</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetOuterBarcodePc(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取入库包装条码列表
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetOuterBarcodePcByCode(System.String)">
+            <summary>
+            根据条码获取入库信息
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetProductWareHouse">
+            <summary>
+            获取成品仓库
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetProductLocation(System.Int64)">
+            <summary>
+            获取入库货位
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.AddInStorage(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PI})">
+            <summary>
+            成品入库提交接口
+            </summary>
+            <param name="PI_List"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetOuterPlan(System.String,System.Int32,System.Int32)">
+            <summary>
+            出货计划主界面查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetData_PS_DTL(System.Int64)">
+            <summary>
+            出货明细信息查询
+            </summary>
+            <param name="CPS_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetSelectData_PS_ByBarCode(System.Int64,System.String)">
+            <summary>
+            要出货的明细条码信息(已入库成品仓的条码)
+            </summary>
+            <param name="CPS_ID"></param>
+            <param name="Barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.AddOuterPlan(CI.Server.Plugins.WMS.TBL_WMS_PS)">
+            <summary>
+            备货计划主表 新增
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.UpdateOuterPlan(CI.Server.Plugins.WMS.TBL_WMS_PS)">
+            <summary>
+            备货计划主表修改
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.DeleteOuterPlan(System.Int64)">
+            <summary>
+            备货计划主表删除
+            </summary>
+            <param name="PSID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.AddOuterPlanDTL(CI.Server.Plugins.WMS.TBL_WMS_PS_DTL)">
+            <summary>
+            备货计划明细表 新增
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.AddOuterPlanExport(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PS})">
+            <summary>
+            备货计划主表 导入
+            </summary>
+            <param name="List_PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.AddOuterPlanExportDTL(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PS_DTL})">
+            <summary>
+            备货计划明细表 导入
+            </summary>
+            <param name="List_PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.UpdateOuterPlanDTL(CI.Server.Plugins.WMS.TBL_WMS_PS_DTL)">
+            <summary>
+            备货计划明细表修改
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.DeleteOuterPlanDtl(System.Int64)">
+            <summary>
+            备货计划明细表删除
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetUserInfo">
+            <summary>
+            获取用户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetCustomerInfo">
+            <summary>
+            获取客户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetItemInfo">
+            <summary>
+            获取包装的料号信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.AddOutStorage(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PS})">
+            <summary>
+            成品出库提交
+            </summary>
+            <param name="PS_List"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetStockInOutDtl(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.String)">
+            <summary>
+            成品仓出入库查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="CBILL_TYPE">WMS_BILL_TYPE6:入库,WMS_BILL_TYPE19:出库</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetPackageDetails(System.String)">
+            <summary>
+            拆箱-内箱明细
+            </summary>
+            <param name="Barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SendUnpacking(System.Collections.Generic.List{CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE})">
+            <summary>
+            拆箱提交
+            </summary>
+            <param name="Pack_List"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.GetBarcode_N(System.String)">
+            <summary>
+            合箱内箱信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.AppController.SendMerge(System.Collections.Generic.List{CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE})">
+            <summary>
+            合箱提交
+            </summary>
+            <param name="Pack_List"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.SubmitUIDReceviing">
+            <summary>
+            来料暂收提交接口参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitUIDReceviing.poDetailDatas">
+            <summary>
+            采购明细数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitUIDReceviing.barcodeList">
+            <summary>
+            条码数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CID">
+            <summary>
+            采购明细表ID
+            </summary> 
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CSEQ">
+            <summary>
+            采购订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CPURCHASE_DATE">
+            <summary>
+            下单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CSUPPLIER_NO">
+            <summary>
+            供应商编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CPO_DELIVERY_ID">
+            <summary>
+            交付表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CQTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CGENERATE_BARCODE_QTY">
+            <summary>
+            条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CDELIVERED_QTY">
+            <summary>
+            已送货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CASSIGNED_QTY">
+            <summary>
+            分配数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.PoDetailData.CEMERGENCY_LEVEL">
+            <summary>
+            检验优先级
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.BaseController">
+            <summary>
+            仓库基础数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetWarehouses">
+            <summary>
+            获取仓库信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetAreaById(System.Int64)">
+            <summary>
+            根据仓库ID获取仓库区域
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetLocations(System.String,System.Nullable{System.Int64},System.Nullable{System.Int64},System.Int32,System.Int32)">
+            <summary>
+            获取货位信息
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="warehouseId">仓库ID</param>
+            <param name="areaId">区域ID</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetLocationsToPagination(System.String,System.Nullable{System.Int64},System.Nullable{System.Int64},System.Int32,System.Int32)">
+            <summary>
+            获取货位信息
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="warehouseId">仓库ID</param>
+            <param name="areaId">区域ID</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.AddLocation(CI.Server.Plugins.WMS.TBL_WMS_LOCATION)">
+            <summary>
+            新增货位
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.BatchAddLocation(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_LOCATION})">
+            <summary>
+            货位导入接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.UpdateLocation(CI.Server.Plugins.WMS.TBL_WMS_LOCATION)">
+            <summary>
+            修改货位
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.DeleteLocation(CI.Server.Plugins.WMS.TBL_WMS_LOCATION)">
+            <summary>
+            删除货位接口
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.UpdateWMSConfig(System.Collections.Generic.List{CI.Server.Infrastructure.DB.TBL_SYS_PARAM_CONFIG})">
+            <summary>
+            更新仓库先进先出配置
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.AddItem_Location(System.Int64,System.Int64)">
+            <summary>
+            物料货位绑定新增
+            </summary>
+            <param name="itemId"></param>
+            <param name="locationId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.UpdateItem_Location(System.Int64,System.Int64,System.Int64)">
+            <summary>
+            物料货位绑定修改
+            </summary>
+            <param name="CID"></param>
+            <param name="locationId"></param>
+            <param name="CITEM_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.DeleteItem_Location(System.Int64)">
+            <summary>
+            物料货位绑定删除
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetItem_Location(System.String,System.Int32,System.Int32)">
+            <summary>
+            物料货位绑定查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetItem_Data(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取所有物料
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetItemTypeData(System.String)">
+            <summary>
+            获取所有物料类型
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetLocation_Data">
+            <summary>
+            获取所有货位
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.ImpportItem_Location(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_ITEM_LOCATION})">
+            <summary>
+            物料绑定货位导入
+            </summary>
+            <param name="List_ITEM_Location"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetItem_Template(System.String,System.Int32,System.Int32)">
+            <summary>
+            物料标签模板绑定查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.AddItem_Template(CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE)">
+            <summary>
+            物料标签模板绑定新增
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.UpdateItem_Template(CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE)">
+            <summary>
+            物料标签绑定修改
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.DeleteItem_Template(System.Int64)">
+            <summary>
+            物料货位绑定删除
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.ImpportItem_Template(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE})">
+            <summary>
+            物料绑定标签导入
+            </summary>
+            <param name="List_ITEM_template"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetConfig_Data">
+            <summary>
+            获取仓库配置信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.GetCTEMPLATE_NO_Data(System.String)">
+            <summary>
+            根据物料查询对应标签模板信息
+            </summary>
+            <param name="CITEM_NO"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.BaseController.DownloadFile(System.String)">
+            <summary>
+            Excel文件下载
+            </summary>
+            <param name="fileName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.IncomingReceivingController">
+            <summary>
+            来料暂收
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetPoList(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取采购单号
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReceivingByPO(System.Collections.Generic.List{System.Nullable{System.Int64}})">
+            <summary>
+            获取送货单数据
+            </summary>
+            <param name="poDeliveryId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReceivingLikeNo(System.String)">
+            <summary>
+            根据送货单号获取送货单数据
+            </summary>
+            <param name="rn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReceivingByBarcode(System.String)">
+            <summary>
+            根据条码获取收货单数据
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReceivingBarCode(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            根据送货单明细ID获取条码
+            </summary>
+            <param name="Ids">送货单明细ID集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.UpdateReceving(CI.Server.Plugins.WMS.SubmitReceiving)">
+            <summary>
+            确认收货
+            </summary>
+            <param name="Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetQtyPoDetail(System.String,System.Int32,System.Int32)">
+            <summary>
+            数量收货数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.QtyReceiving(System.Collections.Generic.List{CI.Server.Plugins.WMS.SubmitQtyReceiving})">
+            <summary>
+            数量收货提交接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.CheckBarcode(System.String)">
+            <summary>
+            校验离线条码是否存在
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.CheckCPOCount(System.String,System.Decimal)">
+            <summary>
+            校验采购订单是否超数
+            </summary>
+            <param name="CPO">订单号</param>
+            <param name="CASSIGNED_QTY">订单号</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.OfflineBarcodes(System.Collections.Generic.List{CI.Server.Plugins.WMS.SubmitBarcode})">
+            <summary>
+            离线条码收货接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetInspectionDatas(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取来料检验数据
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="startTime">关键词</param>
+            <param name="endTime">关键词</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.UpdateInsepectData(System.Collections.Generic.List{CI.Server.Plugins.WMS.SubmitInspect})">
+            <summary>
+            检验合格/不合格提交接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetPoDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取采购订单数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReturnByPO(System.Collections.Generic.List{System.Nullable{System.Int64}})">
+            <summary>
+            获取送货单
+            </summary>
+            <param name="poDeliveryId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReturnLikeNo(System.String)">
+            <summary>
+            根据送货单号获取送货单退货数据
+            </summary>
+            <param name="rn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReturnByBarcode(System.String)">
+            <summary>
+            根据条码获取收货单数据
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReturnBarCode(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            根据送货单明细ID获取条码
+            </summary>
+            <param name="Ids">送货单明细ID集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.UpdateReturn(CI.Server.Plugins.WMS.SubmitReceiving)">
+            <summary>
+            确认退货
+            </summary>
+            <param name="Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReceivings(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            来料送货单查询
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="status">状态</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.GetReceivingDetails(System.String,System.String,System.Int64)">
+            <summary>
+            来料送货单明细
+            </summary>
+            <param name="receiving_no"></param>
+            <param name="itemNo"></param>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.IncomingReceivingController.AddProdBarcode(CI.Server.Plugins.WMS.PrintModel)">
+            <summary>
+            生成并打印（条码打印）
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CITEM_NO">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CITEM_SPEC">
+            <summary>
+            产品规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CPACK_QTY">
+            <summary>
+            最小包装数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CSUPPLIER_LOT_NO">
+            <summary>
+            供应商批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CPRODUCTION_DATETIME">
+            <summary>
+            生产日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.SubmitBarcode.CEXPIRATION_TIME">
+            <summary>
+            有效日期
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Controllers.InStockController">
+            <summary>
+            在库管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetItems(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取在库物料
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetSuppliers(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取供应商信息
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetLocations(System.String,System.Int64,System.Int32,System.Int32)">
+            <summary>
+            获取货位信息
+            </summary>
+            <param name="condition"></param>
+            <param name="CWAREHOUSE_ID"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.PrintBarcode(CI.Server.Plugins.WMS.Controllers.PrintData)">
+            <summary>
+            打印在库条码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetCINVENTORY_ERP(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取ERP库存
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetCINVENTORY_MES(System.Int64,System.Int64,System.Int64)">
+            <summary>
+            选择的ERP物料信息查询对应的MES库存
+            </summary>
+            <param name="CITEM_ID"></param>
+            <param name="CSUPPLIER_ID"></param>
+            <param name="CWAREHOUSE_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.PrintErpBarcode(CI.Server.Plugins.WMS.Controllers.PrintERPData)">
+            <summary>
+            打印ERP库条码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetERPBarcodes(System.String,System.Int32,System.Int32)">
+            <summary>
+            已打印ERP条码查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetBarcodes(System.String,System.Nullable{System.Int64},System.Nullable{System.Int64},System.String,System.Nullable{System.DateTime},System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取条码信息
+            </summary>
+            <param name="condition"></param>
+            <param name="warehouseID"></param>
+            <param name="supplierID"></param>
+            <param name="status"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetWarehouse">
+            <summary>
+            获取仓库（返回ID）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.RePrintBarcode(System.Collections.Generic.List{System.String})">
+            <summary>
+            补打接口获取打印数据
+            </summary>
+            <param name="barcodes">条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.ScrapBarcodeInstock(System.Collections.Generic.List{System.String})">
+            <summary>
+            在库条码报废
+            </summary>
+            <param name="barcodes">条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.ExportDatas(System.String,System.Nullable{System.Int64},System.Nullable{System.Int64},System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取在库列表导出数据
+            </summary>
+            <param name="condition"></param>
+            <param name="warehouseID"></param>
+            <param name="supplierID"></param>
+            <param name="status"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetSplitBarcode(System.String)">
+            <summary>
+            查询拆分条码 
+            </summary>
+            <param name="barcode">条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.SplitBarcode(CI.Server.Plugins.WMS.Controllers.SplitData)">
+            <summary>
+            拆分条码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetTranslateBarcode(System.String)">
+            <summary>
+            获取被转移的条码
+            </summary>
+            <param name="barcode">条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.TransferBarcode(CI.Server.Plugins.WMS.Controllers.TransferData)">
+            <summary>
+            货位转移
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetInformationByBarcode(System.String)">
+            <summary>
+            获取条码明细
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetStockDetailByBarcode(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取条码出入库数据
+            </summary>
+            <param name="barcode">条码</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetReturnBarcode(System.String,System.Boolean)">
+            <summary>
+            获取退货条码数据
+            </summary>
+            <param name="barcode"></param>
+            <param name="isAll"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.ReturnToSupplier(System.Collections.Generic.List{CI.Server.Plugins.WMS.Controllers.ReturnData})">
+            <summary>
+            在库退供应商提交接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetStockWareHouseData(System.Int64,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            仓库库存查询
+            </summary>
+            <param name="wareHouse"></param>
+            <param name="CLOCATION_SN"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetStockWareBarcodeData(System.String)">
+            <summary>
+            仓库库存查询-条码明细
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetStockOverDate(System.String,System.Int32,System.Int32)">
+            <summary>
+            库存呆滞报表-主表
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetStockOverDate_Details(System.Int64,System.Int32)">
+            <summary>
+            库存呆滞报表-明细
+            </summary>
+            <param name="CITEM_ID"></param>
+            <param name="overDay"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InStockController.GetSyncBarcodeOverDay">
+            <summary>
+            同步库存呆滞数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CPACK_QTY">
+            <summary>
+            最小包装数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CPRINT_QTY">
+            <summary>
+            需打印数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CSUPPLIER_LOT_NO">
+            <summary>
+            供应商批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CPRODUCTION_TIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintData.CEXPIRATION_TIME">
+            <summary>
+            有效时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CPACK_QTY">
+            <summary>
+            最小包装数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CPRINT_QTY">
+            <summary>
+            需打印数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CSUPPLIER_LOT_NO">
+            <summary>
+            供应商批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CPRODUCTION_TIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CEXPIRATION_TIME">
+            <summary>
+            有效时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.PrintERPData.CERP_LOT_NO">
+            <summary>
+            ERP批次号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Controllers.InstorageController">
+            <summary>
+            入库上架
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InstorageController.GetReceivingData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取入库上架的数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InstorageController.GetLocationInfo(System.String)">
+            <summary>
+            获取货位数据
+            </summary>
+            <param name="code">货位条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InstorageController.GetBarcodeInfos(System.String)">
+            <summary>
+            根据条码获取物料条码数据
+            </summary>
+            <param name="code">包装或者物料条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InstorageController.GetAllBarcodes(System.Int64)">
+            <summary>
+            获取入库条码
+            </summary>
+            <param name="Id">送货单明细表ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InstorageController.SaveInstorageData(CI.Server.Plugins.WMS.Controllers.SaveData)">
+            <summary>
+            提交入库数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InstorageController.GetWMS_PI_InOrOutData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取出入库明细的数据
+            </summary>
+            <param name="condition"></param>
+            <param name="CBILL_TYPE"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.InstorageController.GetBarcoderDTL(System.Int64)">
+            <summary>
+            根据出入库单号获取条码明细
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.SaveData.CRECEIVING_DTL_ID">
+            <summary>
+            送货单明细CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Controllers.SaveData.BarcodeList">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController">
+            <summary>
+            备料下架 
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.GetPickList(CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest)">
+            <summary>
+            领料单列表
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.GetBindinBarcode(System.Int64)">
+            <summary>
+            绑定条码
+            </summary>
+            <param name="miDtlId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.GetLineMaterial(System.Int64)">
+            <summary>
+            获取线别仓数量
+            </summary>
+            <param name="miDtlId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.GetUnBindingBarcode(System.Int64)">
+            <summary>
+            未绑定条码
+            </summary>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.FindBarcode(System.Int64,System.String)">
+            <summary>
+            查询条码
+            </summary>
+            <param name="miDtlId"></param>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.SplitBarcode(CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SplitBarcodeDTO)">
+            <summary>
+            拆分条码
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.Submit(CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SubmitDTO)">
+            <summary>
+            备货提交确认
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfController.GetAppPickList(System.String)">
+            <summary>
+            APP备料下架
+            </summary>
+            <param name="miNo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController">
+            <summary>
+            备料下架 
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.GetPickList(CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest)">
+            <summary>
+            领料单列表，只读取领料单
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.GetBindinBarcode(System.Int64)">
+            <summary>
+            绑定条码
+            </summary>
+            <param name="miDtlId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.GetLineMaterial(System.Int64)">
+            <summary>
+            获取线别仓数量
+            </summary>
+            <param name="miDtlId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.GetUnBindingBarcode(System.Int64)">
+            <summary>
+            未绑定条码
+            </summary>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.FindBarcode(System.Int64,System.String)">
+            <summary>
+            查询条码
+            </summary>
+            <param name="miDtlId"></param>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.SplitBarcode(CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SplitBarcodeDTO)">
+            <summary>
+            拆分条码
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.Submit(CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SubmitDTO)">
+            <summary>
+            备货提交确认
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.MaterialOffShelfPickController.GetAppPickList(System.String)">
+            <summary>
+            APP备料下架
+            </summary>
+            <param name="miNo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Controllers.StocktakingController">
+            <summary>
+            仓库盘点
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetStocktakingData(System.String,System.Int32,System.Int32,System.String,System.String)">
+            <summary>
+            盘点条件查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="stocktakType"></param>
+            <param name="wms"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetStocktakTypeData(System.String)">
+            <summary>
+            盘点类型下拉框
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetWmsData(System.String)">
+            <summary>
+            盘点仓库下拉框
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetLocationData(System.String,System.Int64)">
+            <summary>
+            盘点货位下拉框
+            </summary>
+            <param name="condition"></param>
+            <param name="wmsId">仓库ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            产品表查询
+            </summary>
+            <param name="condition">CITEM_NO</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetStocktakDtlData(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            仓库盘点详情查询
+            </summary>
+            <param name="stocktakingId"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetWmsCountData(System.Int64,System.Int64)">
+            <summary>
+            盘点通过产品ID和库位ID获取现有库存
+            </summary>
+            <param name="locationId"></param>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.GetUpdateStocktakData(System.Int64)">
+            <summary>
+            编辑查询旧数据
+            </summary>
+            <param name="stocktakingId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.AddStocktakData(System.Collections.Generic.List{CI.Server.Plugins.WMS.Models.ADD_STOCKTAKING_DATA})">
+            <summary>
+            新增盘点
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.UpdateStocktakData(CI.Server.Plugins.WMS.Models.ADD_STOCKTAKING_DATA)">
+            <summary>
+            更新盘点
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Controllers.StocktakingController.Instock(CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING,System.Collections.Generic.List{CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL})">
+            <summary>
+            生成出入库单据
+            </summary>
+            <param name="stocktaking"></param>
+            <param name="stocktakingDtls"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.LineWarehouseController">
+            <summary>
+            线别仓
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:CI.Server.Plugins.WMS.LineWarehouseController.GetLineWarehouseDatas(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)" -->
+        <member name="M:CI.Server.Plugins.WMS.LineWarehouseController.GetLineWarehouseRecord(System.String)">
+            <summary>
+            获取详情
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.LineWarehouseController.UpdateStatus(System.String,System.Int32)">
+            <summary>
+            修改状态：0禁用、1启用
+            </summary>
+            <param name="barcode"></param>
+            <param name="status"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.MIController">
+            <summary>
+            备料下架
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.GetMIPage(System.String,System.DateTime,System.DateTime,System.String,System.Int32,System.Int32)">
+            <summary>
+            备料下架主界面查询
+            </summary>
+            <param name="condition"></param>
+            <param name="status"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.GetHandoverData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            发料交接查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.GetHandoverBarcode(System.Int64)">
+            <summary>
+            获取发料条码
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.GetUid(System.Int64)">
+            <summary>
+            根据领料单号获取已发料条码信息
+            </summary>
+            <param name="CMI_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.GetBarcode(System.Int64)">
+            <summary>
+            根据领料单号获取已发料条码信息
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.CheckUID(System.Int64,System.String)">
+            <summary>
+            扫描UID条码备料
+            </summary>
+            <param name="cid">领料明细ID</param>
+            <param name="barcode">扫描的UID条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.SaveSend(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_MI_BARCODE})">
+            <summary>
+            备料下架提交
+            </summary>
+            <param name="uidDatas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.Handover(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            发料交接提交
+            </summary>
+            <param name="MidtlIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.HandoverSave(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PI_DTL})">
+            <summary>
+            发料交接提交（202411版本）
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.GetSendBarcode(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            已发料条码查询
+            </summary>
+            <param name="condition"></param>
+            <param name="status"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.MIController.GetPanalReBackInfo(System.String,System.Decimal,System.String)">
+            <summary>
+            领料单退仓
+            </summary>
+            <param name="BarCode"></param>
+            <param name="Qty"></param>
+            <param name="locationSN">货位条码</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.ProductWareController">
+            <summary>
+            成品仓
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetOuterBarcodePc(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取入库包装条码列表
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetProductWareHouse">
+            <summary>
+            获取成品仓库
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetProductLocation(System.Int64)">
+            <summary>
+            获取入库货位
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.AddInStorage(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PI})">
+            <summary>
+            成品入库提交接口
+            </summary>
+            <param name="PI_List"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetOuterPlan(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            出货计划主界面查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetData_PS_DTL(System.Int64)">
+            <summary>
+            出货明细信息查询
+            </summary>
+            <param name="CPS_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetSelectData_PS_DTL(System.Int64)">
+            <summary>
+            要出货的明细条码信息(已入库成品仓的条码)
+            </summary>
+            <param name="CPS_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.AddOuterPlan(CI.Server.Plugins.WMS.TBL_WMS_PS)">
+            <summary>
+            备货计划主表 新增
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.UpdateOuterPlan(CI.Server.Plugins.WMS.TBL_WMS_PS)">
+            <summary>
+            备货计划主表修改
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.DeleteOuterPlan(System.Int64)">
+            <summary>
+            备货计划主表删除
+            </summary>
+            <param name="PSID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.AddOuterPlanDTL(CI.Server.Plugins.WMS.TBL_WMS_PS_DTL)">
+            <summary>
+            备货计划明细表 新增
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.AddOuterPlanExport(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PS})">
+            <summary>
+            备货计划主表 导入
+            </summary>
+            <param name="List_PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.AddOuterPlanExportDTL(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PS_DTL})">
+            <summary>
+            备货计划明细表 导入
+            </summary>
+            <param name="List_PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.UpdateOuterPlanDTL(CI.Server.Plugins.WMS.TBL_WMS_PS_DTL)">
+            <summary>
+            备货计划明细表修改
+            </summary>
+            <param name="PS_Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.DeleteOuterPlanDtl(System.Int64)">
+            <summary>
+            备货计划明细表删除
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetUserInfo">
+            <summary>
+            获取用户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetCustomerInfo">
+            <summary>
+            获取客户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetItemInfo">
+            <summary>
+            获取包装的料号信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.AddOutStorage(System.Collections.Generic.List{CI.Server.Plugins.WMS.TBL_WMS_PS})">
+            <summary>
+            成品出库提交
+            </summary>
+            <param name="PS_List"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetStockInOutDtl(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.String)">
+            <summary>
+            成品仓出入库明细查询
+            </summary>
+            <param name="condition"></param>
+            <param name="CBILL_TYPE">WMS_BILL_TYPE6:入库,WMS_BILL_TYPE19:出库</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetStoreByDtlId(System.Int64)">
+            <summary>
+            成品仓出入库查询
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetStockInOutBarcodeDtl(System.Int64)">
+            <summary>
+            根据出入库单号获取条码明细
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetPackageData(System.String)">
+            <summary>
+            拆箱-外箱信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetPackageDetails(System.String)">
+            <summary>
+            拆箱-内箱明细
+            </summary>
+            <param name="Barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.SendUnpacking(System.Collections.Generic.List{CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE})">
+            <summary>
+            拆箱提交
+            </summary>
+            <param name="Pack_List"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.GetBarcode_N(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            合箱内箱信息
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.CheckGetBarcode(System.String)">
+            <summary>
+            校验条码
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ProductWareController.SendMerge(System.Collections.Generic.List{CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE})">
+            <summary>
+            合箱提交
+            </summary>
+            <param name="Pack_List"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.ReturnMaterialController">
+            <summary>
+            生产退料
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ReturnMaterialController.GetReturnMaterialConfirm(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            生产退料-仓库确认查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ReturnMaterialController.GetReturnMaterialInfo(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取退料信息
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ReturnMaterialController.UpdateReturnMaterialInfo(System.Int64,System.Int64,System.Int64,System.Int32,System.String)">
+            <summary>
+            提交退料申请
+            </summary>
+            <param name="cid"></param>
+            <param name="item_id"></param>
+            <param name="location_id"></param>
+            <param name="return_qty"></param>
+            <param name="remark"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.ReturnMaterialController.ReturnMaterialConfirm(CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL)">
+            <summary>
+            生产退料-仓库确认
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.BindinBarcodeDTO.Barcode">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.BindinBarcodeDTO.Qty">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest.StartDate">
+            <summary>
+            开始日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest.EndDate">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest.Status">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest.Condition">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest.PageIndex">
+            <summary>
+            页数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.PickListRequest.PageSize">
+            <summary>
+            条数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SubmitDTO.MiDtlId">
+            <summary>
+            备料单子表id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SubmitDTO.ItemId">
+            <summary>
+            产品Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SubmitDTO.WcId">
+            <summary>
+            线体id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SubmitDTO.IsSplit">
+            <summary>
+            是否拆分条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.SubmitDTO.Barcodes">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.UnBindinBarcodeDTO.LotNo">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.UnBindinBarcodeDTO.LocationSn">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.UnBindinBarcodeDTO.LocationName">
+            <summary>
+            货位名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Facade.FIFODateVerify">
+            <summary>
+            先进先出 时间 检验
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.FIFODateVerify.VerifyYear">
+            <summary>
+            年约束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.FIFODateVerify.VerifySeason">
+            <summary>
+            季约束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.FIFODateVerify.VerifyMonth">
+            <summary>
+            月约束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.FIFODateVerify.VerifyWeek">
+            <summary>
+            周约束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.FIFODateVerify.VerifyDay">
+            <summary>
+            天约束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.FIFODateVerify.VerifyHMS">
+            <summary>
+            时分秒 约束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.FIFODateVerify.Verify(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            验证
+            </summary>
+            <param name="range">约束范围</param>
+            <param name="currentDate">d当前时间</param>
+            <param name="targetDate">目标时间</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Facade.MaterialOffShelfFacade">
+            <summary>
+            备料下架 业务类
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness">
+            <summary>
+            备料下架 模版基类
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.#ctor(SqlSugar.ISqlSugarClient,System.Boolean,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="db"></param>
+            <param name="isFiFo">是否先进先出</param>
+            <param name="isAutoSplit">是否自动拆分条码</param> 
+            <param name="isFirst">是否首次发料</param> 
+            <param name="user">账号</param> 
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.MaterialOffShelf(System.Int64,System.Int64,System.Int64,System.String,System.Collections.Generic.List{CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.BindinBarcodeDTO})">
+            <summary>
+            备料 下架
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.FiFoAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.BindinBarcodeDTO})">
+            <summary>
+            先进先出
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.EditMiAsync(System.Int64,System.Decimal)">
+            <summary>
+            修改备料单 
+            </summary>
+            <param name="miDtlId">备料单子表 id</param>
+            <param name="qty">本次备料数量</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.EditItemBarcodeAsync(System.Collections.Generic.List{CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.BindinBarcodeDTO})">
+            <summary>
+            修改条码信息
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.SplitBarcodeAsync(System.String,System.Decimal,System.String)">
+            <summary>
+            拆分条码
+            </summary>
+            <param name="barcode"></param>
+            <param name="splitQty"></param>
+            <param name="newBarcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.AddMiBarcodeAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.BindinBarcodeDTO})">
+            <summary>
+            备料单绑定条码
+            </summary>
+            <param name="miDtlId"></param>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.AddLineWareHouseAsync(System.Int64,System.Int64,System.Int64,System.Collections.Generic.List{CI.Server.Plugins.WMS.Dtos.MaterialOffShelf.BindinBarcodeDTO},CI.Server.Plugins.WMS.TBL_WMS_MI_DTL)">
+            <summary>
+            转移线别仓
+            </summary>
+            <param name="itemId"></param>
+            <param name="wcId"></param>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.Facade.MaterialOffShelfTemplateBusiness.VerifyFirstSendMaterialAsync(System.Int64,System.Decimal)">
+            <summary>
+            验证首次发料
+            </summary>
+            <param name="itemId"></param>
+            <param name="totalQty"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Models.TBL_BD_WC">
+            <summary>
+            TBL_BD_WC
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CWC_NO">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CWC_NAME">
+            <summary>
+            工作中心名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CWC_DESC">
+            <summary>
+            工作中心描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CWC_TYPE">
+            <summary>
+            工作中心类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CMAP_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CPARENT">
+            <summary>
+            父级工作中心ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CSEQ">
+            <summary>
+            父级工作中心下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CIS_SCHEDULE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CNAME_PATH">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CIS_STATS">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CWC_ROUTE_TAG">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CPARENT_WC_ID">
+            <summary>
+            父级工作中心ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CPROCESS_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CWC_PATH">
+            <summary>
+            工作中心路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_BD_WC.CBRAND">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE">
+            <summary>
+            包装表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE.N_CBARCODE">
+            <summary>
+            明细内箱条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE.W_CBARCODE">
+            <summary>
+            明细外箱条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE.UnpackQty">
+            <summary>
+            要拆的内箱数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE.WCID">
+            <summary>
+            外箱的主键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_SFC_PACKAGE.OutUnpackQty">
+            <summary>
+            外箱数量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE">
+            <summary>
+            线别仓
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CMI_DTL_ID">
+            <summary>
+            备料单子表Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CBARCODE">
+            <summary>
+            产品条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CSTATUS">
+            <summary>
+            状态  【0：未上料 1：已上料】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CITEM_ID">
+            <summary>
+            产品id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CWORKSHOP_ID">
+            <summary>
+            车间id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CWC_ID">
+            <summary>
+            线体id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CREQUIRE_QTY">
+            <summary>
+            领料需求数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CQTY">
+            <summary>
+            备料数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CCURRENT_QTY">
+            <summary>
+            上料后剩余数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.COVER_QTY">
+            <summary>
+            超发数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CREASON">
+            <summary>
+            产品到线边仓来的原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD">
+            <summary>
+            线别仓记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CBARCODE">
+            <summary>
+            产品条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CITEM_ID">
+            <summary>
+            产品id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CITEM_NO">
+            <summary>
+            产品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CITEM_NAME">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CMI_DTL_ID">
+            <summary>
+            备料单子表id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CMI_NO">
+            <summary>
+            备料单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CCURRENT_QTY">
+            <summary>
+            当前数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CBARCODE_QTY">
+            <summary>
+            条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CSOURCE_ID">
+            <summary>
+            来源id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CREASON">
+            <summary>
+            原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_LINE_WAREHOUSE_RECORD.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE">
+            <summary>
+            成品仓条码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CBARCODE_TYPE">
+            <summary>
+            条码类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSRC_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSRC_ID">
+            <summary>
+            来源记录ID（这里保存的是采购订单交付表的ID）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CQTY">
+            <summary>
+            条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CBALANCE_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CUSE_QTY">
+            <summary>
+            使用数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CLOSS_QTY">
+            <summary>
+            调整数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CPRODUCTION_DATETIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CLOT_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSUPPLIER_LOT_NO">
+            <summary>
+            供应商批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CPACKING_ID">
+            <summary>
+            包装条码ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CPACKING_DATETIME">
+            <summary>
+            包箱时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSPLIT_ID">
+            <summary>
+            上级条码ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSPLIT_DATETIME">
+            <summary>
+            拆分时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CPRINT_TIMES">
+            <summary>
+            打印次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSTATUS">
+            <summary>
+            条码状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSOURCE_ID">
+            <summary>
+            来源ID(来源于TBL_SRM_PO_DETAIL)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CEXPIRATION_TIME">
+            <summary>
+            有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CSCRAP_TIME">
+            <summary>
+            条码报废时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_PRODUCT_BARCODE.CPI_DTL_ID">
+            <summary>
+            入库单明细ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING">
+            <summary>
+            盘点单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CSTOCKTAKING_NO">
+            <summary>
+            盘点单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CSTOCKTAKING_TYPE">
+            <summary>
+            盘点类型  数据字典 WMS_STOCKTAKING_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CSTART_DATE">
+            <summary>
+            盘点开始日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CEND_DATE">
+            <summary>
+            盘点结束日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CUSER_NAME">
+            <summary>
+            盘点员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CSTATUS">
+            <summary>
+            单据状态  1待提交、2已提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CSTOCKTAKING_ID">
+            <summary>
+            主表ID  TBL_WMS_STOCKTAKING
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CLOCATION_ID">
+            <summary>
+            货位ID  TBL_WMS_LOCATION
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CWAREHOUSE_ID">
+            <summary>
+            仓库ID  TBL_WMS_WAREHOUSE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CITEM_ID">
+            <summary>
+            产品ID  TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CQTY">
+            <summary>
+            盘点数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CLOSS_QTY">
+            <summary>
+            盘亏数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CSURPLUS_QTY">
+            <summary>
+            盘盈数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.Models.TBL_WMS_STOCKTAKING_DTL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_BD_ITEM">
+            <summary>
+            TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_NO">
+            <summary>
+            物料/产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_VERSION">
+            <summary>
+            版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_NAME">
+            <summary>
+            物料/产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_SPEC">
+            <summary>
+            物料/产品规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_DESC">
+            <summary>
+            物料/产品描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CROUTE_ID">
+            <summary>
+            工艺流程ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_BARCODE">
+            <summary>
+            物料/产品条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CLOT_QTY">
+            <summary>
+            工单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_CONTROL_TYPE">
+            <summary>
+            管控类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_TYPE_ID">
+            <summary>
+            物料/产品类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CITEM_SOURCE">
+            <summary>
+            物料/产品来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CUSTOMER_CODE">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM.CLAYER">
+            <summary>
+            层级
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE">
+            <summary>
+            TBL_BD_ITEM_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CITEM_TYPE_NO">
+            <summary>
+            类别代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CITEM_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CITEM_TYPE_BARCODE">
+            <summary>
+            类别条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CITEM_CONTROL_TYPE">
+            <summary>
+            管控方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CPARENT_TYPE_ID">
+            <summary>
+            上级分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CITEM_TYPE_PATH">
+            <summary>
+            类别路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_ITEM_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE">
+            <summary>
+            标签表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CTEMPLATE_NO">
+            <summary>
+            模板编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CTEMPLATE_NAME">
+            <summary>
+            模板名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CTEMPLATE_DESC">
+            <summary>
+            模板描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CTEMPLATE_CONTENT">
+            <summary>
+            模板内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CTEMPLATE_GROUP_ID">
+            <summary>
+            模板分组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CTEMPLATE_PATH">
+            <summary>
+            模板路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_BD_TEMPLATE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_SRM_PO">
+            <summary>
+            采购单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CPURCHASE_TYPE">
+            <summary>
+            采购方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CPURCHASE_DATE">
+            <summary>
+            采购日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CIS_MANUAL">
+            <summary>
+            是否手动录入
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CBUSINESS_TYPE">
+            <summary>
+            业务类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CCHANGE_DATETIME">
+            <summary>
+            变更时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CREVIEW_DATETIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CPERSON_ID">
+            <summary>
+            采购员ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CDEPT_ID">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY">
+            <summary>
+            采购订单交付数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CPO_DETAIL_ID">
+            <summary>
+            采购订单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CBATCH_CODE">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CASSIGNED_QTY">
+            <summary>
+            分配数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CDELIVERED_QTY">
+            <summary>
+            送货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CGENERATE_BARCODE_QTY">
+            <summary>
+            已打条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CIN_STOCK_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CSUPPLIER_CONFIRM_DELIVERY_DATE">
+            <summary>
+            供应商回复交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CSUPPLIER_CONFIRM_REMARK">
+            <summary>
+            供应商备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DELIVERY.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL">
+            <summary>
+            采购订单明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CPO_ID">
+            <summary>
+            采购订单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CSEQ">
+            <summary>
+            订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CQTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CASSIGNED_QTY">
+            <summary>
+            分配数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CDELIVERED_QTY">
+            <summary>
+            交货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CGENERATE_BARCODE_QTY">
+            <summary>
+            已打条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CIN_STOCK_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CDELIVERY_DATETIME">
+            <summary>
+            交货日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CCHANGE_DATETIME">
+            <summary>
+            变更时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CORIGIN_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CBUSINESS_BILL_CODE">
+            <summary>
+            业务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CSUPPLIER_NO">
+            <summary>
+            供应商编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_PO_DETAIL.CADDRESS">
+            <summary>
+            供应商地址
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING">
+            <summary>
+            送货单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CBILL_TYPE">
+            <summary>
+            单据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CPURCHASE_TYPE">
+            <summary>
+            采购类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CRECEIVING_NO">
+            <summary>
+            收货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CRECEIVING_DATE">
+            <summary>
+            收获日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CRECEIVING_USER">
+            <summary>
+            收货人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CRECEIVING_DEPT">
+            <summary>
+            收货部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CBUSINESS_TYPE">
+            <summary>
+            业务类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_BARCODE">
+            <summary>
+            送货单条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_BARCODE.CRECEIVING_DTL_ID">
+            <summary>
+            收货单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL">
+            <summary>
+            送货单明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CRECEIVING_ID">
+            <summary>
+            收货单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CRECEIVING_NO">
+            <summary>
+            收货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSEQ">
+            <summary>
+            收货单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CBATCH_CODE">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CPO_SEQ">
+            <summary>
+            采购订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CPO_QTY">
+            <summary>
+            采购数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CPO_DETAIL_ID">
+            <summary>
+            采购单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CPO_DELIVERY_ID">
+            <summary>
+            采购单交付ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CDELIVER_QTY">
+            <summary>
+            供应商送货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CRECEIVING_QTY">
+            <summary>
+            收货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CGOOD_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CNG_QTY">
+            <summary>
+            不合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CINSOTCK_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CINSPECT_DATETIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CINSPECT_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CINSPECT_RESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CINSTOCK_DATETIME">
+            <summary>
+            入库时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSOURCE_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSOURCE_NO">
+            <summary>
+            来源单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSO">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CEMERGENCY_LEVEL">
+            <summary>
+            来料检验紧急程度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSUPPLIER_NO">
+            <summary>
+            供应商编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CADDRESS">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SRM_RECEIVING_DTL.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_SYS_USER_SUPPLIER_MAP">
+            <summary>
+            用户和供应商关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SYS_USER_SUPPLIER_MAP.CUSER_ID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SYS_USER_SUPPLIER_MAP.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_SYS_USER_SUPPLIER_MAP.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_AREA">
+            <summary>
+            仓库区域
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_AREA.CAREA_CODE">
+            <summary>
+            区域代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_AREA.CAREA_NAME">
+            <summary>
+            区域名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_AREA.CAREA_DESC">
+            <summary>
+            区域描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_AREA.CPERSON_ID">
+            <summary>
+            区域管理员ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_AREA.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_AREA.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_AREA.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE">
+            <summary>
+            物料条码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CBARCODE_TYPE">
+            <summary>
+            条码类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSRC_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSRC_ID">
+            <summary>
+            来源记录ID（这里保存的是采购订单交付表的ID）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CQTY">
+            <summary>
+            条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CBALANCE_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CUSE_QTY">
+            <summary>
+            使用数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CLOSS_QTY">
+            <summary>
+            调整数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CPRODUCTION_DATETIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CLOT_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSUPPLIER_LOT_NO">
+            <summary>
+            供应商批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CPACKING_ID">
+            <summary>
+            包装条码ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CPACKING_DATETIME">
+            <summary>
+            包箱时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSPLIT_ID">
+            <summary>
+            上级条码ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSPLIT_DATETIME">
+            <summary>
+            拆分时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CPRINT_TIMES">
+            <summary>
+            打印次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSTATUS">
+            <summary>
+            条码状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSOURCE_ID">
+            <summary>
+            来源ID(来源于TBL_SRM_PO_DETAIL)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CEXPIRATION_TIME">
+            <summary>
+            有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSCRAP_TIME">
+            <summary>
+            条码报废时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSTORAGE_TIME">
+            <summary>
+            入库日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSUPPLIER_NO">
+            <summary>
+            供应商编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CLOCATION_CODE">
+            <summary>
+            货位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CWAREHOUSE_NAME">
+            <summary>
+            仓库
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSTATUS_NAME">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CTOTAL">
+            <summary>
+            总数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CLOCATION_SN">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSPLIT_QTY">
+            <summary>
+            拆分数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CNEW_LOCATION_SN">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CMI_DTL_ID">
+            <summary>
+            领料单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CIS_PRINT">
+            <summary>
+            是否打印条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CPI_DTL_ID">
+            <summary>
+            入库明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CERP_LOT_NO">
+            <summary>
+            ERP批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CIS_BARCODE_TYPE">
+            <summary>
+            是否有条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSUM_QTY">
+            <summary>
+            包装条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CEFFECTIVE_STATUS">
+            <summary>
+            是否超期 2 已超期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CSO_NO">
+            <summary>
+            销售订单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE_HISTORY">
+            <summary>
+            物料条码操作历史表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE_HISTORY.CBARCODE">
+            <summary>
+            条码编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE_HISTORY.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE_HISTORY.CBARCODE_STATUS">
+            <summary>
+            条码状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_BARCODE_HISTORY.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_ITEM_LOCATION">
+            <summary>
+            物料默认货位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_LOCATION.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_LOCATION.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE">
+            <summary>
+            物料包装条码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CPARENT_ID">
+            <summary>
+            父级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CSTATUS">
+            <summary>
+            关闭状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CBALANCE_QTY">
+            <summary>
+            包装箱下物料数量综合
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_PACKING_BARCODE.RECEIVING_DTL_CID">
+            <summary>
+            送货单明细CID 
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE">
+            <summary>
+            物料标签绑定表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE.CITEM_TYPE_ID">
+            <summary>
+            物料类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE.MINTEMPLATEID">
+            <summary>
+            最小包装模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_ITEM_TEMPLATE.PACKTEMPLATEID">
+            <summary>
+            包装箱模板ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_LOCATION">
+            <summary>
+            仓库货位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CWAREHOUSE_CODE">
+            <summary>
+            仓库编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CWAREHOUSE_NAME">
+            <summary>
+            仓库
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CLOCATION_SN">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CLOCATION_CODE">
+            <summary>
+            货位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CLOCATION_NAME">
+            <summary>
+            货位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CAREA_ID">
+            <summary>
+            库区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CAREA_CODE">
+            <summary>
+            库区编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CAREA_NAME">
+            <summary>
+            库区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CSHELVES_CODE">
+            <summary>
+            货架编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CSHELVES_NAME">
+            <summary>
+            货架名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CPACKING_SEQ">
+            <summary>
+            拣货顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CMAX_CAPACITY">
+            <summary>
+            最大容量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CMAX_WEIGHT">
+            <summary>
+            最大重量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CTYPE">
+            <summary>
+            货位类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CTYPE_NAME">
+            <summary>
+            货位类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_LOCATION.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_MI">
+            <summary>
+            备料单主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CMI_TYPE">
+            <summary>
+            备料来源单类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CMI_NO">
+            <summary>
+            单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CDEPARTMENT_ID">
+            <summary>
+            生产部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CDEPARTMENT_CODE">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CMITEM_USER">
+            <summary>
+            物料员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CMO_ID">
+            <summary>
+            生产工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CMO">
+            <summary>
+            生产工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CSOURCE_BILL_TYPE">
+            <summary>
+            来源单源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CSOURCE_BILL_NO">
+            <summary>
+            来源单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CSOURCE_BILL_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CMI_DATETIME">
+            <summary>
+            备料单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI.CWC_ID">
+            <summary>
+            线体Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_MI_BARCODE">
+            <summary>
+            备料条码表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL">
+            <summary>
+            备料单子表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CMI_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CWP_CODE">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CSTATION_CODE">
+            <summary>
+            工站编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CSOURCE_BILL_TYPE">
+            <summary>
+            来源单源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CSOURCE_BILL_NO">
+            <summary>
+            来源单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CSOURCE_BILL_ROW">
+            <summary>
+            来源单行
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CMO_QTY">
+            <summary>
+            工单标准用量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CLOSS_RATE">
+            <summary>
+            生产损耗率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CQTY">
+            <summary>
+            应发数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CSEND_QTY">
+            <summary>
+            累计发料数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CRETURN_QTY">
+            <summary>
+            退料数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CSOURCE_BILL_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_MI_DTL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_PI">
+            <summary>
+            出入库主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CBILL_TYPE">
+            <summary>
+            单据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CPI_NO">
+            <summary>
+            单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CSR_FLAG">
+            <summary>
+            收发标志；1为收；0为发--入库为'0'  0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CRB_FLAG">
+            <summary>
+            红蓝标识；1为正；-1为负--入库为'1' -1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CCUSTOMER_CODE">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CSALESMAN_CODE">
+            <summary>
+            业务员编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CDEPT_CODE">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CWAREHOUSE_USER">
+            <summary>
+            仓管员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CBILL_SOURCE">
+            <summary>
+            单据来源 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CERP_STATUS">
+            <summary>
+            ERP接口状态；0新增；1修改；2删除；9调用成功，10调用失败
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CPI_DATETIME">
+            <summary>
+            业务日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CPI_ID">
+            <summary>
+            //主表关联ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CBARCODE_TYPE">
+            <summary>
+            条码类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.PI_DTL_ID">
+            <summary>
+            入库单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CLOCATION_ID">
+            <summary>
+            入库单明细货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI.CLOCATION_SN">
+            <summary>
+            入库单明细货位SN
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_PI_BARCODE">
+            <summary>
+            出入库条码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_BARCODE.CPI_DTL_ID">
+            <summary>
+            出入库子表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL">
+            <summary>
+            出入库明细表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CBATCH_NO">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CRB_FLAG">
+            <summary>
+            红蓝标识；1为正；-1为负
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CQTY">
+            <summary>
+            实际出入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CNUMBER">
+            <summary>
+            实际出入库件数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CSOURCE_BILL_TYPE">
+            <summary>
+            来源单类型；收货单、工单领料单、其他领料、退料…
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CSOURCE_BILL_ID">
+            <summary>
+            来源单ID；收货单：收货单子表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CSOURCE_BILL_NO">
+            <summary>
+            来源单单号；收货单：收货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CPO">
+            <summary>
+            采购订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CSALE_NO">
+            <summary>
+            销售订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CMO">
+            <summary>
+            生产工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CSTATUS">
+            <summary>
+            状态；0待入库，1已入库，2已备料，3已出库
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CERP_STATUS">
+            <summary>
+            ERP接口状态；0新增；1修改；2删除；9调用成功，10调用失败
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CDETAILS">
+            <summary>
+            明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PI_DTL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_PS">
+            <summary>
+            出货单主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CPS_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CPS_NO">
+            <summary>
+            单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CPS_DATETIME">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CCUSTOMER_ID">
+            <summary>
+            客户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CDEPARTMENT_ID">
+            <summary>
+            销售部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CSALESMAN_CODE">
+            <summary>
+            业务员编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CDELIVERY_USER">
+            <summary>
+            送货员编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CCHECK_USER">
+            <summary>
+            检验员编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CWAREHOUSE_USER">
+            <summary>
+            仓管员编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CSOURCE_BILL_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CITEM_ID">
+            <summary>
+            出库物料
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CQTY">
+            <summary>
+            出库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CLOCATION_ID">
+            <summary>
+            出库货位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CWAREHOUSE_NAME">
+            <summary>
+            仓库名称名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CDELIVERY_USER_NAME">
+            <summary>
+            送货员名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CCHECK_USER_NAME">
+            <summary>
+            检验员名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS.CWAREHOUSE_USER_NAME">
+            <summary>
+            仓管员名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_PS_BARCODE">
+            <summary>
+            出货单条码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_BARCODE.CPS_DTL_ID">
+            <summary>
+            出货单子表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL">
+            <summary>
+            出货单明细表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CLOC_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CCUSTOMER_BILL_NO">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CCUSTOMER_BILL_ROW">
+            <summary>
+            客户订单行
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CCUSTOMER_ITEM_CODE">
+            <summary>
+            客户物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CSALES_BILL_NO">
+            <summary>
+            销售订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CSALES_BILL_ROW">
+            <summary>
+            销售订单行
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CQTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CSHIPMENTS_SUM_QTY">
+            <summary>
+            累计出货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CSHIPMENTS_QTY">
+            <summary>
+            累计备货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CMI_QTY">
+            <summary>
+            备货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CPS_QTY">
+            <summary>
+            CPS_QTY	发货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CSOURCE_BILL_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.REMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CPSID">
+            <summary>
+            主表关联ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CLOC_NAME">
+            <summary>
+            货位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_PS_DTL.CITEM_NO">
+            <summary>
+            产品NO
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER">
+            <summary>
+            销售订单表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CSO_TYPE">
+            <summary>
+            订单类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CSO_NO">
+            <summary>
+            订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CSO_TIME">
+            <summary>
+            订单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CCUSTOMER_ID">
+            <summary>
+            客户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CCUSTOMER_CODE">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CSALES_DEPT">
+            <summary>
+            销售部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CSALES_MAN">
+            <summary>
+            业务员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CDELIVERY_ADDR">
+            <summary>
+            交货地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CORIG_CUSTOMER">
+            <summary>
+            CORIG_CUSTOMER	关联原客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE1">
+            <summary>
+            预留字段1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE2">
+            <summary>
+            预留字段2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE3">
+            <summary>
+            预留字段3
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE4">
+            <summary>
+            预留字段4
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE5">
+            <summary>
+            预留字段5
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE6">
+            <summary>
+            预留字段6
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE7">
+            <summary>
+            预留字段7
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE8">
+            <summary>
+            预留字段8
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE9">
+            <summary>
+            预留字段9
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_SALES_ORDER.CRESERVE10">
+            <summary>
+            预留字段10
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE">
+            <summary>
+            仓库信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CWAREHOUSE_CODE">
+            <summary>
+            仓库编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CWAREHOUSE_NAME">
+            <summary>
+            仓库名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CWAREHOUSE_TYPE_ID">
+            <summary>
+            仓库分类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CWAREHOUSE_ADDRESS">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CDEPARTMENT_CODE">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CPERSON_ID">
+            <summary>
+            管理员ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CIS_BATCH">
+            <summary>
+            是否批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CIS_POSITION">
+            <summary>
+            是否货位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CIS_PRINT">
+            <summary>
+            是否打条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE">
+            <summary>
+            仓库类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CWAREHOUSE_TYPE_CODE">
+            <summary>
+            类别代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CWAREHOUSE_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CWAREHOUSE_TYPE_PROPERTY">
+            <summary>
+            仓库属性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CIS_BATCH_CTRL">
+            <summary>
+            是否批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CIS_LOCATION_CTRL">
+            <summary>
+            是否货位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CIS_CHECK">
+            <summary>
+            是否检验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CIS_PRINT">
+            <summary>
+            是否打条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.WMS.TBL_WMS_WAREHOUSE_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.VW_WMS_INVENTORY_ERP">
+            <summary>
+            ERP库存
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.WMS.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.WMS.WriteErp.WriteErpSpc(SqlSugar.SqlSugarClient,System.Int32,System.String)">
+            <summary>
+            仓库回写ERP存储过程
+            </summary>
+            <param name="db"></param>
+            <param name="orderNo">单号（送货单、入库单、出库单）</param>
+            <param name="orderType">单据类型：1来料暂时、2IQC检验、3物料入库、4备料下架</param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CPI_NO">
+            <summary>
+            入库单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CDATETIME_MODIFIED">
+            <summary>
+            入库日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CPI_DATE">
+            <summary>
+            入库日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CPI_USER">
+            <summary>
+            入库人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CITEM_NAME">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CDELIVER_QTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CSUM_PKGQTY">
+            <summary>
+            箱数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CPKG_DTL">
+            <summary>
+            明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.WMS_PRINT_MODEL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.TBL_BD_CUSTOMER">
+            <summary>
+            TBL_BD_CUSTOMER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CUSTOMER_NO">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CUSTOMER_SHORT_NO">
+            <summary>
+            客户简码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CUSTOMER_SHORT">
+            <summary>
+            客户简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CADDRESS">
+            <summary>
+            客户地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CPHONE">
+            <summary>
+            联系电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CUSER">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CSOURCE_ID">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CUSTOMER_DESC">
+            <summary>
+            客户描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CBUSINESS_TYPE">
+            <summary>
+            商机类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CRECORD_DATE">
+            <summary>
+            商机登记日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CGROUP_COMPANY">
+            <summary>
+            集团公司
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CCUSTOMER_TYPE">
+            <summary>
+            客户分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CSALES_ID">
+            <summary>
+            销售人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CBUSINESS_STATUS">
+            <summary>
+            商机状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CINDUSTRY_ID">
+            <summary>
+            所属行业
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CPROVINCE_ID">
+            <summary>
+            所属省
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CCITY_ID">
+            <summary>
+            所属市
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CTEL">
+            <summary>
+            固定电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CFAX">
+            <summary>
+            传真
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CREGISTER_DATE">
+            <summary>
+            成立日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CREGISTERED_CAPITAL">
+            <summary>
+            注册资金（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CSTAFF_SIZE">
+            <summary>
+            人员规模（人）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CYEARLY_OUTPUT_VALUE">
+            <summary>
+            年产值（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CAUDIT_STATUS">
+            <summary>
+            审核状态(10:审核中,20:审核通过,30:审核未通过)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_BD_CUSTOMER.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL">
+            <summary>
+            生产退料记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CMI_DTL_ID">
+            <summary>
+            备料单子表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CRETURN_QTY">
+            <summary>
+            退料数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CRETURN_TYPE">
+            <summary>
+            退料类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CSTATUS">
+            <summary>
+            状态：0待入库、1已入库
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CLOCATION_SN">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CCONFIRM_USER">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_WMS_RETURN_MATERIAL.CCONFIRM_DATE">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+    </members>
+</doc>

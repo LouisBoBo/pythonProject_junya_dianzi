@@ -1,0 +1,4103 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.Unqualified</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.Unqualified.ApplyController">
+            <summary>
+            不合格品
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.UpdateProcessRule(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.UnqualifiedApplyDTO)">
+            <summary>
+            新增、修改不合格品处理申请单
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetUp(CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY)">
+            <summary>
+            取回
+            </summary>
+            <param name="moodel"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetUpOk(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            取回确定
+            </summary>
+            <param name="cids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetWipLot(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取在制品WIP
+            </summary>
+            <param name="processId"></param>
+            <param name="itemId"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.CustomsDeclaration(System.Int64[])">
+            <summary>
+            关单
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetWipMoLot(System.Int64)">
+            <summary>
+            根据ID  获取当前工单数据
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetDefectDatas(System.Int64)">
+            <summary>
+            根据ID  获取当前责任工序数据
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetQmUnqualifiedApply(System.String,System.Int32,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.String,System.Nullable{System.Int64},System.Int64,System.Nullable{System.Int64})">
+            <summary>
+            查看不合格品处理申请单
+            </summary>
+            <param name="code"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="type">0不合格品查询、10处理方案</param>
+            <param name="defftId"></param>
+            <param name="itemId"></param>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.AddUnqualifiedInspection(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.UnqualifiedInspectionDTO)">
+            <summary>
+            新增检验项目要求
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.AddUnqualifiedIpqcOk(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.UnqualifiedIpqcOkDTO)">
+            <summary>
+            新增IPQC检验结果确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetImg(System.Int64,System.Int32)">
+            <summary>
+            获取已经上传的图片
+            </summary>
+            <param name="id"></param>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetFGProcess(System.Int64,System.Int64)">
+            <summary>
+            获取当前工单发起工序前所有工序
+            </summary>
+            <param name="id"></param>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetProductProcess(System.Int64)">
+            <summary>
+            获取当前料号，MI所有工序
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetFGProcessLinks(System.Int64,System.Int64)">
+            <summary>
+            获取当前工序id和产品id 获取当前工序配方
+            </summary>
+            <param name="itemId"></param>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.NewGetFGProcessLinks(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.QueryProcessDTO)">
+            <summary>
+            获取当前工序id和产品id 获取当前工序配方
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.AddFGProcessLink(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.UnqualifiedProcessDTO)">
+            <summary>
+            新增返工流程--处理方案提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetFGProcessLink(System.Int64)">
+            <summary>
+            获取返工流程工序
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetFGProcessLinkDil(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取返工流程工序参数
+            </summary>
+            <param name="id"></param>
+            <param name="processId"></param>
+            <param name="itemNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetProcessRecipe(System.Int64,System.Int64)">
+            <summary>
+            获取返工流程工序和配方参数
+            </summary>
+            <param name="id"></param>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.CheckUnqualifiedApply(CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL)">
+            <summary>
+            不合格品审批流程
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetCheckUnqualifiedApply(System.Int64)">
+            <summary>
+            查看当前审批流程
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetProcess(System.String)">
+            <summary>
+            查询工序
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetBdItem(System.String)">
+            <summary>
+            查询产品型号
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetWip(System.String)">
+            <summary>
+            查询在线WIP
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetMo(System.String,System.Int64)">
+            <summary>
+            查询工单
+            </summary>
+            <param name="code"></param>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetCudtomer(System.String)">
+            <summary>
+            查询客户代码
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.UploadImages(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            文件上传流
+            </summary>
+            <param name="formFile"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.UnqualifiedConfirm(CI.Server.Plugins.Unqualified.UnqualifiedConfirm)">
+            <summary>
+            不合格品-IPQC效果-品质确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.UnqualifiedSolution(CI.Server.Plugins.Unqualified.UnqualifiedConfirm)">
+            <summary>
+            二次不合格品处理方案
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetControlLink(System.Int64)">
+            <summary>
+            管制续流
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.GetAcceptLink(System.Int64)">
+            <summary>
+            特采
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.ApplyController.SaveUnqualifiedRecipe(System.Collections.Generic.List{CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE})">
+            <summary>
+            保存返修配方项
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.CorreciomController">
+            <summary>
+            纠正单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.AddApply(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_APPLY_DTO)">
+            <summary>
+            新增纠正单申请
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.AddJl(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_JL_DTO)">
+            <summary>
+            新增机理图
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.GetApplyAll(System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Int32,System.Int32,System.Int32)">
+            <summary>
+            根据单号 LOT 工序名称 纠正单申请
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.AddCauseAnalysis(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO)">
+            <summary>
+            新增产生原因分析
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.GetCauseAnalysis(System.Int64)">
+            <summary>
+            查询原因分析
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.GetMeasure(System.Int64)">
+            <summary>
+            查询原因纠正措施
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.Check(CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_SIGNATORY)">
+            <summary>
+            改善团队会签、责任经理审批
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.Verify(CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_VERIFY_DTO)">
+            <summary>
+            纠正单管理人员验证措施执行情况
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.GetVerify(System.Int64)">
+            <summary>
+            查看纠正单管理人员验证措施执行情况
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.OpenLast(CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY)">
+            <summary>
+            纠正单管理人员确认改善目标达成情况
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.CloseOrder(CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY)">
+            <summary>
+            关单审批
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.GetCheck(System.Int64)">
+            <summary>
+            查询会签记录
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.GetImg(System.Int64,System.Int32)">
+            <summary>
+            获取图片
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.CorreciomController.GetLot(System.Int64)">
+            <summary>
+            查询LOT
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.OqaController">
+            <summary>
+            OQA检验
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.OqaController.GetOqaDatas(CI.Server.Plugins.QM.Unqualified.DTO.QueryOqaDatasDTO,System.Int32,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            OQA 检验查询接口 包括了详细信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="start"></param>
+            <param name="end"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.OqaController.GetOqaDataDetail(System.Int64)">
+            <summary>
+            通过Cid获取OQA主表的详细信息
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.OqaController.AddOqaDatas(CI.Server.Plugins.QM.Unqualified.DTO.OqaDataDetail)">
+            <summary>
+            新增 OQA记录
+            </summary>
+            <param name="oqaDatasDTO"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.OqaController.UpdateOqaDatas(CI.Server.Plugins.QM.Unqualified.DTO.OqaDataDetail)">
+            <summary>
+            更新OQA记录
+            </summary>
+            <param name="oqaDatasDTO"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Unqualified.OqaController.DeleteOqaDatas(System.Int64)">
+            <summary>
+            删除OQA记录
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.UnqualifiedConfirm">
+            <summary>
+            不合格品-品质确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.UnqualifiedConfirm.CSOLUTION">
+            <summary>
+            处理方案
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.UnqualifiedConfirm.PROCESS_DATAS">
+            <summary>
+            品质确认数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.UnqualifiedConfirm.CONTROL_DATAS">
+            <summary>
+            不合格品管制续流
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.UnqualifiedConfirm.ACCEPT_DATAS">
+            <summary>
+            不合格品特采
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.WorkUnitLotDto.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.WorkUnitLotDto.ProcessId">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ID">
+            <summary>
+            记录ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.DoFactory">
+            <summary>
+            调出工厂
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ProductID">
+            <summary>
+            产品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.PassType">
+            <summary>
+            调拨类型（厂间互调/厂内调拨等）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.OutQty">
+            <summary>
+            调出数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.OutWip">
+            <summary>
+            调出在制品数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.OutUnit">
+            <summary>
+            调出单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.OutProcessID">
+            <summary>
+            调出工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.InQty">
+            <summary>
+            调入数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.InWIP">
+            <summary>
+            调入在制品数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.InUnit">
+            <summary>
+            调入单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.InProcessID">
+            <summary>
+            调入工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.LayoutFor">
+            <summary>
+            生产线别（P1/P2等）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ProductStyle">
+            <summary>
+            产品类型（量产板/样品等）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.FlowCardState">
+            <summary>
+            流程卡状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.LayerNum">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ScrapUnit">
+            <summary>
+            报废单位数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ScrapSet">
+            <summary>
+            报废SET数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsRework">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ReworkOutID">
+            <summary>
+            返工调出单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ReworkReason">
+            <summary>
+            返工原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ReworkCount">
+            <summary>
+            返工次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.FPCParamNo">
+            <summary>
+            FPC参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.DoYear">
+            <summary>
+            业务年度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.DoWeek">
+            <summary>
+            业务周别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsEntrust">
+            <summary>
+            是否委托加工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.EntrustQty">
+            <summary>
+            委托加工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.Keyin">
+            <summary>
+            录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.KeyinTime">
+            <summary>
+            录入时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.OldProductIDofEcn">
+            <summary>
+            ECN变更前产品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.OldFlowcardNoOfEcn">
+            <summary>
+            ECN变更前流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.PackingID">
+            <summary>
+            包装ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsClacOutput">
+            <summary>
+            是否计算产出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsFI">
+            <summary>
+            是否成品调拨
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.FIID">
+            <summary>
+            成品调拨单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsFIOut">
+            <summary>
+            是否成品调出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ProductEq">
+            <summary>
+            产品设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ProductEqKeyin">
+            <summary>
+            产品设备录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ProductEqKeyinTime">
+            <summary>
+            产品设备录入时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.Lot_Type">
+            <summary>
+            批次类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.OutsideFlag">
+            <summary>
+            是否外协
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsReturnGoods">
+            <summary>
+            是否退货
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsReworkOfStock">
+            <summary>
+            是否库存返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsSpec">
+            <summary>
+            是否特殊流程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.IsOPV">
+            <summary>
+            是否OPV
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.SpecFlag">
+            <summary>
+            特殊标记
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.LineTeam">
+            <summary>
+            生产班组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.PassTimeoutReason">
+            <summary>
+            调拨超时原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.MZLineTeam">
+            <summary>
+            制造线别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.SingleForkNum">
+            <summary>
+            单叉数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.JSDevice">
+            <summary>
+            加工设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.JSXianBie">
+            <summary>
+            加工线别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.PTHLine">
+            <summary>
+            PTH线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.Remark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.ProPCSArea">
+            <summary>
+            产品PCS面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.SalePCSArea">
+            <summary>
+            产品PCS面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.MaterialTransferRecord.PNLperPCS">
+            <summary>
+            每PCS的PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ProductionBatch.BatchControlNo">
+            <summary>
+            批量管控号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ProductionBatch.BatchControlNoIsOver">
+            <summary>
+            批量管控号是否结束
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.FlowCardOperation.ProductID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.FlowCardOperation.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.FlowCardOperation.Unit">
+            <summary>
+            单位（P=件）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.FlowCardOperation.ProcessID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.FlowCardOperation.DeleteReason">
+            <summary>
+            删除原因（如：流程卡作废）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.FlowCardOperation.Operator">
+            <summary>
+            操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.FlowCardOperation.OperationTime">
+            <summary>
+            操作时间（格式：yyyy-MM-dd HH:mm:ss）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ERP_WIP_ONLINE.ProductID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ERP_WIP_ONLINE.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ERP_WIP_ONLINE.Wip">
+            <summary>
+            WIP数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ERP_WIP_ONLINE.Unit">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ERP_WIP_ONLINE.ProcessID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ERP_WIP_ONLINE.ScrapUnit">
+            <summary>
+            报废数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.ERP_WIP_ONLINE.IsRework">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_VERIFY_DTO.CIS_FILE">
+            <summary>
+            纠正措施是否已经文件化
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_VERIFY_DTO.CIS_IMPROVE_TARGET">
+            <summary>
+            是否达成改善目标
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_VERIFY_DTO.CIS_CLOSE">
+            <summary>
+            是否关闭
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_VERIFY_DTO.CIS_AGAIN">
+            <summary>
+            是否需要重新纠正
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_VERIFY_DTO.CLINK_NO">
+            <summary>
+            纠正单关联编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO.CTEST_REQUIREMENT">
+            <summary>
+            文件是否有检验要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO.CTRAINING_REQUIREMENT2">
+            <summary>
+            培训资料是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO.CMSA_MISSING">
+            <summary>
+            MSA是否有缺失
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO.CFILE_REQUIREMENT">
+            <summary>
+            文件规范是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO.CTRAINING_REQUIREMENT1">
+            <summary>
+            培训资料是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO.CCHECKLIST_REQUIREMENT">
+            <summary>
+            现场点检表是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.TBL_QM_CORRECTION_CAUSE_DTO.CDESIGN_SPEC_MISSING">
+            <summary>
+            设计规范是否有缺失
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.UnqualifiedApplyDTO.UnqualifiedLot">
+            <summary>
+            不合格品流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.GetLineAssayItems_ReturnArgs.UnqualifiedApplyDTO.UnqualifiedDefect">
+            <summary>
+            不合格品责任单位
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_3RD_API_INTERACTION_LOG">
+            <summary>
+            接口日志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_3RD_API_INTERACTION_LOG.CAPI_URL">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_3RD_API_INTERACTION_LOG.CREQUEST_MESSAGE">
+            <summary>
+            请求报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_3RD_API_INTERACTION_LOG.CRESPONSE_MESSAGE">
+            <summary>
+            响应报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_3RD_API_INTERACTION_LOG.CPLUGIN_NAME">
+            <summary>
+            插件名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_3RD_API_INTERACTION_LOG.CCONTROLLER_NAME">
+            <summary>
+            controller名字
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER">
+            <summary>
+            TBL_BD_CUSTOMER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CUSTOMER_NO">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CUSTOMER_SHORT_NO">
+            <summary>
+            客户简码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CUSTOMER_SHORT">
+            <summary>
+            客户简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CADDRESS">
+            <summary>
+            客户地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CPHONE">
+            <summary>
+            联系电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CUSER">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CSOURCE_ID">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CUSTOMER_DESC">
+            <summary>
+            客户描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CBUSINESS_TYPE">
+            <summary>
+            商机类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CRECORD_DATE">
+            <summary>
+            商机登记日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CGROUP_COMPANY">
+            <summary>
+            集团公司
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CCUSTOMER_TYPE">
+            <summary>
+            客户分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CSALES_ID">
+            <summary>
+            销售人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CBUSINESS_STATUS">
+            <summary>
+            商机状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CINDUSTRY_ID">
+            <summary>
+            所属行业
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CPROVINCE_ID">
+            <summary>
+            所属省
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CCITY_ID">
+            <summary>
+            所属市
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CTEL">
+            <summary>
+            固定电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CFAX">
+            <summary>
+            传真
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CREGISTER_DATE">
+            <summary>
+            成立日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CREGISTERED_CAPITAL">
+            <summary>
+            注册资金（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CSTAFF_SIZE">
+            <summary>
+            人员规模（人）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CYEARLY_OUTPUT_VALUE">
+            <summary>
+            年产值（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CAUDIT_STATUS">
+            <summary>
+            审核状态(10:审核中,20:审核通过,30:审核未通过)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_CUSTOMER.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_BD_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_SMART_UNIT.CSMART_UNIT_NO">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_SMART_UNIT.CSMART_UNIT_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_SMART_UNIT.CSMART_UNIT_DESC">
+            <summary>
+            智能单元描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_SMART_UNIT.CSMART_UNIT_TYPE">
+            <summary>
+            类型：1智能单元类、2智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_SMART_UNIT.CPARENT">
+            <summary>
+            父级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_SMART_UNIT.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_BD_WC">
+            <summary>
+            TBL_BD_WC
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CWC_NO">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CWC_NAME">
+            <summary>
+            工作中心名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CWC_DESC">
+            <summary>
+            工作中心描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CWC_TYPE">
+            <summary>
+            工作中心类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CMAP_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CPARENT">
+            <summary>
+            父级工作中心ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CSEQ">
+            <summary>
+            父级工作中心下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CPARENT_WC_ID">
+            <summary>
+            父级工作中心ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CWC_PATH">
+            <summary>
+            工作中心路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_BD_WC.CSU_ID">
+            <summary>
+            智能单元ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_MI_PROCESS_FLOW">
+            <summary>
+            MI工艺流程信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_MO">
+            <summary>
+            TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            来源单号：配料单或生产批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CMO_LOT">
+            <summary>
+            流程卡号或LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CSEQ">
+            <summary>
+            批次顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CSTATUS">
+            <summary>
+            工单状态：来源数据字典SFC_MO_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型：10正常拆卡、11返工拆卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CPLAN_QTY_PCS">
+            <summary>
+            计划PCS数=报废数+完工数+在线数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CSCRAP_QTY_PCS">
+            <summary>
+            报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工入库数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID：ERP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CCUST_ORDER">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CEND_CUSTOMER">
+            <summary>
+            终端客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_MO.CUST_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY">
+            <summary>
+            纠正单申请
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CAPPLY_NO">
+            <summary>
+            申请单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CAPPLTY_TYPE">
+            <summary>
+            类型：1批量异常纠正单、2重复异常纠正单、3良率改善纠正单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CFACTORY">
+            <summary>
+            厂别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CDISCOVERY_TIME">
+            <summary>
+            发现时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CDISCOVERY_PROCESS">
+            <summary>
+            发现工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CDISCOVERER">
+            <summary>
+            发现人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CABNORMAL_DESC">
+            <summary>
+            异常描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CRESPONSIBLE_PROCESS">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CRESPONSIBLE_PROCESS_CONFIRMER">
+            <summary>
+            责任工序确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CGENERATION_IMPROVE_OWNER">
+            <summary>
+            产生改善负责人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CGENERATION_IMPROVE_TIME">
+            <summary>
+            产生改善处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.COUTFLOW_IMPROVE_OWNER">
+            <summary>
+            流出改善负责人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.COUTFLOW_IMPROVE_TIME">
+            <summary>
+            流出改善处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CRESPONSIBLE_MANAGER">
+            <summary>
+            责任经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CRESPONSIBLE_MANAGER_TIME">
+            <summary>
+            责任经理处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CIMPROVE_TARGET">
+            <summary>
+            改善目标
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CREQUIRED_COMPLETION_TIME">
+            <summary>
+            要求完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CQUALITY_ENGINEER">
+            <summary>
+            质量工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CQUALITY_ENGINEER_TIME">
+            <summary>
+            质量工程师确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CPROCESSING_TIME">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CINVOLVES_OUTFLOW">
+            <summary>
+            是否涉及异常流出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CDEFECT_DESC">
+            <summary>
+            缺陷产生机理图
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CINSPECT_DESC">
+            <summary>
+            检验项目良率达成解析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CANALYST_USER">
+            <summary>
+            分析人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CANALYST_TIME">
+            <summary>
+            分析时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CFILE_REQUIREMENT">
+            <summary>
+            文件规范是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CTRAINING_REQUIREMENT1">
+            <summary>
+            培训资料是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CCHECKLIST_REQUIREMENT">
+            <summary>
+            现场点检表是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CDESIGN_SPEC_MISSING">
+            <summary>
+            设计规范是否有缺失
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CTEST_REQUIREMENT">
+            <summary>
+            文件是否有检验要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CTRAINING_REQUIREMENT2">
+            <summary>
+            培训资料是否有要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CMSA_MISSING">
+            <summary>
+            MSA是否有缺失
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CIS_FILE">
+            <summary>
+            纠正措施是否已经文件化
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CIS_IMPROVE_TARGET">
+            <summary>
+            是否达成改善目标
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CIS_CLOSE">
+            <summary>
+            是否关闭
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CIS_AGAIN">
+            <summary>
+            是否需要重新纠正
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CCLOSE_USER">
+            <summary>
+            关单人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CCLOSE_TIME">
+            <summary>
+            关单时间
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CFORM_STATUS">
+            <summary>
+            表单状态10 产生原因分析： 20产生原因纠正措施：
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CLINK_NO">
+            <summary>
+            纠正单关联编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_APPLY.CSOLUTION">
+            <summary>
+            二次不合格品处理方案
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE">
+            <summary>
+            纠正单原因分析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE.CANALYST_TYPE">
+            <summary>
+            原因分析类型(产生原因分析/流出原因分析)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE.CCAUSE_TYPE">
+            <summary>
+            原因类型(产生原因/管理原因)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE.CWHY_LEVEL">
+            <summary>
+            Why层级(1-5)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE.CCONTENT">
+            <summary>
+            内容
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE">
+            <summary>
+            产生原因纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CMEASURE_TYPE">
+            <summary>
+            原因纠正措施(产生原因纠正措施/流出原因纠正措施)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CMEASURE">
+            <summary>
+            措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CPLAN_TIME">
+            <summary>
+            计划完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CISFILE">
+            <summary>
+            是否文件化
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CFILE_NO">
+            <summary>
+            文件编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CBUILD">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_CAUSE_MEASURE.CMEASURE_USER">
+            <summary>
+            负责人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_FILE">
+            <summary>
+            纠正单附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_FILE.CAPPLY_ID">
+            <summary>
+            申请ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_FILE.CFILE_PATH">
+            <summary>
+            附件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_FILE.CFILE_NAME">
+            <summary>
+            附件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_FILE.CTYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_FILE.CDESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT">
+            <summary>
+            纠正单流程卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CORDER_NO">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CDEFFIT_NAME">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CPRODUCT_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CINSPECTION_QTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CDEFECTIVE_QTY">
+            <summary>
+            不合格品数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_LOT.CDEFECTIVE_RATE">
+            <summary>
+            不合格率
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_SIGNATORY">
+            <summary>
+            会签人记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_SIGNATORY.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_SIGNATORY.CSIGNATORY_USER">
+            <summary>
+            会签人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_SIGNATORY.CSIGNATORY_TIME">
+            <summary>
+            会签时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_SIGNATORY.CLEVEL">
+            <summary>
+            职位
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY">
+            <summary>
+            措施实施状况及效果验证
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY.CDESC">
+            <summary>
+            纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY.CUSER">
+            <summary>
+            负责人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY.CDATE">
+            <summary>
+            实际验证日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY.CVERIFY">
+            <summary>
+            最终效果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY.CVERIFY_USER">
+            <summary>
+            验证人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_CORRECTION_VERIFY.CVERIFY_TIME">
+            <summary>
+            验证时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT">
+            <summary>
+            缺陷代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT.CPROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT.CDEFECT_NO">
+            <summary>
+            缺陷代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT.CDEFECT_NAME">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT.CDEFECT_DESC">
+            <summary>
+            缺陷描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT.CIS_KEY_DEFECT">
+            <summary>
+            是否重点确定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT.CIS_SCRAP">
+            <summary>
+            是否报废统计
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_DEFECT.CIS_FQC">
+            <summary>
+            是否FQC检验项
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_OQA_DEFECT">
+            <summary>
+            OQA缺陷记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_DEFECT.CDEFECT_CODE">
+            <summary>
+            缺陷代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_DEFECT.CDEFECT_NAME">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_DEFECT.CDEFECT_QUANTITY">
+            <summary>
+            缺陷数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_DEFECT.CDEFECT_REMARK">
+            <summary>
+            缺陷备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN">
+            <summary>
+            OQA检验主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CPRODUCT_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CCUSTOMER_NO">
+            <summary>
+            顾客编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CQR_CODE">
+            <summary>
+            二维码流程编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CBATCH_CONTROL_NUMBER">
+            <summary>
+            批次控制编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.COQA_INSPECTOR">
+            <summary>
+            OQA检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CFQC_INSPECTOR">
+            <summary>
+            FQC检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CFQC_INSPECTOR_1">
+            <summary>
+            FQC检验员1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CFQC_INSPECTOR_2">
+            <summary>
+            FQC检验员2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CFQC_INSPECTOR_3">
+            <summary>
+            FQC检验员3
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CCCD_INSPECTOR">
+            <summary>
+            CCD检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CPAINTING_BEFORE_AFTER">
+            <summary>
+            喷漆前后
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CCONTROL_FIRST_PIECE">
+            <summary>
+            控制首件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CSUBMISSION_TIMES">
+            <summary>
+            提交次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CSAMPLING_RESULT">
+            <summary>
+            抽样结果:1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CSAMPLING_QUANTITY">
+            <summary>
+            抽样数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CSHIFT">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CINVENTORY_CYCLE">
+            <summary>
+            库存周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CPROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CPOSITION">
+            <summary>
+            位置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CMI_CYCLE">
+            <summary>
+            MI周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CCHARACTERISTIC_FACE">
+            <summary>
+            特征面编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CGREEN_OIL_AREA">
+            <summary>
+            绿油区域编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.CPORCESS_NAME">
+            <summary>
+            工序名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.TBL_QM_OQA_DEFECT_LIST">
+            <summary>
+             缺陷表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.TBL_QM_OQA_QRCODE_LIST">
+            <summary>
+            QRCODE表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.TBL_BD_PROCESS_ITEM">
+            <summary>
+             一对一
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.TBL_SFC_WIP_LIST">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_OQA_MAIN.TBL_ITEM">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_OQA_QRCODE">
+            <summary>
+            OQA检验二维码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY">
+            <summary>
+            不合格品处理申请单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CFACTORY">
+            <summary>
+            厂别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CAPPLY_TYPE">
+            <summary>
+            流程类型：40待IPQC确认、50IPQC已确认、60取回、70取回确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CAPPLY_NO">
+            <summary>
+            申请单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CDISPOSAL_WAY">
+            <summary>
+            处理方式：返工返修、品质确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CFEATURE_TYPE">
+            <summary>
+            特性类别：产品特性、药水特性、过程特性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CAPPLY_DATE">
+            <summary>
+            发起时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CDISCOVERY_PROCESS_ID">
+            <summary>
+            发现工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CDEFECT_LEVEL">
+            <summary>
+            缺陷等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CAPPLY_USER">
+            <summary>
+            发起人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CCUSTOMER_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CITEM_ID">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CCUSTOMER_MODEL">
+            <summary>
+            客户型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CDEFECT_RATE">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CDISCOVERY_TIME">
+            <summary>
+            发现时机
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRESPONSIBLE_UNIT">
+            <summary>
+            责任单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRESPONSIBLE_USER">
+            <summary>
+            责任单位主管
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CDEFECT_ID">
+            <summary>
+            缺陷代码ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CDEFECT_AREA">
+            <summary>
+            缺陷面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CPROBLEM_DESCRIPTION">
+            <summary>
+            问题描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CFILE_PATH">
+            <summary>
+            附件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CINSPECTION_REMARK">
+            <summary>
+            检验项目备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CSTATUS">
+            <summary>
+            状态：1新增、3已完成、4已取回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CTOTAL_TIME">
+            <summary>
+            总共用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CNEXT_NODE">
+            <summary>
+            下一个审批节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CPROCESS_USER">
+            <summary>
+            工艺处理人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CPROCESS_TIME">
+            <summary>
+            工艺处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRETRIEVE_USER">
+            <summary>
+            取回人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRETRIEVE_TIME">
+            <summary>
+            取回时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRETRIEVE_DESC">
+            <summary>
+            取回备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRECTIFY_USER">
+            <summary>
+            检验项目操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRECTIFY_TIME">
+            <summary>
+            检验项目操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRECTIFY_RESULT">
+            <summary>
+            纠正结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CINSPECTION_REQUIREMENTS">
+            <summary>
+            检验项目要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CIPQC_CONFIRMATION_USER">
+            <summary>
+            IPQCOK确认推送人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CIPQC_CONFIRMATION_NAME">
+            <summary>
+            IPQCOK确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CIPQC_CONFIRMATION_TIME">
+            <summary>
+            IPQCOK确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CIPQC_CONFIRMATION">
+            <summary>
+            IPQC结果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CIS_REQUIREMENTS">
+            <summary>
+            记录锁1:锁  其它不锁
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CRECTIFY_DESC">
+            <summary>
+            纠正备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CSOLUTION">
+            <summary>
+            处理方案
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CSOLUTION_USER">
+            <summary>
+            处理方案人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CSOLUTION_TIME">
+            <summary>
+            处理方案时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CREWORK_COUNT">
+            <summary>
+            返工次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.CI.Server.Plugins.QM.TBL_QM_UNQUALIFIED_APPLY.CNEXT_NODE_USER">
+            <summary>
+            下一个节点处理人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPLY_IMG">
+            <summary>
+            检验项目备注图片
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPLY_IMG.CAPPLY_ID">
+            <summary>
+            不合格申请ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPLY_IMG.CIMAGE_PATH">
+            <summary>
+            图片路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPLY_IMG.CIMAGE_NAME">
+            <summary>
+            图片名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPLY_IMG.CTYPE">
+            <summary>
+            图片类型  1.不合格发起的图片2.IPQC确认的图片
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL">
+            <summary>
+            不合格品审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL.CAPPROVAL_NODE">
+            <summary>
+            审批节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL.CAPPROVAL_TYPE">
+            <summary>
+            审批部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL.CAPPROVAL_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL.CAPPROVAL_TIME">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL.CAPPROVAL_RESULT">
+            <summary>
+            审批结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_APPROVAL.CAPPROVAL_DESC">
+            <summary>
+            审批描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT">
+            <summary>
+            不合格品责任单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CRESPONSIBLE_UNIT">
+            <summary>
+            责任单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CRESPONSIBLE_USER">
+            <summary>
+            责任人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CDEFECT_ID">
+            <summary>
+            缺陷ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CDEFECT_NO">
+            <summary>
+            缺陷代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CDEFECT_NAME">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CSTANDARD">
+            <summary>
+            标准要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CPROBLEM_DESCRIPTION">
+            <summary>
+            问题描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_DEFECT.CPROCESS_NAME">
+            <summary>
+            责任单位名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_FLOW">
+            <summary>
+            不合格品审批流程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_FLOW.CPROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_TYPE">
+            <summary>
+            审批部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_NODE">
+            <summary>
+            审批职位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_NAME">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_FLOW.CLASS">
+            <summary>
+            审批等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_FLOW.CAPPROVAL_NAMES">
+            <summary>
+            批量选择审批人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT">
+            <summary>
+            不合格品处理流程卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT.CQTY_PCS">
+            <summary>
+            PCS数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT.CQTY_PNL">
+            <summary>
+            PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT.CDEFECT_AREA">
+            <summary>
+            缺陷面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_LOT.CBARCODE">
+            <summary>
+            二维码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION">
+            <summary>
+            不合格品处理意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CDISPOSAL_WAY">
+            <summary>
+            处理方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CNG_PANEL">
+            <summary>
+            异常数量（P）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CNG_SET">
+            <summary>
+            异常数量（S）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CNG_UNIT">
+            <summary>
+            异常数量（U）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CREMARK">
+            <summary>
+            其他补充
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CQUALITY_USER">
+            <summary>
+            品质确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CDISPOSA_TIME">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CPROCESS_USER">
+            <summary>
+            工艺部负责人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CPROCESS_AUDIT">
+            <summary>
+            工艺审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CQUALITY_AUDIT">
+            <summary>
+            品质审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CFACTORY_AUDIT">
+            <summary>
+            厂长审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_OPINION.CDIRECTOR_AUDIT">
+            <summary>
+            总监审批
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS">
+            <summary>
+            不合格品返工流程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CFLOW_INDEX">
+            <summary>
+            流程索引
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CREMARK">
+            <summary>
+            说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CRISK">
+            <summary>
+            风险识别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CINSPECTION_ITEM">
+            <summary>
+            检验方案
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CINSPECTION_TYPE">
+            <summary>
+            检测类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CINSPECTION_QTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CINSPECTION_RESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CIS_LOCK">
+            <summary>
+            是否锁定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CJUDGMENT">
+            <summary>
+            判定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CFILE_PATH">
+            <summary>
+            附件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_PROCESS.CFILE_NAME">
+            <summary>
+            附件名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE">
+            <summary>
+            不合格品返工配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CRI_NO">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CRI_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CRI_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CRI_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CSTANDARD_VALUE">
+            <summary>
+            理论值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_RECIPE.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION">
+            <summary>
+            不合格处理方案
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CPROCESSED_PRODUCTS">
+            <summary>
+            已加工产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CUNPROCESSED_PRODUCTS">
+            <summary>
+            未加工产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CPROCESS_USERS">
+            <summary>
+            工艺工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CPROCESSIND_TIME">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CPROCESS_MANAGE">
+            <summary>
+            工艺经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CPROCESS_MANAGE_RESULT">
+            <summary>
+            工艺经理结果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CPROCESS_MANAGE_TIME">
+            <summary>
+            品质确认结果时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CPROCESS_MANAGE_REASON">
+            <summary>
+            工艺经理不同意理由
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CCQUALITY_MANAGE">
+            <summary>
+            品质经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CCQUALITY_MANAGE_RESULT">
+            <summary>
+            品质经理结果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CCQUALITY_MANAGE_TIME">
+            <summary>
+            品质确认结果时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CCQUALITY_MANAGE_REASON">
+            <summary>
+            品质经理不同意理由
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CFACTORY_DIRECTOR">
+            <summary>
+            厂长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CFACTORY_DIRECTOR_RESULT">
+            <summary>
+            厂长结果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CFACTORY_DIRECTOR_TIME">
+            <summary>
+            厂长确认结果时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CFACTORY_DIRECTOR_REASON">
+            <summary>
+            厂长不同意理由
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CDIRECTOR">
+            <summary>
+            总监
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CDIRECTOR_RESULT">
+            <summary>
+            总监结果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CDIRECTOR_TIME">
+            <summary>
+            总监确认结果时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIED_SOLUTION.CDIRECTOR_REASON">
+            <summary>
+            总监不同意理由
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT">
+            <summary>
+            不合格品特采
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CINSPECTION_QTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.COK_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CACCEPT_QTY">
+            <summary>
+            特采数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CSCRAP_QTY">
+            <summary>
+            报废数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CACCEPT_SCHEME">
+            <summary>
+            特采方案
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CSCRAP_REASON">
+            <summary>
+            报废理由
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CFILE_NAME1">
+            <summary>
+            附件1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CFILE_PATH1">
+            <summary>
+            附件1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CFILE_NAME2">
+            <summary>
+            附件2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_ACCEPT.CFILE_PATH2">
+            <summary>
+            附件2
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_CONTROL">
+            <summary>
+            不合格品管制续流
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_CONTROL.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_CONTROL.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_CONTROL.CREQUIREMENT">
+            <summary>
+            过程管制要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_CONTROL.CPRECAUTIONS">
+            <summary>
+            注意事项
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_QM_UNQUALIFIFED_CONTROL.PROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK">
+            <summary>
+            LOT锁定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_NO">
+            <summary>
+            锁定编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_TYPE">
+            <summary>
+            锁定类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_REASON">
+            <summary>
+            锁定原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_DESC">
+            <summary>
+            锁定描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_USER">
+            <summary>
+            锁定人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_TIME">
+            <summary>
+            锁定时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CUNLOCK_USER">
+            <summary>
+            解锁人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CUNLOCK_TIME">
+            <summary>
+            解锁时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CUNLOCK_DESC">
+            <summary>
+            解锁备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CMO_LOT">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CPRODUCT_NO">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_QTY_PNL">
+            <summary>
+            锁定数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_QTY_PCS">
+            <summary>
+            锁定数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CNEED_USER">
+            <summary>
+            需求人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CPHONE">
+            <summary>
+            联系方式
+            </summary>-
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_PROCESS">
+            <summary>
+            锁定工序，存工序名称，多个工序用+拼接
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CPROCESS_CARD_NUMBER">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK.CLOCK_PROCESS_CONCAT_NAME">
+            <summary>
+            锁定工序，存工序名称，多个工序用+拼接
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK_PROCESS">
+            <summary>
+            预锁工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK_PROCESS.CLOCK_ID">
+            <summary>
+            锁定ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK_PROCESS.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK_PROCESS.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK_PROCESS.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_LOT_LOCK_PROCESS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT">
+            <summary>
+            产品配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT">
+            <summary>
+            工艺审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER_GC">
+            <summary>
+            工程审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME_GC">
+            <summary>
+            工艺审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC_GC">
+            <summary>
+            工艺审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT_GC">
+            <summary>
+            工艺审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER_PZ">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME_PZ">
+            <summary>
+            品质审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC_PZ">
+            <summary>
+            品质审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT_PZ">
+            <summary>
+            品质审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER_PB">
+            <summary>
+            品保审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME_PB">
+            <summary>
+            品保审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC_PB">
+            <summary>
+            品保审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT_PB">
+            <summary>
+            品保审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT.CRECIPE_TYPE">
+            <summary>
+            配方类型：1产品配方、2工单配方
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK">
+            <summary>
+            产品配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CR_PRODUCT_ID">
+            <summary>
+            产品配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_ID">
+            <summary>
+            参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NO">
+            <summary>
+            参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CIS_OK">
+            <summary>
+            是否正确
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CSMART_UNIT_NAME">
+            <summary>
+            智能单元类名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.COLOUR">
+            <summary>
+            颜色：默认黑色
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CSTATUS">
+            <summary>
+            状态:0未审核、1已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.ProcessName">
+            <summary>
+            工序名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_RECIPE_PRODUCT_LINK.SmartUnitName">
+            <summary>
+            智能单元名字
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CIS_PRINT">
+            <summary>
+            是否打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG">
+            <summary>
+            TBL_SFC_WIP_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CITEM_NO">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CITEM_NAME">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CITEM_SPEC">
+            <summary>
+            产品规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPRE_SCAN_DATETIME">
+            <summary>
+            前一个工序扫描时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPRE_PROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CIS_NG">
+            <summary>
+            是否维修
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CHOST_NAME">
+            <summary>
+            电脑名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CSCAN_DATE">
+            <summary>
+            扫描日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CWIP_ID">
+            <summary>
+            WIP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CBARCODE_CATEGORY">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPROCESS_ACTION_ID">
+            <summary>
+            上一工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CSCAN_TYPE">
+            <summary>
+            类型：1自动、2人工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPROD_TYPE">
+            <summary>
+            生产类型：1生产生产、2返工生产、3外发生产
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SFC_WIP_LOG.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH">
+            <summary>
+            TBL_UD_EMOBILE_PUSH
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CCLASS">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CUSER_CODE">
+            <summary>
+            用户账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CUSER_NAME">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CLOT_NO">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CMSG">
+            <summary>
+            推送消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CIS_PUSH">
+            <summary>
+            是否推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CNEED_LOCK">
+            <summary>
+            (备用字段)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CTYPE_CODE">
+            <summary>
+            类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CTYPE_NAME">
+            <summary>
+            类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CLINK_ID">
+            <summary>
+            链接ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CPUSH_USERS">
+            <summary>
+            推送用户，多个用户使用英文分号分开
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Unqualified.TBL_UD_EMOBILE_PUSH.CSOURCE_NAME">
+            <summary>
+            数据来源名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Unqualified.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OQAExportDTO.CMI_CYCLE">
+            <summary>
+            周期包括库存周期和MI周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OQAExportDTO.CSAMPLING_RESULT">
+            <summary>
+            1合格 2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OQAExportDTO.CDEFECT_NUMBER">
+            <summary>
+            CDEFECT_QUANTITY 累加
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Unqualified.DTO.QueryOqaDatasDTO">
+            <summary>
+            Oqa数据查询实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.QueryOqaDatasDTO.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.QueryOqaDatasDTO.CPRODUCT_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.QueryOqaDatasDTO.CSAMPLING_RESULT">
+            <summary>
+            抽检结果 --
+            1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.QueryOqaDatasDTO.CSHIFT">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Unqualified.DTO.OqaDataDetailDTO">
+            <summary>
+            OQA详情
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse">
+            <summary>
+            Oqa接口查询发返回数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CPRODUCT_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CBATCH_CONTROL_NUMBER">
+            <summary>
+            批次控制编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CQR_CODE">
+            <summary>
+            二维码流程编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.COQA_INSPECTOR">
+            <summary>
+            OQA检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CFQC_INSPECTOR">
+            <summary>
+            FQC检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CFQC_INSPECTOR_1">
+            <summary>
+            FQC检验员1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CFQC_INSPECTOR_2">
+            <summary>
+            FQC检验员2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CFQC_INSPECTOR_3">
+            <summary>
+            FQC检验员3
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CCCD_INSPECTOR">
+            <summary>
+            CCD检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CSAMPLING_RESULT">
+            <summary>
+            抽样结果:1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CSAMPLING_QUANTITY">
+            <summary>
+            抽样数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CSHIFT">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CPROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CPOSITION">
+            <summary>
+            位置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CMI_CYCLE">
+            <summary>
+            MI周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CCHARACTERISTIC_FACE_NUM">
+            <summary>
+            特征面编号数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CGREEN_OIL_AREA_num">
+            <summary>
+            绿油区域编号数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDatasResponse.CSTATE">
+            <summary>
+            可用状态 A可用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Unqualified.DTO.OqaDataDetail.TBL_QM_OQA_MAIN">
+            <summary>
+            主表信息
+            </summary>
+        </member>
+    </members>
+</doc>

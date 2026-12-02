@@ -1,0 +1,3241 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.MSA</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MessagePushController">
+            <summary>
+            消息推送
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MessagePushController.ReminderBeforeMSAExpiresPush">
+            <summary>
+            MSA到期前邮件提醒功能
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MessagePushController.PreExpirationReminderPush">
+            <summary>
+            量具信息到期前邮件提醒功能
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaCollectingController">
+            <summary>
+            器具 领用
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaCollectingController.GetPageList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.Nullable{System.Int32})">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaDossierController">
+            <summary>
+            器具 档案
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaFaultController">
+            <summary>
+            故障信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaFaultController.GetListPage(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaGlobalController">
+            <summary>
+            通用接口
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaGlobalController.GteAppInfListByDictionary">
+            <summary>
+            获取器具信息对应的字典数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaGlobalController.GetUserList">
+            <summary>
+            用户下拉框
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaPersonnelReportController">
+            <summary>
+            人员MSA报告
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaPersonnelReportController.submitAudi(System.Collections.Generic.List{CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT})">
+            <summary>
+            提交审核
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaPersonnelReportController.GetUnapprovedList">
+            <summary>
+            获取 未审核的报告单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaPersonnelReportController.GetListByMsaInfoId(System.Nullable{System.Int64})">
+            <summary>
+            根据 器具id 获取 报告单
+            不传CID 获取全部
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaPersonnelReportController.GetRptDetailsDataByRptId(System.Int64)">
+            <summary>
+            根据报告单ID 获取 报告单，主校准器具列表，校准项目
+            </summary>
+            <param name="rptId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaPersonnelReportController.GetPageList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaPlanController">
+            <summary>
+            msa计划
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaPlanController.GetPageList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaReportController">
+            <summary>
+            msa 报告单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaReportController.submitAudi(System.Collections.Generic.List{CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT})">
+            <summary>
+            提交审核
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaReportController.GetUnapprovedList(System.String,System.String,System.String)">
+            <summary>
+            获取 未审核的报告单 auditName 审核人名称
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaReportController.GetListByMsaInfoId(System.Nullable{System.Int64})">
+            <summary>
+            根据 器具id 获取 报告单
+            不传CID 获取全部
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaReportController.GetRptDetailsDataByRptId(System.Int64)">
+            <summary>
+            根据报告单ID 获取 报告单，主校准器具列表，校准项目
+            </summary>
+            <param name="rptId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaReportController.GetPageList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaReportItemController">
+            <summary>
+            msa 报告详情
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaReportItemController.GetListByMsaReportId(System.Int64)">
+            <summary>
+            根据 报告单ID 获取 报告单明细
+            </summary>
+            <param name="reportId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaReportItemController.GetPageList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaScrapController">
+            <summary>
+            器具报废
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaScrapController.GetPageList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.Nullable{System.Int32})">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.MsaValidAcitonController">
+            <summary>
+            器具校验
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.MsaValidAcitonController.GetListPage(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.Int64)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.NewMessagePushController.RemindByNextInspection">
+            <summary>
+            外校验 以下次校验日期 前 30天为单位自动触发 给 相关责任人
+            内校验 以下次校验日期 前 7天为单位自动触发 给 相关责任人
+            触发点 暂定每天
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.NewMessagePushController.RemindByMsaSchedule">
+            <summary>
+            MSA人员计划提醒
+            MSA器具计划提醒
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Controllers.TemplateController">
+            <summary>
+            模板导入
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.TemplateController.MsaInfoImport(CI.Server.Plugins.QM.MSA.Dto.FileInformationDto)">
+            <summary>
+            器具信息导入
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.TemplateController.MsaPersonnelImport(CI.Server.Plugins.QM.MSA.Dto.FileInformationDto)">
+            <summary>
+            sa管理模块-人员msa模板导入
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Controllers.TemplateController.DownloadFile(System.String)">
+            <summary>
+            下载文件
+            </summary>
+            <param name="fileName">文件名称</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.MsaInfoController">
+            <summary>
+            器具信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.MsaInfoController.GteAppInfListByDictionary">
+            <summary>
+            获取器具信息对应的字典数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.MsaSAManagementModuleController">
+             <summary>
+            人员MSA管理模块
+             </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.MsaSAManagementModuleController.GteList(System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Nullable{System.Int32},System.Nullable{System.Int32})">
+            <summary>
+            获取人员计划信息
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.CollectingDto.CINSTRUMENT_CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FaultInfoDto.CINSTRUMENT_CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FileInformationDto.templateName">
+            <summary>
+            模板名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FileInformationDto.fileBase64">
+            <summary>
+            文件流64
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.FileInformationDto.fileName">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CINSTRUMENT_CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CNEXT_MSA_DATE">
+            <summary>
+            MSA分析时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CMSA_DATE">
+            <summary>
+            下次MSA分析时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CACTUAL_ANALYSIS_DATE">
+            <summary>
+            分析时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.MsaReportDto.CNEXT_ANALYSIS_DATE">
+            <summary>
+            下次分析时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Dto.personnelReportDto">
+            <summary>
+            人员报告单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportDto.report">
+            <summary>
+            报告单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportDto.report_Item_List">
+            <summary>
+            报告单详情
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportInfoDto.CPLAN_TYPE">
+            <summary>
+            计划类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportInfoDto.CPROCEDURE_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportInfoDto.CFULL_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportInfoDto.CJOB_TITLE">
+            <summary>
+            岗位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportInfoDto.CFREQUENCY">
+            <summary>
+            频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportInfoDto.CANALYSIS_ITEM">
+            <summary>
+            分析项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.personnelReportInfoDto.CDEPARTMENT">
+            <summary>
+            部门
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto">
+            <summary>
+            TBL_QM_MSA_PLAN 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.PlanInfoDto.CINSTRUMENT_CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.reportToolDto.CINSTRUMENT_CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.ScrapDto.CINSTRUMENT_CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Dto.VerificationInfoDto.CINSTRUMENT_CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Enums.EnumAuditStatus">
+            <summary> 
+            审核状态 待审核、已审核
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumAuditStatus.None">
+            <summary>
+            无
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumAuditStatus.待审核">
+            <summary>
+            待审核
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumAuditStatus.已审核">
+            <summary>
+            已审核
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumAuditStatus.驳回">
+            <summary>
+            已审核
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_INSPECTION_CATEGORY">
+            <summary>
+            校验类别
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_INSPECTION_CYCLE">
+            <summary>
+            效验周期
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_INSPECTION_STATUS">
+            <summary>
+            效验状态
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_USE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_LEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_MANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_INSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_INSPECTION_CONCLUSION">
+            <summary>
+            效验结论
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_SERVICE_TYPE">
+            <summary>
+            服务类型
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_FIX_RESULT">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_KEY_CHARACTERISTICS">
+            <summary>
+            关键特征
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_ANALYSIS_RESULTS">
+            <summary>
+            分析结果
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.QM_MSA_PLAN_TYPE">
+            <summary>
+            计划类型
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumDicInfo.MSA_INSPECTION_ANALYSIS_RESULTS">
+            <summary>
+            MSA器具分析报告状态
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Enums.EnumResultscs">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumResultscs.None">
+            <summary>
+            无
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumResultscs.Pass">
+            <summary>
+            1通过
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.QM.MSA.Enums.EnumResultscs.Reject">
+            <summary>
+            2驳回
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Enums.IdentificationSatus">
+            <summary>
+            鉴定状态
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_BD_PROCESS">
+            <summary>
+            工序表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE">
+            <summary>
+            人员计划-计数型测量系统分析计划表 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CINSTRUMENT_ID">
+            <summary>
+            器具ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CMSA_DATE">
+            <summary>
+            MSA日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CNEXT_MSA_DATE">
+            <summary>
+            下次日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CPLAN_TYPE">
+            <summary>
+            计划类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CPROCEDURE_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CSTATUS">
+            <summary>
+            状态 1合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CFULL_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CJOB_TITLE">
+            <summary>
+            岗位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CFREQUENCY">
+            <summary>
+            频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CANALYSIS_ITEM">
+            <summary>
+            分析项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CDEPARTMENT">
+            <summary>
+            部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CANALYSIS_RESULT">
+            <summary>
+            分析结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_ANALYSIS_SCHEDULE.CNEXT_ANALYSIS_DATE">
+            <summary>
+            下次分析时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT">
+            <summary>
+            器具故障
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CINSTRUMENT_ID">
+            <summary>
+            器具信息ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CFAULT_DESC">
+            <summary>
+            故障现象
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CFIX_RESULT">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CIMPACT_ACCURACY">
+            <summary>
+            是否影响精度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CFIX_DATE">
+            <summary>
+            修复日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CSERVICE_TYPE">
+            <summary>
+            服务类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CREPLACEMENT_PARTS">
+            <summary>
+            更换配件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CPART_NAME">
+            <summary>
+            配件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CREPLACEMENT_QTY">
+            <summary>
+            更换数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CCOST">
+            <summary>
+            费用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CCONFIRM_TIME">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CCONFIRM_PERSON">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CIS_URGENT">
+            <summary>
+            是否紧急
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CFAULT_DATE">
+            <summary>
+            故障时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_FAULT.CFAULT_PHENOMENON">
+            <summary>
+            故障现象
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT">
+            <summary>
+            人员报告
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CINSTRUMENT_ID">
+            <summary>
+            器具ID：TBL_QM_MSA_INFO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.PERSONNEL_PLAN_ID">
+            <summary>
+            人员计划ID：TBL_QM_MSA_ANALYSIS_SCHEDULE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CREPORT_NUMBER">
+            <summary>
+            报告编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CCONCLUSION">
+            <summary>
+            结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CAPPROVE_USER">
+            <summary>
+            审批员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CAPPROVE_STATUS">
+            <summary>
+            审批状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CVERIFICATION_TIME">
+            <summary>
+            校准时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CAPPROVE_TIME">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CFILE_PATH">
+            <summary>
+            附件地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CFILE_NAME">
+            <summary>
+            附件名称.后缀名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CANALYSIS_RESULT">
+            <summary>
+            单独报告的分析结果 存储在CREMARK字段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CMSA_DATE">
+            <summary>
+            MSA日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CNEXT_MSA_DATE">
+            <summary>
+            下次日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PERSONNEL_REPORT.CAUDIT_REMARK">
+            <summary>
+            审核备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN">
+            <summary>
+            MSA计划
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CINSTRUMENT_ID" -->
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CANALYSIS_METHOD">
+            <summary>
+            分析方法
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CANALYSIS_RESULT">
+            <summary>
+            分析结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CMEASUREMENT_ITEM">
+            <summary>
+            测量项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CKEY_CHARACTERISTIC">
+            <summary>
+            关键特性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CPREDICTED_ANALYSIS_DATE">
+            <summary>
+            预计分析日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CACTUAL_ANALYSIS_DATE">
+            <summary>
+            实际分析日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CANALYSIS_CYCLE">
+            <summary>
+            分析周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_PLAN.CNEXT_ANALYSIS_DATE">
+            <summary>
+            下次分析日期
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT">
+            <summary>
+            检验报告主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CINSTRUMENT_ID">
+            <summary>
+            器具ID：TBL_QM_MSA_INFO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CREPORT_NUMBER">
+            <summary>
+            报告编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CTEMPERATURE">
+            <summary>
+            温度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CHUMIDITY">
+            <summary>
+            湿度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CAPPEARANCE">
+            <summary>
+            外观及工作正常性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CCONCLUSION">
+            <summary>
+            结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CVERIFICATION_USER">
+            <summary>
+            校准员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CAPPROVE_USER">
+            <summary>
+            审批员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CAPPROVE_STATUS">
+            <summary>
+            审批状态 0待审批，1已审批 2 已驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CVERIFICATION_TIME">
+            <summary>
+            校准时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CAPPROVE_TIME">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CFILE_PATH">
+            <summary>
+            附件地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CFILE_NAME">
+            <summary>
+            附件地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CACTUAL_ANALYSIS_DATE">
+            <summary>
+            实际分析日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CNEXT_ANALYSIS_DATE">
+            <summary>
+            下次分析日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CANALYSIS_CYCLE">
+            <summary>
+            分析周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT.CANALYSIS_RESULT">
+            <summary>
+            分析结果
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM">
+            <summary>
+            效验报告-校准项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM.CREPORT_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM.CALIBRATION_ITEMS">
+            <summary>
+            校准项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM.CDEMONSTRATION_ERROR">
+            <summary>
+            示例误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_ITEM.CCONCLUSION">
+            <summary>
+            结论
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_TOOL">
+            <summary>
+            校验报告-主校准计量器具
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_TOOL.CREPORT_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_REPORT_TOOL.CINSTRUMENT_ID">
+            <summary>
+            器具ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_SCRAP">
+            <summary>
+            器具报废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_SCRAP.CINSTRUMENT_ID">
+            <summary>
+            器具信息ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE">
+            <summary>
+            TBL_QM_MSA_USE 器具领用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CINSTRUMENT_ID">
+            <summary>
+            器具ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CUSE_USER">
+            <summary>
+            领用人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CUSE_TIME">
+            <summary>
+            领用时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CAPPROVAL_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CAPPROVAL_TIME">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CAPPROVAL_RESULT">
+            <summary>
+            审批结果：1通过、2驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CAPPROVAL_DESC">
+            <summary>
+            审批意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CSTATUS">
+            <summary>
+            状态：待审核、已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_USE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION">
+            <summary>
+            器具校验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CINSTRUMENT_ID">
+            <summary>
+            器具信息ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CINSPECTION_CONCLUSION">
+            <summary>
+            效验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CINSPECTION_USER">
+            <summary>
+            效验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CAUDIT_STATUS">
+            <summary>
+            0无，1待审核，2已审核，3驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CAUDIT_REMARK">
+            <summary>
+            审核备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CFILE_PATH">
+            <summary>
+            附件地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_QM_MSA_VALIDATION.CFILE_NAME">
+            <summary>
+            附件 名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH">
+            <summary>
+            TBL_UD_EMOBILE_PUSH
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CCLASS">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CUSER_CODE">
+            <summary>
+            用户账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CUSER_NAME">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CLOT_NO">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CMSG">
+            <summary>
+            推送消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CIS_PUSH">
+            <summary>
+            是否推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CNEED_LOCK">
+            <summary>
+            (备用字段)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CTYPE_CODE">
+            <summary>
+            类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CTYPE_NAME">
+            <summary>
+            类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CLINK_ID">
+            <summary>
+            链接ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CPUSH_USERS">
+            <summary>
+            推送用户，多个用户使用英文分号分开
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH.CSOURCE_NAME">
+            <summary>
+            数据来源名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO">
+            <summary>
+            器具信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSTRUMENT_CODE">
+            <summary>
+            仪器编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSTRUMENT_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CSPECIFICATION_MODEL">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CMEASUREMENT_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CRESOLUTION">
+            <summary>
+            分辨率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSPECTION_CATEGORY">
+            <summary>
+            检验类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CACTUAL_INSPECTION_DATE">
+            <summary>
+            实际检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSPECTION_CYCLE">
+            <summary>
+            检验周期
+            </summary>  
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CNEXT_INSPECTION_DATE">
+            <summary>
+            下次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSPECTION_ALERT_DATE">
+            <summary>
+            检验报警日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSPECTION_STATUS">
+            <summary>
+            检验状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSPECTION_CONCLUSION">
+            <summary>
+            检验结论
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CFABRIC_NUMBER">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CPURCHASER">
+            <summary>
+            采购员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CUSE_FACTORY">
+            <summary>
+            使用厂区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CUSE_PROCEDURE">
+            <summary>
+            使用工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CSTORAGE_LOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CUSE_STATUS">
+            <summary>
+            使用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CLEADER_PERSON">
+            <summary>
+            领用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CSIGN_DATE">
+            <summary>
+            签收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CLEGAL_CATEGORY">
+            <summary>
+            法制管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CMANAGEMENT_CATEGORY">
+            <summary>
+            管理类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSTRUMENT_TYPE">
+            <summary>
+            仪器类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSPECTION_UNIT">
+            <summary>
+            检验单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CINSPECTOR">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CSTATUS_CHANGE_DATE">
+            <summary>
+            状态变更日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CACCESSORY_EQUIPMENT">
+            <summary>
+            配套设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CPURCHASE_PRICE">
+            <summary>
+            购买价格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CAPITAL_CODE">
+            <summary>
+            资产编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CPURCHASE_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CACTIVATION_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CALLOWABLE_ERROR">
+            <summary>
+            允许误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CLAST_INSPECTION_DATE">
+            <summary>
+            上次检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CLAST_INSPECTION_CYCLE">
+            <summary>
+            上次检验周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CLAST_VALIDITY_DATE">
+            <summary>
+            上次有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CIS_BORROWED">
+            <summary>
+            是否借出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CBORROW_DATE">
+            <summary>
+            借出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CLOAN_DEPARTMENT">
+            <summary>
+            借用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CLOAN_PERSON">
+            <summary>
+            借用人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CUSE_LIFE">
+            <summary>
+            使用年限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CPLACE_OF_ORIGIN">
+            <summary>
+            原产地
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.COPERATION_STANDARD">
+            <summary>
+            操作规范
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CCUSTODIAN">
+            <summary>
+            数据库存储的字符串（分号分隔）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CCUSTODIANS">
+            <summary>
+            供 API 使用的列表（不存数据库）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CANALYSIS_CYCLE">
+            <summary>
+            分析周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CANALYSIS_RESULT">
+            <summary>
+            分析结果
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CACTUAL_ANALYSIS_DATE" -->
+        <!-- Badly formed XML comment ignored for member "P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CNEXT_ANALYSIS_DATE" -->
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CNEXT_MSA_DATE">
+            <summary>
+            下次MSA预期时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_QM_MSA_INFO.CMSA_DATE">
+            <summary>
+            MSA时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MSA.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MSA.Repository.MSAInfoRepo">
+            <summary>
+            MSAInfo 仓储层
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Repository.MSAInfoRepo.MSAInfoQuery(System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取MSAInfo的query
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Repository.MSAInfoRepo.MSAPeronScheduleQuery">
+            <summary>
+            获取人员计划信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Repository.MSAInfoRepo.MSAInstrumentScheduleQuery">
+            <summary>
+            器具MSA计划查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.MSA.Repository.MSAInfoRepo.PushMessage(System.Collections.Generic.List{CI.Server.Plugins.QM.MSA.Models.TBL_UD_EMOBILE_PUSH})">
+            <summary>
+            消息推送
+            </summary>
+        </member>
+    </members>
+</doc>

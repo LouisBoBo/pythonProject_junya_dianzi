@@ -1,0 +1,881 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.BasicData</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.BasicData.DrillController.GetPathAsync(System.String,System.String)">
+            <summary>
+            查询右边列表
+            </summary>
+            <param name="code"></param>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.DrillController.GetDis(System.String)">
+            <summary>
+            查询左边列表
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.DrillController.DeletePathAsync(System.Int64)">
+            <summary>
+            删除右边列表数据
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.EnterpriseController.GetAllData(System.String)">
+            <summary>
+            获取所有企业
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.EnterpriseController.AddEnterprise(CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE)">
+            <summary>
+            新增企业
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.EnterpriseController.UpdateEnterprise(CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE)">
+            <summary>
+            修改企业
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.EnterpriseController.DeleteEnterprise(CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE)">
+            <summary>
+            删除企业
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.ProcessController.GetProcessParameters(System.Int64)">
+            <summary>
+            查询当前工序下 工艺参数
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.ProcessController.AddOrUpdateProcessParameters(CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS)">
+            <summary>
+            新增或修改工序参数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.ProcessController.GetLinks(System.String)">
+            <summary>
+            查询工序关联设备
+            </summary>
+            <param name="process"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.ProcessController.GetWcLinks(System.String)">
+            <summary>
+            查询设备关联工序
+            </summary>
+            <param name="wc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.ProcessController.DeleteWcAndProcessLinkList(System.Collections.Generic.List{CI.Server.Plugins.BasicData.TBL_BD_WC_PROCESS_LINK})">
+            <summary>
+            删除工作中心和工序关联
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.ProcessController.UpdateProcess(CI.Server.Plugins.BasicData.TBL_BD_PROCESS)">
+            <summary>
+            更新工序
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.RoutController.GetPathAsync(System.String,System.String)">
+            <summary>
+            查询右边列表
+            </summary>
+            <param name="code"></param>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.RoutController.GetDis(System.String)">
+            <summary>
+            查询左边列表
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.RoutController.DeletePathAsync(System.Int64)">
+            <summary>
+            删除右边列表数据
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.RoutController.GetMiData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询左边列表
+            </summary>
+            <param name="Condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.RoutController.GetMiRecord(System.String,System.String,System.String)">
+            <summary>
+            查看修改记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.RoutController.SaveMiModifyAsync(CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM)">
+            <summary>
+            保存Mi修改
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.SupplierController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取供应商数据列表
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.SupplierController.GetSupplierData(System.Int64)">
+            <summary>
+            查询供应商数据
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.SupplierController.AddSupplier(CI.Server.Plugins.BasicData.TBL_BD_SUPPLIER_TYPE)">
+            <summary>
+            添加供应商
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.SupplierController.UpdateSupplier(CI.Server.Plugins.BasicData.TBL_BD_SUPPLIER_TYPE)">
+            <summary>
+            修改供应商
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.SupplierController.DeleteSupplier(System.Int64)">
+            <summary>
+            删除供应商
+            </summary>
+            <param name="supplierId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.SupplierController.UpdateSupplierCState(CI.Server.Plugins.BasicData.TBL_BD_SUPPLIER_TYPE)">
+            <summary>
+            启用/禁用供应商
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.WcController.GetUserDatas(System.String)">
+            <summary>
+            获取所有人员
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.WcController.GetUserWcDatas(System.Int64,System.String)">
+            <summary>
+            人员关联工作中心
+            </summary>
+            <param name="userId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.WcController.DeleteUserWc(System.Int64,System.Int64)">
+            <summary>
+            删除 人员关联工作中心
+            </summary>
+            <param name="id"></param>
+            <param name="userId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BasicData.WcController.AddUserWc(System.Collections.Generic.List{CI.Server.Plugins.BasicData.TBL_BD_WC_USER_LINK})">
+            <summary>
+            新增
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_BD_DRILL_PARAM_FILE">
+            <summary>
+            钻孔参数文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_DRILL_PARAM_FILE.CFTP_PATH">
+            <summary>
+            FTP路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_DRILL_PARAM_FILE.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_DRILL_PARAM_FILE.CDRILL_TYPE">
+            <summary>
+            钻机类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_BD_PROCESS_FIRST_RULE">
+            <summary>
+            工序首件规则
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_PROCESS_FIRST_RULE.CPROCESS_ID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_PROCESS_FIRST_RULE.CIS_PRODUCT">
+            <summary>
+            产品相关
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_PROCESS_FIRST_RULE.CIS_LOT">
+            <summary>
+            LOT相关
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_PROCESS_FIRST_RULE.CIS_WC">
+            <summary>
+            设备相关
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_PROCESS_FIRST_RULE.CIS_SHIFT">
+            <summary>
+            班次相关
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_PANEL_WIP">
+            <summary>
+            是否Panel结存
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_SET_WIP">
+            <summary>
+            是否Set结存
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_UNIT_WIP">
+            <summary>
+            是否Unit结存
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_CANCEL_SEQUENCE">
+            <summary>
+            取消过数顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_CHECK_MATERIAL">
+            <summary>
+            验证物料
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_SIMILAR_MATERIAL">
+            <summary>
+            不允许相似料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_BATCH">
+            <summary>
+            按批次过数，过完一个批次才能过另一个批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_PRODUCT_VERSION">
+            <summary>
+            不同料号版本不能过数到同一个工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_BD_PROCESS_PARAMS.CIS_PROCESS_TWO_BATCH">
+            <summary>
+            同一个工艺不能停留2个批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CDATETIME_CREATED">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CDATETIME_MODIFIED">
+            <summary>
+            修改时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CUSER_MODIFIED">
+            <summary>
+            修改人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CSTATE">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CINSTANCE_ID">
+            <summary>
+            实例ID 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CROWREMARK">
+            <summary>
+            行备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CENTERPRISE_CODE">
+            <summary>
+            企业代码 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CORG_CODE">
+            <summary>
+            组织代码 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPRODUCT_NO">
+            <summary>
+            产品编号 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPROCESS_NO">
+            <summary>
+            工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPARAM_CODE">
+            <summary>
+            参数代码 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPARAM_DESC">
+            <summary>
+            参数描述 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPARAM_VALUE">
+            <summary>
+            参数值 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CMAX_VALUE">
+            <summary>
+            最大值 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CMIN_VALUE">
+            <summary>
+            最小值 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CUP_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CDOWN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CPROCESS_TYPE">
+            <summary>
+            工序类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM.CSEQ">
+            <summary>
+            序号 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CDATETIME_CREATED">
+            <summary>
+            创建时间 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CUSER_CREATED">
+            <summary>
+            创建人 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CDATETIME_MODIFIED">
+            <summary>
+            修改时间 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CUSER_MODIFIED">
+            <summary>
+            修改人 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CSTATE">
+            <summary>
+            状态 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CINSTANCE_ID">
+            <summary>
+            实例ID 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CROWREMARK">
+            <summary>
+            行备注 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CENTERPRISE_CODE">
+            <summary>
+            企业代码 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CORG_CODE">
+            <summary>
+            组织代码 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPRODUCT_NO">
+            <summary>
+            产品编号 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPROCESS_NO">
+            <summary>
+            工序编号 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPARAM_CODE">
+            <summary>
+            参数代码 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPARAM_NAME">
+            <summary>
+            参数名称 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPARAM_DESC">
+            <summary>
+            参数描述 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPARAM_VALUE">
+            <summary>
+            参数值 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CREMARK">
+            <summary>
+            备注 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CMAX_VALUE">
+            <summary>
+            最大值 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CMIN_VALUE">
+            <summary>
+            最小值 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CUP_TOLERANCE">
+            <summary>
+            上公差 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CDOWN_TOLERANCE">
+            <summary>
+            下公差 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPROCESS_NAME">
+            <summary>
+            工序名称 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CPROCESS_TYPE">
+            <summary>
+            工序类型 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_MI_PRODUCT_PARAM_LOG.CSEQ">
+            <summary>
+            序号 
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE">
+            <summary>
+            TBL_SYS_ENTERPRISE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CID">
+            <summary>
+            唯一标识
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CDATETIME_CREATED">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CDATETIME_MODIFIED">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CUSER_MODIFIED">
+            <summary>
+            更新用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CSTATE">
+            <summary>
+            可用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CINSTANCE_ID">
+            <summary>
+            实例编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CROWREMARK">
+            <summary>
+            行备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CENTERPRISE_CODE">
+            <summary>
+            企业编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CORG_CODE">
+            <summary>
+            组织编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CENTERPRISE_NO">
+            <summary>
+            企业编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CENTERPRISE_NAME">
+            <summary>
+            企业名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CFULL_NAME">
+            <summary>
+            企业全称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CADDRESS">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CWEB_PRE">
+            <summary>
+            组织名称（Web前缀）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CAPI_PRE">
+            <summary>
+            组织名称（API前缀）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.Models.TBL_SYS_ENTERPRISE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_BD_ROUT_PARAM_FILE">
+            <summary>
+            钻孔参数文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_ROUT_PARAM_FILE.CFTP_PATH">
+            <summary>
+            FTP路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_ROUT_PARAM_FILE.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_ROUT_PARAM_FILE.CROUT_TYPE">
+            <summary>
+            钻机类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_BD_SUPPLIER_TYPE">
+            <summary>
+            TBL_BD_SUPPLIER_TYPE
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_BD_WC_PROCESS_LINK">
+            <summary>
+            TBL_BD_WC_PROCESS_LINK
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_WC_PROCESS_LINK.CWC_ID">
+            <summary>
+            工站编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_WC_PROCESS_LINK.CPROCESS_ID">
+            <summary>
+            工站名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_BD_WC_PROCESS_LINK.CSEQ">
+            <summary>
+            工序顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_BD_WC_USER_LINK">
+            <summary>
+            TBL_BD_WC_USER_LINK
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_SYS_PARAM">
+            <summary>
+            TBL_SYS_PARAM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_TYPE">
+            <summary>
+            参数分类(来源TBL_SYS_PARAM_TYPE)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_CODE">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_VALUE_SHOW_TYPE">
+            <summary>
+            参数值显示类型(下拉框、文本框、复选框等)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_VALUE_TYPE">
+            <summary>
+            参数值类型(来自于数据字典(用于值转换):整型、字符串、BOOL、FLOAT)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_VALUE">
+            <summary>
+            参数值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_VALUE_EXT">
+            <summary>
+            参数扩展值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_VALUE_SOURCE">
+            <summary>
+            参数值来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CPARAM_VALUE_EXPR">
+            <summary>
+            参数校验表达式(正规则表达式，用于检验)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CSEQ">
+            <summary>
+            参数在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM.CREMARK">
+            <summary>
+            备注信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE">
+            <summary>
+            TBL_SYS_PARAM_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE.CPARAM_TYPE_NO">
+            <summary>
+            类别代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE.CPARAM_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE.CPARAM_TYPE_DESC">
+            <summary>
+            类别描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE.CPARENT_ID">
+            <summary>
+            上级分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE.CPARAM_TYPE_PATH">
+            <summary>
+            类别路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BasicData.TBL_SYS_PARAM_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BasicData.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

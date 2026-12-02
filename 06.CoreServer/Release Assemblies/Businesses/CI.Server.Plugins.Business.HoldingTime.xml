@@ -1,0 +1,273 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.Business.HoldingTime</name>
+    </assembly>
+    <members>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel.CHOLDING_TIME_ID">
+            <summary>
+            HoldingTime配置ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel.CSTART_PROCESS_NO">
+            <summary>
+            起始工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel.CENDPROCESS_NO">
+            <summary>
+            结束工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel.CSTART_ACTION_ID">
+            <summary>
+            开始操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel.CEND_ACTION_ID">
+            <summary>
+            结束操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel.CCONTROL_TIME">
+            <summary>
+            管控时间(时长)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel.CWARNING_TIME">
+            <summary>
+            预警时间(时长)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM">
+            <summary>
+            原子预警
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CLOT_NO">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CPROCESS_NO">
+            <summary>
+            工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CEQUIPMENT_NO">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CITEMTYPE_NO">
+            <summary>
+            产品类型编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CITEM_NO">
+            <summary>
+            产品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CCUSTOMER_NO">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.COPERATOR">
+            <summary>
+            操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.COPERATION_NO">
+            <summary>
+            操作类型编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.COPERATION_TIME">
+            <summary>
+            操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CIS_LAST_UPDATE">
+            <summary>
+            是否最后一次更新
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CEND_PROCESS_NO">
+            <summary>
+            结束工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CCONTROL_TIME">
+            <summary>
+            管控时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CWARNING_TIME">
+            <summary>
+            预警时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CBATCH_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ALARM.CSTATUS">
+            <summary>
+            状态(0:进行中,10:预警,20:超时,30:正常关闭,40:超时关闭)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ITEM_LINK">
+            <summary>
+            HoldingTime产品关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ITEM_LINK.CHOLDING_TIME_ID">
+            <summary>
+            HoldingTime配置ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_ITEM_LINK.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME">
+            <summary>
+            HoldingTime原子时间配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CITEM_ID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CSTART_PROCESS_ID">
+            <summary>
+            开始工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CEND_PROCESS_ID">
+            <summary>
+            结束工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CSTART_ACTION_ID">
+            <summary>
+            开始操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CEND_ACTION_ID">
+            <summary>
+            结束操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CLANGUAGE">
+            <summary>
+            语言编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CCONTROL_TIME_MIN">
+            <summary>
+            最小管控时间(时长:小时)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CCONTROL_TIME">
+            <summary>
+            管控时间(时长:小时)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CTIMEOUT_MSG">
+            <summary>
+            超时消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CWARNING_TIME">
+            <summary>
+            预警时间(时长)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CWARNING_MSG">
+            <summary>
+            预警消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CTIMEOUT_ACTION">
+            <summary>
+            超时后的动作(发通知/冻结批次,可多选)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.Models.TBL_SFC_HOLDING_TIME.CRECEIVER_BY">
+            <summary>
+            接收人(可多选)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Sys.Business.ScancodeBusiness">
+            <summary>
+            流程卡扫描
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.ScancodeBusiness.Workflows">
+            <summary>
+            工艺路线
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Sys.Business.ScancodeBusiness.EntryStart">
+            <summary>
+            原子执行前
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Sys.Business.ScancodeBusiness.Entry">
+            <summary>
+            原子执行入口
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Sys.Business.ScancodeBusiness.StartProcess(CI.Server.Plugins.Sys.Business.Models.HoldingTimeModel,System.Collections.Generic.List{System.String},System.String)">
+            <summary>
+            处理起始工序
+            </summary>
+            <param name="startProdess">当前HoldingTime配置的起始工序</param>
+            <param name="endProcessList">HoldingTime配置的结束工序</param>
+            <param name="lot">LOT</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Sys.Business.ScancodeBusiness.EndProcess(CI.Server.Business.Models.Business.BusinessResultModel,System.String)">
+            <summary>
+            处理结束工序
+            </summary>
+            <param name="br">原子执行结果</param>
+            <param name="lot">LOT</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Sys.Business.SchedulerJobBusiness">
+            <summary>
+            定时执行
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Sys.Business.SchedulerJobBusiness.Entry">
+            <summary>
+            原子执行入口
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Sys.Business.WorkflowsBusiness">
+            <summary>
+            工艺路线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.WorkflowsBusiness.Lot">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Sys.Business.WorkflowsBusiness.GetWorkflowsApi">
+            <summary>
+            获取工艺路线接口地址
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Sys.Business.WorkflowsBusiness.Entry">
+            <summary>
+            原子执行入口
+            </summary>
+        </member>
+    </members>
+</doc>

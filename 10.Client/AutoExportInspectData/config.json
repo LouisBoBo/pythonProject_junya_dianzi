@@ -1,0 +1,11 @@
+{
+  "ServerIp": "192.168.64.84", // 192.168.142.253,192.168.170.104
+  "ServerPort": 6696,
+  "WorkPath": "C:\\Users\\xxc\\Desktop\\DJ",
+  "LogDir": "Logs",
+  "WorkStation": "8000",
+  "Interval": 60,
+  "Heart": 25,
+  "ModifyDate": "2022-04-26 19:27:16",
+  "BackupDays": 15
+}

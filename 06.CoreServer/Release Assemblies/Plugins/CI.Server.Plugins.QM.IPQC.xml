@@ -1,0 +1,2164 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.IPQC</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetIpqcCommonDetail(System.Int64)">
+            <summary>
+            获取通用ipqc详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetDetailForShike(System.Int64)">
+            <summary>
+            蚀刻首件格式化
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetDetailForMobian(System.Int64)">
+            <summary>
+            磨边首件尺寸检查格式化
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetDetailForYahe(System.Int64)">
+            <summary>
+            压合首件格式化
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetDetailForLuoban(System.Int64)">
+            <summary>
+            锣板首件格式化
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetDetailForTuDian(System.Int64)">
+            <summary>
+            图电格式化
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetDetailForNeiceng(System.Int64)">
+            <summary>
+            内层首件格式化
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.GetDetailForNeiceng_CJ(System.Int64)">
+            <summary>
+            内层抽检格式化
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.TransferToSingleRow(System.Data.DataTable)">
+            <summary>
+            转换为1行
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.AddColumns(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            格式化（新增列）
+            </summary>
+            <param name="dt"></param>
+            <param name="itemNamePrefix">项目名称（列名）前缀</param>
+            <param name="inputCount">数量（对应excel要显示的单元格数量）</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.FormatData(System.String,System.String,System.Int32)">
+            <summary>
+            格式化
+            </summary>
+            <param name="itemNamePrefix"></param>
+            <param name="itemValue"></param>
+            <param name="inputCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.AddDemanAndRealDataColumns(System.Data.DataTable,System.String,System.String,System.Int32)">
+            <summary>
+            格式化（新增列）一行值的格式化
+            </summary>
+            <param name="dt"></param>
+            <param name="itemName"></param>
+            <param name="formatItemNamePrefix">项目名称（列名）前缀</param>
+            <param name="inputCount">数量（对应excel要显示的单元格数量）</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.FormatKongTongData(System.Data.DataTable)">
+            <summary>
+            格式化孔铜
+            </summary>
+            <param name="dt"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.FormatDemandAndRealData(System.String,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            从一组数据中，格式化要求和实测值
+            </summary>
+            <param name="itemNamePrefix"></param>
+            <param name="itemValue"></param>
+            <param name="demandValue"></param>
+            <param name="judgeValue"></param>
+            <param name="inputCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.AddColumnsNC_SJ_ZKX(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            首件阻抗线
+            </summary>
+            <param name="dt"></param>
+            <param name="itemNamePrefix"></param>
+            <param name="inputCount"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.FormatDataNeiceng(System.String)">
+            <summary>
+            内层首件数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.FormatDataNeiceng_ZKX(System.String)">
+            <summary>
+            内层首件阻抗线格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.FormatDataNeiceng_CJ(System.String)">
+            <summary>
+            内层抽检数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.DataDetailFormat.FormatDataYaheYQ(System.String,System.String)">
+            <summary>
+            压合长短数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <param name="itemNamePrefix"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.GetFQACommonDetail(System.String)">
+            <summary>
+            获取通用FQA详情导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.GetFQAThicknessTestDetail(System.String)">
+            <summary>
+            测厚仪校正记录导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.TransferToSingleRow(System.Data.DataTable)">
+            <summary>
+            转换为1行
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.AddColumns(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            格式化（新增列）
+            </summary>
+            <param name="dt"></param>
+            <param name="itemNamePrefix">项目名称（列名）前缀</param>
+            <param name="inputCount">数量（对应excel要显示的单元格数量）</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.FormatData(System.String,System.String,System.Int32)">
+            <summary>
+            格式化
+            </summary>
+            <param name="itemNamePrefix"></param>
+            <param name="itemValue"></param>
+            <param name="inputCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.AddDemanAndRealDataColumns(System.Data.DataTable,System.String,System.String,System.Int32)">
+            <summary>
+            格式化（新增列）一行值的格式化
+            </summary>
+            <param name="dt"></param>
+            <param name="itemName"></param>
+            <param name="formatItemNamePrefix">项目名称（列名）前缀</param>
+            <param name="inputCount">数量（对应excel要显示的单元格数量）</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.FormatKongTongData(System.Data.DataTable)">
+            <summary>
+            格式化孔铜
+            </summary>
+            <param name="dt"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.FormatDemandAndRealData(System.String,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            从一组数据中，格式化要求和实测值
+            </summary>
+            <param name="itemNamePrefix"></param>
+            <param name="itemValue"></param>
+            <param name="demandValue"></param>
+            <param name="judgeValue"></param>
+            <param name="inputCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.AddColumnsNC_SJ_ZKX(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            首件阻抗线
+            </summary>
+            <param name="dt"></param>
+            <param name="itemNamePrefix"></param>
+            <param name="inputCount"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.FormatDataNeiceng(System.String)">
+            <summary>
+            内层首件数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.FormatDataNeiceng_ZKX(System.String)">
+            <summary>
+            内层首件阻抗线格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.FormatDataNeiceng_CJ(System.String)">
+            <summary>
+            内层抽检数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.FQADataDetailFormat.FormatDataYaheYQ(System.String,System.String)">
+            <summary>
+            压合长短数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <param name="itemNamePrefix"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.GetIQCCommonDetail(System.String)">
+            <summary>
+            获取通用IQC详情导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.GetDetail(System.String)">
+            <summary>
+            通用IQC详情导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.GetIQCBCCommonDetail(System.String)">
+            <summary>
+            获取IQC板材检验报告导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.GetBCDetail(System.String)">
+            <summary>
+            IQC板材检验报告导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.AddColumns(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            格式化（新增列）
+            </summary>
+            <param name="dt"></param>
+            <param name="itemNamePrefix">项目名称（列名）前缀</param>
+            <param name="inputCount">数量（对应excel要显示的单元格数量）</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.FormatData(System.String,System.String,System.Int32)">
+            <summary>
+            格式化
+            </summary>
+            <param name="itemNamePrefix"></param>
+            <param name="itemValue"></param>
+            <param name="inputCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.AddDemanAndRealDataColumns(System.Data.DataTable,System.String,System.String,System.Int32)">
+            <summary>
+            格式化（新增列）一行值的格式化
+            </summary>
+            <param name="dt"></param>
+            <param name="itemName"></param>
+            <param name="formatItemNamePrefix">项目名称（列名）前缀</param>
+            <param name="inputCount">数量（对应excel要显示的单元格数量）</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.FormatKongTongData(System.Data.DataTable)">
+            <summary>
+            格式化孔铜
+            </summary>
+            <param name="dt"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.FormatDemandAndRealData(System.String,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            从一组数据中，格式化要求和实测值
+            </summary>
+            <param name="itemNamePrefix"></param>
+            <param name="itemValue"></param>
+            <param name="demandValue"></param>
+            <param name="judgeValue"></param>
+            <param name="inputCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.AddColumnsNC_SJ_ZKX(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            首件阻抗线
+            </summary>
+            <param name="dt"></param>
+            <param name="itemNamePrefix"></param>
+            <param name="inputCount"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.FormatDataNeiceng(System.String)">
+            <summary>
+            内层首件数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.FormatDataNeiceng_ZKX(System.String)">
+            <summary>
+            内层首件阻抗线格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.FormatDataNeiceng_CJ(System.String)">
+            <summary>
+            内层抽检数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Bll.IQCDataDetailFormat.FormatDataYaheYQ(System.String,System.String)">
+            <summary>
+            压合长短数据格式化
+            </summary>
+            <param name="itemValue"></param>
+            <param name="itemNamePrefix"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.RemoveNotNumber(System.String)">
+            <summary>
+            去掉字符串中的非数字
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetTemplateItemById(System.Int64,System.String,System.Int64,System.String)">
+            <summary>
+            通过模板Id获取项目
+            </summary>
+            <param name="templateId"></param>
+            <param name="ItemNo"></param>
+            <param name="processId"></param>
+            <param name="CITEM_VERSION"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetTemplateItemData(System.Int64)">
+            <summary>
+            通过模板Id获取项目（特殊模板使用）
+            </summary>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.SaveNoOrder(CI.Server.Plugins.QM.IPQC.DTO.FQAInfoDTO)">
+            <summary>
+            FQA检验保存数据（无LOT）
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.Save(CI.Server.Plugins.QM.IPQC.WS_OBJ)">
+            <summary>
+            FQA检验保存数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetLogData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.Nullable{System.Int64})">
+            <summary>
+            FQA修改获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="process"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.UpdateFQAData(CI.Server.Plugins.QM.IPQC.WS_OBJ)">
+            <summary>
+            FQA检验记录修改
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.DelInspectRecordById(System.Int64)">
+            <summary>
+            检验记录删除
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetPreviousInspectRecord(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取此型号上次检验结果
+            </summary>
+            <param name="templateId"></param>
+            <param name="processId"></param>
+            <param name="itemNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetPreviousInspectRecord2(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取此型号上次检验结果
+            </summary>
+            <param name="templateId"></param>
+            <param name="processId"></param>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetReport(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int64,System.Int32,System.Int32)">
+            <summary>
+            检验记录报表
+            </summary>
+            <param name="templateId">模板ID</param>
+            <param name="cmoLot">流程卡号</param>
+            <param name="orderNo">产品型号</param>
+            <param name="itemNo">工单</param>
+            <param name="cshift">班次</param>
+            <param name="startDt">开始日期</param>
+            <param name="endDt">结束日期</param>
+            <param name="CRESULT">检验结果</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">输出参数，返回总记录数</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetFQAPageData(System.Int64,System.String,System.String,System.String,System.String,System.Int64,System.String,System.String,System.Int32,System.Int32,System.Int64,System.String,System.String,System.String,System.Int64,System.Int32,System.String,System.String)">
+            <summary>
+            FQA检验记录查询
+            </summary>
+            <param name="typeId"></param>
+            <param name="orderNo"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cmoLot"></param>
+            <param name="templateId"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="CRESULT"></param>
+            <param name="model">版型</param>
+            <param name="checkType">检验类型</param>
+            <param name="surfaceTreatment">表面处理</param>
+            <param name="processid">工序</param>
+            <param name="examinStatus"></param>
+            <param name="CREMARK"></param>
+            <param name="CUST_CODE"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetFQARecordForInfoCenter(System.String)">
+            <summary>
+            FQA检验记录查询(信息中心)
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetOrderInfoNo(System.String)">
+            <summary>
+            根据条件逐级查询 工单、PNL表、SET表 对应的工单号
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetInspectItem(System.Int64)">
+            <summary>
+            FQA检验项目详情
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetInspectEditItem(System.Int64)">
+            <summary>
+            微切片报告编辑获取详情（已审核的不可编辑）
+            </summary>
+            <param name="inspectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetAuditData(System.Int64,System.Int64,System.String,System.String,System.Nullable{System.Int64},System.String,System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            FQA审核列表:只获取待审核状态数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD})">
+            <summary>
+            FQA检验记录审核
+            </summary>
+            <param name="list">记录列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetRepairDetails_Day(System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            FQA日报表 
+            </summary>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="templateId">模板ID</param>
+            <param name="CSHIFT">班别</param>
+            <param name="model"></param>
+            <param name="checkType"></param>
+            <param name="surfaceTreatment"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetRepairDetails_Week(System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            FQA周报表
+            </summary>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="templateId">模板ID</param>
+            <param name="CSHIFT">班别</param>
+            <param name="model"></param>
+            <param name="checkType"></param>
+            <param name="surfaceTreatment"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetRepairDetails_Month(System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            FQA月报表
+            </summary>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="templateId">模板ID</param>
+            <param name="CSHIFT">班别</param>
+            <param name="model">版型</param>
+            <param name="checkType">检验类型</param>
+            <param name="surfaceTreatment">表面处理</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetRecordDetails(System.String,System.String,System.DateTime,System.DateTime,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查看批退率详情
+            </summary>
+            <param name="classes"></param>
+            <param name="time"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="templateName"></param>
+            <param name="CSHIFT"></param>
+            <param name="model"></param>
+            <param name="checkType"></param>
+            <param name="surfaceTreatment"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="CRESULT"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetRecordItem(System.Int64)">
+            <summary>
+            获取检验主表记录详情
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQAInspectRecordController.GetCodeByRule(System.String,System.Int32)">
+            <summary>
+            获取规则编码
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQATemplateFormatController.GetFQACommonDetail(System.String)">
+            <summary>
+            获取通用FQA详情导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQATemplateFormatController.GetFQACommonDetailNew(System.String)">
+            <summary>
+            获取通用FQA详情导出(新)
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.FQATemplateFormatController.GetFQAThicknessTestDetail(System.String)">
+            <summary>
+            获取测厚仪校正记录导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.GetAuditData(System.Int64,System.Int64,System.String,System.String,System.Nullable{System.Int64},System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            审核列表:只获取待审核状态数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECT_RECORD})">
+            <summary>
+            检验记录审核接口
+            </summary>
+            <param name="list">记录列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.GetOrderNo(System.String,System.Int32)">
+            <summary>
+            工单下拉框
+            </summary>
+            <param name="condition">关键字查询</param>
+            <param name="number">获取数量</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.GetTemplate(System.String,System.Int32)">
+            <summary>
+            模糊搜索获取模板数据
+            </summary>
+            <param name="condition">关键字查询</param>
+            <param name="number">获取数量</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.GetItemNo(System.String,System.Int32)">
+            <summary>
+            模糊搜索获取产品数据
+            </summary>
+            <param name="condition">关键字查询</param>
+            <param name="number">获取数量</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.SyncProductRecord(System.DateTime)">
+            <summary>
+            同步生产记录到ERP
+            </summary>
+            <param name="startDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.InsertLotNoNotVerify(System.String)">
+            <summary>
+             新增不需要验证的工单
+            </summary>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.DeleteLotNoNotVerify(System.String)">
+            <summary>
+             删除不需要验证的工单
+            </summary>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectAuditController.GetAllLotNotVerify(System.String)">
+            <summary>
+             删除不需要验证的工单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectEditController.GetEditData(System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            检验记录编辑查询：只有审核通过的不能改，状态为2
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectEditController.UpdateEdit(CI.Server.Plugins.QM.IPQC.WS_OBJ)">
+            <summary>
+            WEB页面检验记录修改
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetLogData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            IPQC首件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetIpqcLogData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            IPQC巡检
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetIpqcLog3Data(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取IPQC尾检接口
+            </summary>
+            <param name="condition"></param>
+            <param name="process"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetTemplateItemByProcess(System.Int64)">
+            <summary>
+            通过工序ID获取模板项目(自检项目)
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetTemplateByProcess(System.Int64)">
+            <summary>
+            通过工序获取模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.RemoveNotNumber(System.String)">
+            <summary>
+            去掉字符串中的非数字
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetTemplateItemById(System.Int64,System.String,System.Int64)">
+            <summary>
+            通过模板Id获取项目
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.Save(CI.Server.Plugins.QM.IPQC.WS_OBJ)">
+            <summary>
+            IQC检验保存数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.Update(CI.Server.Plugins.QM.IPQC.WS_OBJ)">
+            <summary>
+            APP页面IPQC检验记录修改
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.DelInspectRecordById(System.Int64)">
+            <summary>
+            检验记录删除
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetPreviousInspectRecord(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取此型号上次检验结果
+            </summary>
+            <param name="templateId"></param>
+            <param name="processId"></param>
+            <param name="itemNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetPreviousInspectRecord2(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取此型号上次检验结果
+            </summary>
+            <param name="templateId"></param>
+            <param name="processId"></param>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.SaveItemData(CI.Server.Plugins.QM.IPQC.WS_OBJ)">
+            <summary>
+            IPQC检验保存数据：无工单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.InspectRecordController.GetCodeByRule(System.String,System.Int32)">
+            <summary>
+            获取规则编码
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Controllers.InspectStandardController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            产品表查询
+            </summary>
+            <param name="condition">CITEM_NO</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Controllers.InspectStandardController.AddInspection(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_BD_ITEM_INSPECTION_STANDARD})">
+            <summary>
+            添加检验标准
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Controllers.InspectStandardController.UpdateInspection(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_BD_ITEM_INSPECTION_STANDARD})">
+            <summary>
+            更新产品检验标准数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Controllers.InspectStandardController.GetLikeData(System.String)">
+            <summary>
+            模糊搜索产品编码获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Controllers.InspectStandardController.GetProcessLinks(System.Int64)">
+            <summary>
+            获取产品检验关联工序
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Controllers.InspectStandardController.GetInspect(CI.Server.Plugins.QM.IPQC.Models.GET_INSPECT_DATA)">
+            <summary>
+            通过产品CID、工序CID获取模板项目
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Controllers.InspectStandardController.GetInspectTypes">
+            <summary>
+            获取检验类型信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.RemoveNotNumber(System.String)">
+            <summary>
+            去掉字符串中的非数字
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.SaveData(CI.Server.Plugins.QM.IPQC.DTO.IQCInfoDTO)">
+            <summary>
+            新增IQC检验数据
+            </summary>
+            <param name="iQCInfoDTO"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.GetIQCData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.Nullable{System.Int32},System.String,System.String)">
+            <summary>
+            查询主表
+            </summary>
+            <param name="condition"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="status"></param>
+            <param name="temType"></param>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.GetIQCInfoList(System.Int64)">
+            <summary>
+            根据主表CID查询IQC详情
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.GetModificationData(System.Int64)">
+            <summary>
+            获取需要修改的数据
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.UpdateIQCData(CI.Server.Plugins.QM.IPQC.DTO.IQCInfoDTO)">
+            <summary>
+            IQC检验记录修改
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.DelInspectRecordById(System.Int64)">
+            <summary>
+            检验记录删除
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.AuditIQCRecord(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD})">
+            <summary>
+            审核
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.UploadAttaches(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传Attaches文件
+            </summary>
+            <param name="formFile"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCInspectRecordController.GetIqcInspectionStatistics(System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取IQC检验统计
+            </summary>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.IqcReportDto.TemplateName">
+            <summary>
+            IQC报表模版
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.IqcReportDto.TotalRecords">
+            <summary>
+            总记录数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.IqcReportDto.QualifiedQty">
+            <summary>
+            合格批数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.IqcReportDto.UnqualifiedQty">
+            <summary>
+            不合格批数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.IqcReportDto.QualifiedRate">
+            <summary>
+            检验合格率
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCTemplateFormatController.GetIQCCommonDetail(System.String)">
+            <summary>
+            获取通用IQC详情导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.IQCTemplateFormatController.GetIQCBCCommonDetail(System.String)">
+            <summary>
+            获取通用IQC板材详情导出
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.GetMoData(System.String,System.Int32)">
+            <summary>
+            选择工单弹窗
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.GetInfoByOrderNo(System.String)">
+            <summary>
+            根据工单获取送检信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.GetTemplateItemByInspectId(System.Int64)">
+            <summary>
+            通过送检单ID获取检验项目
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.Save(CI.Server.Plugins.QM.IPQC.WS_OBJ)">
+            <summary>
+            物理实验室检验提交
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.GetLogData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取历史记录
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.GetPhysicalPageData(System.Int64,System.String,System.String,System.String,System.String,System.Int64,System.String,System.String,System.Int32,System.Int32,System.Int64,System.String,System.String,System.String,System.String,System.Int64,System.Int32)">
+            <summary>
+            理化室检验记录查询
+            </summary>
+            <param name="typeId"></param>
+            <param name="orderNo"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cmoLot"></param>
+            <param name="templateId"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="CRESULT"></param>
+            <param name="model">版型</param>
+            <param name="checkType">检验类型</param>
+            <param name="surfaceTreatment">表面处理</param>
+            <param name="org"></param>
+            <param name="processid">工序</param>
+            <param name="examinStatus"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.GetPhysicalPageDataForNoTestAudit(System.Int64,System.String,System.String,System.String,System.String,System.Int64,System.String,System.String,System.Int32,System.Int32,System.Int64,System.String,System.String,System.String,System.String,System.Int64)">
+            <summary>
+            理化室检验记录查询
+            </summary>
+            <param name="typeId"></param>
+            <param name="orderNo"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cmoLot"></param>
+            <param name="templateId"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="CRESULT"></param>
+            <param name="model">版型</param>
+            <param name="checkType">检验类型</param>
+            <param name="surfaceTreatment">表面处理</param>
+            <param name="org"></param>
+            <param name="processid">工序</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.PhysicsLabortoryController.PhysicalAudit(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.DTO.AuditDTO})">
+            <summary>
+            审核
+            </summary>
+            <param name="longs"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetPageData(System.Int64,System.String,System.String,System.String,System.String,System.Int64,System.String,System.String,System.Int32,System.Int32,System.Int64,System.Int32)">
+            <summary>
+            Web检验记录查询
+            </summary>
+            <param name="typeId"></param>
+            <param name="orderNo"></param>
+            <param name="itemNo"></param>
+            <param name="cmoLot"></param>
+            <param name="cshift"></param>
+            <param name="templateId"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="processid"></param>
+            <param name="cresult">检验结果：-1全部、1合格、2不合格</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetInspectItem(System.Int64)">
+            <summary>
+            IPQC检验项目
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.DeleteData(System.Int64)">
+            <summary>
+            删除未审核数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetInspectItemData(System.Int64,System.String,System.String,System.String,System.String,System.Int64,System.Int32,System.Int64,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            IPQC检验项目查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetProcessList(System.String)">
+            <summary>
+            获取工序下拉框数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetQMLinkProcessList(System.String)">
+            <summary>
+            获取IPQC模板关联的工序
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.EditItems(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECTION_RECORD_ITEM})">
+            <summary>
+            检验记录审核修改
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetReport(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            检验记录报表
+            </summary>
+            <param name="templateId"></param>
+            <param name="cmoLot"></param>
+            <param name="orderNo"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetInspectNgRate(System.String,System.String,System.String,System.String)">
+            <summary>
+            IPQC员工检验不良率
+            </summary>
+            <param name="year"></param>
+            <param name="month"></param>
+            <param name="condition"></param>
+            <param name="shift"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.FirstRate(System.Int64,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            IPQC首件合格率
+            </summary>
+            <param name="processId"></param>
+            <param name="result"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.PatrolRate(System.Int64,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            IPQC巡检合格率
+            </summary>
+            <param name="processId"></param>
+            <param name="result"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetItems(System.String,System.Int32)">
+            <summary>
+            获取产品下拉框数据
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetMos(System.String,System.Int32,System.Nullable{System.Int64})">
+            <summary>
+            获取流程卡下拉框数据
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="number">条数</param>
+            <param name="itemId">产品ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.ReportController.GetProcessFlowInfos(System.String)">
+            <summary>
+            查询过数数据接口
+            </summary>
+            <param name="condition">关键词</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetIpqcCommonDetail(System.Int64)">
+            <summary>
+            获取通用ipqc详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetDetailForShiKe(System.Int64)">
+            <summary>
+            获取蚀刻首件详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetDetailForMobian(System.Int64)">
+            <summary>
+            获取磨边首件详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetDetailForYahe(System.Int64)">
+            <summary>
+            获取压合首件详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetDetailForLuoban(System.Int64)">
+            <summary>
+            获取锣板首件详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetDetailForTuDian(System.Int64)">
+            <summary>
+            获取图电首件详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetDetailForNeiceng(System.Int64)">
+            <summary>
+            获取内层首件详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateFormatController.GetDetailForNeiceng_CJ(System.Int64)">
+            <summary>
+            获取内层抽检详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取IPQC模板
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.GetTemplateByUser(System.String,System.String)">
+            <summary>
+            获取IPQC模板（用户关联工序、工序关联模板）
+            </summary>
+            <param name="condition"></param>
+            <param name="user"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.GetItemById(System.Int64)">
+            <summary>
+            通过模板ID获取关联工序
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.DelItemById(System.Int64,System.Int64)">
+            <summary>
+            移除关联工序（cid=0移除全部）
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.GetProcessList(System.String)">
+            <summary>
+            获取工序信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.Save(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_QM_TEMPLATE_LINK})">
+            <summary>
+            保存模板关联工序
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.GetTemplateItem(System.Int64)">
+            <summary>
+            根据模板获取项目
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.GetMoByProcess(System.Int64,System.String)">
+            <summary>
+            通过工序对应的工单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.TemplateLinkController.ImportIpqcTemplate(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_QM_TEMPLATE_LINK})">
+            <summary>
+            导入IPQC模板关联信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE">
+            <summary>
+            TBL_BD_LOT_BARCODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CTYPE">
+            <summary>
+            SET/PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CLOT_ID">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CBARCODE">
+            <summary>
+            二维码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CBARCODE_LOT">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CIS_PRINT">
+            <summary>
+            打印状态 Y:已打印 N：未打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CIS_CHECK">
+            <summary>
+            备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CDATA_TYPE">
+            <summary>
+            备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CIS_PICK">
+            <summary>
+            Y：已分拣 N：未分拣
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CPARENT_BARCODE">
+            <summary>
+            上级条码，如果是工单转，该字段为工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CLastReadTime">
+            <summary>
+            最近一次读码时间，备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CReadNums">
+            <summary>
+            读码数量，备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CIS_ET">
+            <summary>
+            是否电测 Y:是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CIS_AVI">
+            <summary>
+            是否AVI Y:是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CCUST_CODE">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CITEM_NO">
+            <summary>
+            产品信号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CCYCLE_CODE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CNEED_CLEAR_CODE">
+            <summary>
+            是否打明码 1：是 0：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CFACE_TYPE">
+            <summary>
+            T：top面 B：bottom面
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CMACHINE_NO">
+            <summary>
+            打码机编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CIS_PRINT_BOTH">
+            <summary>
+            1：双面打 0：单面单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CREQ_TIME">
+            <summary>
+            打码机请求接口的时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CITEM_VERSION">
+            <summary>
+            产品版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CWORK_DAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CSHIFT_NO">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CTRANSFER_MODE">
+            <summary>
+            ByLot：工单转 ByPnl：pnl码转
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_BD_LOT_BARCODE.CCLEAR_CODE">
+            <summary>
+            明码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_ATTACHES">
+            <summary>
+            IQC附件表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_ATTACHES.CORG_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_ATTACHES.CTAB_NAME">
+            <summary>
+            业务，保存关联的表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_ATTACHES.CKIND">
+            <summary>
+            类别，表单的某个部分
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_ATTACHES.CPATH">
+            <summary>
+            附件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_ATTACHES.CBID">
+            <summary>
+            关联业务表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_ATTACHES.CMAIN_ID">
+            <summary>
+            关联处理单表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD">
+            <summary>
+            IQC记录表主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CINSPECT_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CMATERIAL">
+            <summary>
+            物料
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CSPEC">
+            <summary>
+            规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CINCOMING_DATE">
+            <summary>
+            来料日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CSUPPLIER">
+            <summary>
+            供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CQUANTITY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CBATCH_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CINSPECT_TIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CINSPECT_USER_NAME">
+            <summary>
+            检验人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CSTATUS">
+            <summary>
+            0：不需要审核 1:待审核 2：已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CAPPROVED_USER_NAME">
+            <summary>
+            审核人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CAPPROVED_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CRESULT">
+            <summary>
+            处理结果：ACC/REJ
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CTEMPLATE_TYPE">
+            <summary>
+            模板类型：0-PP通用,
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CTEMPERATURE">
+            <summary>
+            检验温度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.CHUMIDITY">
+            <summary>
+            检验湿度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.TEMPLATE_NAME">
+            <summary>
+            模板名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.STATUS">
+            <summary>
+            审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM">
+            <summary>
+            IQC记录详情表(通用)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CINSPECT_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CINSPECTION_ITEM">
+            <summary>
+            检查项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CSPECIFICATION">
+            <summary>
+            检验规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CSAMPLE_SIZE">
+            <summary>
+            抽样数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CRESULT">
+            <summary>
+            检验结果：OK/NG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CQUALIFIED">
+            <summary>
+            合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.UNCQUALIFIED">
+            <summary>
+            不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CTEST_EQUIPMENT">
+            <summary>
+            检验仪器设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CRECORD_CID">
+            <summary>
+            检验记录CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CINSPECT_DATE">
+            <summary>
+            检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_IQC_INSPECTION_RECORD_ITEM.CUCONFORMITY_RATE">
+            <summary>
+            不合格率
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD">
+            <summary>
+            TBL_QM_FQA_OSP_TIN_RECORD
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CINSPECT_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CINSPECT_DATE">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CSHIFT">
+            <summary>
+            班别A：白班 B：晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CLIN_TYPE">
+            <summary>
+            线别：A、B、C等
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CTIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CNUMBER">
+            <summary>
+            数量（SET）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CSCAN_BARCODE">
+            <summary>
+            工单号（LOT卡号）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CCUSTOMER_MODEL">
+            <summary>
+            客户料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CRESULT">
+            <summary>
+            实验结果1:ACC 2:REJ
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CINSPECT_USER_NAME">
+            <summary>
+            送检人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CCONFIRMOR">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CINSPECT_TYPE">
+            <summary>
+            1:通用模板 2：自定义模板
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CUSTOMER_CODE">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CITEM_ID">
+            <summary>
+            料号ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CINSPECT_TIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CITEM_NO">
+            <summary>
+            产品型号，含版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CITEM_VERSION">
+            <summary>
+            版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CSTATUS">
+            <summary>
+            0：不需要审核 1:待审核 2：已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_FQA_OSP_TIN_RECORD.CIS_PHYSICS_LAB">
+            <summary>
+            是否送物理实验室
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_PL_LOG">
+            <summary>
+            TBL_QM_PL_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_PL_LOG.CIS_LAB">
+            <summary>
+            是否送检 Y：IPQC送检过来的， N 物理实验室自己提交的
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_PL_LOG_ITEM">
+            <summary>
+            TBL_QM_PL_LOG_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_PL_LOG_ITEM.CSUBMIT_REQUEST">
+            <summary>
+            送检要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_PL_LOG_ITEM.CTEXTBOX_QTY">
+            <summary>
+            文本框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.Models.TBL_QM_PL_LOG_ITEM.CSCRAP_QTY">
+            <summary>
+            报废数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_NP_TEMPLATE_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_NP_TEMPLATE_ITEM.CDEFAULT_VALUE">
+            <summary>
+            默认值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_NP_TEMPLATE_ITEM.CINPUT_COUNT">
+            <summary>
+            检验值个数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_NP_TEMPLATE_ITEM.CIS_COMPUTE_ITEM">
+            <summary>
+            是否计算
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD">
+            <summary>
+            TBL_QM_FQA_INSPECT_RECORD
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CINSPECT_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CINSPECT_TYPE">
+            <summary>
+            1:通用模板 2：自定义模板
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CSCAN_BARCODE">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CITEM_ID">
+            <summary>
+            料号ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CBATCH_QTY">
+            <summary>
+            批量数(只对FQA抽检有用)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CINSPECT_QTY">
+            <summary>
+            抽检数量(只对FQA抽检有用)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CUSTOMER_CODE">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CINSPECT_TIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CINSPECT_USER_NAME">
+            <summary>
+            检验人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CSHIFT">
+            <summary>
+            A：白班 B：晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CINSPECT_DATE">
+            <summary>
+            检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CRESULT">
+            <summary>
+            1:ACC 2:REJ
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CRE_CHK_RESULT">
+            <summary>
+            返检结果 1:ACC 2:REJ（只对FAQ抽检有用）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_GROUP_LEADER">
+            <summary>
+            组长姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_GROUP_LEADER_TIME">
+            <summary>
+            组长确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_GROUP_LEADER_CONTENT">
+            <summary>
+            组长确认内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_PRODUCT">
+            <summary>
+            生产确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_PRODUCT_TIME">
+            <summary>
+            生产确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_PRODUCT_CONTENT">
+            <summary>
+            生产确认内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_DIRECTOR">
+            <summary>
+            主管确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_DIRECTOR_TIME">
+            <summary>
+            主管确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CCONF_DIRECTOR_CONTENT">
+            <summary>
+            主管确认内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CSTATUS">
+            <summary>
+            1:待审核 2：已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CAPPLICATION_STATUS">
+            <summary>
+            切片检验申请（只有切片报表才有这个值：0-FQA发起申请，1-实验室完成）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.JUDGE">
+            <summary>
+            判定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.DEFECT_AND_QUANTITY">
+            <summary>
+            缺陷名称及数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.CUSER_ID">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.Proposer">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD.ProposerORG">
+            <summary>
+            申请人部门
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM">
+            <summary>
+            TBL_QM_FQA_INSPECT_RECORD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINSPECTION_RECORD_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_NAME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_DESC">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSEQ">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_TAG">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_VALUE_TYPE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CUNIT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MAX_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MAX_ALLOW">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MIN_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MIN_ALLOW">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CALARM_MAX_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CALARM_MIN_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINPUT_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CRESULT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CREMARK">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINSEPCT_WAY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINSPECTION_TOOL_CID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSAMPLE_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.UPPER_TOLERANCE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.LOWER_TOLERANCE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CIS_PHYSICS_LAB">
+            <summary>
+            是否送物理实验室
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINPUT_COUNT">
+            <summary>
+            检验值个数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECTION_RECORD_ITEM.CRESULT">
+            <summary>
+            检验结果：0不合格，1合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECTION_RECORD_ITEM.CIS_PHYSICS_LAB">
+            <summary>
+            是否送物理实验室
+            </summary>        
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECT_RECORD.CRESULT">
+            <summary>
+            检验结果：1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECT_RECORD.CSTATUS">
+            <summary>
+            0待检验、1已检验待审核、2审核通过、3审核驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CINSPECTION_RECORD_ID">
+            <summary>
+            检验ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CINSPECT_DATE">
+            <summary>
+            检验日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CINSPECT_TIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CINSPECT_QTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CUST_CODE">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CFULL_ITEM_NO">
+            <summary>
+            产品型号（含版本号）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CITEM_VERSION">
+            <summary>
+            版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CTEMPLATE_ITEM_CODE">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CTEMPLATE_ITEM_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CINPUT_VALUE">
+            <summary>
+            项目值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CITEM_RESULT">
+            <summary>
+            项目判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CRESULT">
+            <summary>
+            检验判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CDISPLAY_NAME">
+            <summary>
+            检验员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CCHECK_USER_NAME">
+            <summary>
+            审核员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.IPQC.VM_IPQC_DETAIL.CSHIFT">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.IPQC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.IPQC.Utils.InspectRecordFacade.InsertPlAsync(System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECT_RECORD},System.Collections.Generic.List{CI.Server.Plugins.QM.IPQC.TBL_QM_INSPECTION_RECORD_ITEM},System.String)">
+            <summary>
+            新增物理实验室记录
+            </summary>
+            <param name="InspectRecord"></param>
+            <param name="InspectItem"></param>        
+            <param name="user"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BY.Maintenance.Controllers.QcMarkController.CSave(CI.Server.Plugins.QM.IPQC.TBL_QC_MARK)">
+            <summary>
+            保存
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BY.Maintenance.Controllers.QcMarkController.CGetList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取列表
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

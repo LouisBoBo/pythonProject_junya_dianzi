@@ -1,0 +1,4669 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.UD.DT</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.UD.DT.AppController">
+            <summary>
+            App备料
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.AppController.CheckUID(System.Int64,System.String,System.Nullable{System.Decimal})">
+            <summary>
+            扫描UID备料
+            </summary>
+            <param name="cid">领料明细ID</param>
+            <param name="barcode">扫描的UID条码</param>
+            <param name="already_scan_qty">已扫描数量</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.AppController.SaveAllSend(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_WMS_MI_BARCODE})">
+            <summary>
+            备料下架批量提交
+            </summary>
+            <param name="uidDatas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.AppController.SyncMI_Info">
+            <summary>
+            手动同步MI领料单信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BarcodeController.GetPoData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            分页查询（订单信息）
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BarcodeController.ScrapBarCode(System.Collections.Generic.List{System.Int64})">
+             <summary>
+            报废条码（条码管理）
+             </summary>
+             <param name="Ids"></param>
+             <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BarcodeController.GetDictionaryDatas(System.String)">
+            <summary>
+            获取数据字典
+            </summary>
+            <param name="parent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BarcodePrintController.GetAllPo(System.String,System.Int32,System.Int32)">
+            <summary>
+            分页查询（订单信息）
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="pageIndex">页数</param>
+            <param name="pageSize">条数</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BarcodePrintController.UpdateBarcodes(CI.Server.Plugins.UD.DT.UpdateModel)">
+            <summary>
+            条码打印
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BarcodePrintController.AddProdBarcodeShow(CI.Server.Plugins.UD.DT.PrintModel)">
+            <summary>
+            预览条码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BarcodePrintController.AddProdBarcodeConfirm(CI.Server.Plugins.UD.DT.PrintModel)">
+            <summary>
+            打印并生成条码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.BaseLineController">
+            <summary>
+            基准值管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BaseLineController.GetAllData(System.String)">
+            <summary>
+            查询列表接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BaseLineController.AddData(CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP)">
+            <summary>
+            新增
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BaseLineController.UpdateData(CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP)">
+            <summary>
+            更新
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BaseLineController.GetIncludedData(System.Int64,System.String)">
+            <summary>
+            当前分组已包含的基准值
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BaseLineController.GetNotIncludedData(System.Int64,System.String)">
+            <summary>
+            当前分组未包含的基准值
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BaseLineController.AddGroupData(System.Int64,System.Int64)">
+            <summary>
+            新增分组
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.BaseLineController.DeleteGroupData(System.Int64,System.Int64)">
+            <summary>
+            移除分组
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetCustomerDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取客户档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetAllProcessDatas(System.String)">
+            <summary>
+            获取所有工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetProcessDatas(System.String)">
+            <summary>
+            获取钻孔工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetProcessCX(System.String)">
+            <summary>
+            获取成型工序
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetEquipmentDatas(System.String,System.Int32)">
+            <summary>
+            获取设备下拉框
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetWcDatas(System.String)">
+            <summary>
+            弹窗设备
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetWcInfo(System.String)">
+            <summary>
+            扫描设备获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetDictionaryDatas(System.String)">
+            <summary>
+            获取数据字典
+            </summary>
+            <param name="parent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetMoInfo(System.String)">
+            <summary>
+            扫描工单获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetMoDatas(System.String)">
+            <summary>
+            工单弹窗数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.DownloadFile(System.String)">
+            <summary>
+            Excel文件下载
+            </summary>
+            <param name="fileName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetWorkShop(System.String)">
+            <summary>
+            获取车间信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetMachineDataByWc(System.String,System.String)">
+            <summary>
+            通过车间获取设备
+            </summary>
+            <param name="wcNo">车间编码</param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetCustomerPO(System.String)">
+            <summary>
+            获取客户PO
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.Get_WC_Info">
+            <summary>
+            查询所有车间
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.Get_ORG_Info(System.Int64)">
+            <summary>
+            根据车间ID查询已绑定的部门
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetBandCWC_ORG(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_SYS_CWC_ORG_MAP})">
+            <summary>
+            车间关联部门提交
+            </summary>
+            <param name="listmodel"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.DeleteBandCWC_ORG(System.Int64,System.Int64)">
+            <summary>
+            移除绑定部门
+            </summary>
+            <param name="CWC_ID"></param>
+            <param name="CORG_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetWcData(System.String)">
+            <summary>
+            获取车间列表
+            </summary>
+            <param name="CUSER_NAME"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetOrgData(System.String)">
+            <summary>
+            获取用户属于哪个部门
+            </summary>
+            <param name="CUSER_NAME"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetProcessData(System.String,System.String)">
+            <summary>
+            获取工序列表
+            </summary>
+            <param name="userName"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetQmTemplateData(System.Int64,System.String)">
+            <summary>
+            通过工序ID获取IPQC模板
+            </summary>
+            <param name="processId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CommonController.GetQmTemplateByUser(System.String,System.String)">
+            <summary>
+            通过用户获取IPQC模板
+            </summary>
+            <param name="userName"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.CustomerPackReqController">
+            <summary>
+            客户包装要求
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CustomerPackReqController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询列表接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CustomerPackReqController.GetImages(System.Int64)">
+            <summary>
+            查看图片
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CustomerPackReqController.AddData(CI.Server.Plugins.UD.DT.TBL_BD_CUSTOMER_PACK_REQ)">
+            <summary>
+            新增
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CustomerPackReqController.UpdateData(CI.Server.Plugins.UD.DT.TBL_BD_CUSTOMER_PACK_REQ)">
+            <summary>
+            更新
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CustomerPackReqController.DeleteData(CI.Server.Plugins.UD.DT.TBL_BD_CUSTOMER_PACK_REQ)">
+            <summary>
+            删除
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CustomerPackReqController.GetCustomerPackInfo(System.Int32,System.String)">
+            <summary>
+            扫描工单获取信息
+            </summary>
+            <param name="type"></param>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.CustomerPackReqController.UpdateDateTime(System.Int32,System.String)">
+            <summary>
+            更新时间
+            </summary>
+            <param name="type"></param>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.DynamicController">
+            <summary>
+            夹头动态测试服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.DynamicController.GetAllData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            夹头动态测试查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.DynamicController.BatchAdd(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT})">
+            <summary>
+            新增
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.EamTpmController">
+            <summary>
+            设备点检
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EamTpmController.GetWcTempFreq(CI.Server.Plugins.UD.DT.GETWCTASKINFO)">
+            <summary>
+            获取工作中心点检模板包含频次信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EamTpmController.GetWcTaskInfo(CI.Server.Plugins.UD.DT.GETWCTASKINFO)">
+            <summary>
+            获取工作中心待执行任务信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EamTpmController.GetWaitingTasks(System.String,System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            获取待检任务
+            </summary>
+            <param name="templateName"></param>
+            <param name="parentWcNo"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="templateType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EamTpmController.GetNoCheckTaskLog(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            生产确认
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="TempName"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="templateType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EamTpmController.GetNoIpqcCheckTaskLog(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            品质确认
+            </summary>
+            <param name="Result"></param>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="TempName"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="UserName"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="templateType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ElectController.SaveStatusData(CI.Server.Plugins.UD.DT.ElectController.TBL_EAP_S_STATUS)">
+            <summary>
+            麦逊电测机运行状态上传接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ElectController.SaveAlarmData(CI.Server.Plugins.UD.DT.ElectController.TBL_EAP_ALARM)">
+            <summary>
+            麦逊电测机报警信息上传接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ElectController.SaveData(CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD)">
+            <summary>
+            麦逊电测试机结果上传接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ElectController.SaveOeeData(CI.Server.Plugins.UD.DT.ElectController.TBL_EAP_S_OEE)">
+            <summary>
+            麦逊电测机稼动率上传接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ElectController.GetAll_EAP_DCJ_UPLOAD(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            设备检测结果
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="pageIndex">页数</param>
+            <param name="pageSize">条数</param>
+            <param name="startTime">页数</param>
+            <param name="endTime">条数</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ElectController.GetAll_EAP_DCJ_UPLOAD_Details(System.Int64)">
+            <summary>
+            设备检测结果明细
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.ElectController.TBL_EAP_ALARM">
+            <summary>
+            报警提交参数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.EnergyController">
+            <summary>
+            能源管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EnergyController.GetWaterEnergy">
+            <summary>
+            获取所有水表数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EnergyController.GetElemeterEnergy">
+            <summary>
+            获取所有电表数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EnergyController.getRecord_Simple(System.String,System.String)">
+            <summary>
+            水电表接口
+            </summary>
+            <param name="type">水表、电表</param>
+            <param name="CDEVICE_NO">设备编码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EnergyController.GetAllEnergy(System.Int32,System.Int32)">
+            <summary>
+            获取所有水电表数据
+            </summary>
+            <param name="type">1水表、2电表</param>
+            <param name="pageIndex">页数</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.EsopController">
+            <summary>
+            文件管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetFileType">
+            <summary>
+            获取文件类型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetCategory(System.String)">
+            <summary>
+            文件夹查询
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.AddCategory(CI.Server.Plugins.UD.DT.TBL_ESOP_FILE_CATEGORY)">
+            <summary>
+            新增文件夹
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.UpdateCategory(CI.Server.Plugins.UD.DT.TBL_ESOP_FILE_CATEGORY)">
+            <summary>
+            更新文件夹
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.DeleteCategory(CI.Server.Plugins.UD.DT.TBL_ESOP_FILE_CATEGORY)">
+            <summary>
+            删除文件夹
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetFileList(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            文件管理列表
+            </summary>
+            <param name="fileCategory"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.AddFile(CI.Server.Plugins.UD.DT.TBL_ESOP_FILE)">
+            <summary>
+            新增文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.UpdateFile(CI.Server.Plugins.UD.DT.TBL_ESOP_FILE)">
+            <summary>
+            更新文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.Scrap(CI.Server.Plugins.UD.DT.TBL_ESOP_FILE)">
+            <summary>
+            文件报废
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetFileBase64Datas(System.Int64)">
+            <summary>
+            文件预览
+            </summary>
+            <param name="fileId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetFileListFromServer(System.String)">
+            <summary>
+            同步路径下面所有的文件夹和文件
+            </summary>
+            <param name="path"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.addFolder(System.String)">
+            <summary>
+            新增文件夹
+            </summary>
+            <param name="path"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.addFile(System.String)">
+            <summary>
+            新增文件
+            </summary>
+            <param name="path"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetTempDatas(System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            文件模板关联获取模板
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetEsopTemplateData(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取ESOP文件模板配置数据
+            </summary>
+            <param name="workshop"></param>
+            <param name="model"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.AddESOPTemplate(CI.Server.Plugins.UD.DT.TBL_ESOP_TEMPLATE)">
+            <summary>
+            新增ESOP文件模板信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.DeleteEsopTemplateData(CI.Server.Plugins.UD.DT.TBL_ESOP_TEMPLATE)">
+            <summary>
+            删除文件模板配置信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.EsopController.GetFileTempInfo(System.String)">
+            <summary>
+            通过模板获取关联文件的信息,用于各种报表显示体系的受控文件编号
+            </summary>
+            <param name="TempNo">模板编号，不管什么模板的编号都是唯一的</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.HomePageController">
+            <summary>
+            系统首页
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetDrillStatusTotal(System.String)">
+            <summary>
+            钻孔/成型设备状态统计
+            </summary>
+            <param name="wcNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetInspectionRate">
+            <summary>
+            品质检验
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetPmFinishRate">
+            <summary>
+            设备点检
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetCost(System.String)">
+            <summary>
+            成本
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetPlan(System.String)">
+            <summary>
+            计划
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetScrapRate(System.String)">
+            <summary>
+            品质
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetMachineOee(System.String)">
+            <summary>
+            设备稼动率
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.HomePageController.GetMachinePm(System.String)">
+            <summary>
+            设备点检
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetLogData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            IPQC首件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetIpqcLogData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            IPQC巡检
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetIpqcLog3Data(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取IPQC尾检接口
+            </summary>
+            <param name="condition"></param>
+            <param name="process"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetTemplateItemByProcess(System.Int64)">
+            <summary>
+            通过工序ID获取模板项目(自检项目)
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetTemplateByProcess(System.Int64)">
+            <summary>
+            通过工序获取模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.RemoveNotNumber(System.String)">
+            <summary>
+            去掉字符串中的非数字
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetTemplateItemById(System.Int64,System.String,System.Int64)">
+            <summary>
+            通过模板Id获取项目
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.Save(CI.Server.Plugins.UD.DT.WS_OBJ)">
+            <summary>
+            IPQC检验保存数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.Update(CI.Server.Plugins.UD.DT.WS_OBJ)">
+            <summary>
+            APP页面IPQC检验记录修改
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.DelInspectRecordById(System.Int64)">
+            <summary>
+            检验记录删除
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetPreviousInspectRecord(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取此型号上次检验结果
+            </summary>
+            <param name="templateId"></param>
+            <param name="processId"></param>
+            <param name="itemNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetPreviousInspectRecord2(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取此型号上次检验结果
+            </summary>
+            <param name="templateId"></param>
+            <param name="processId"></param>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.SaveItemData(CI.Server.Plugins.UD.DT.WS_OBJ)">
+            <summary>
+            IPQC检验保存数据：无工单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetCodeByRule(System.String,System.Int32)">
+            <summary>
+            获取规则编码
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetFirstLetterLow(System.String)">
+            <summary>
+            获取字符串的拼音首字母（小写）
+            </summary>
+            <param name="chineseChar"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.InspectRecordController.GetFirstLetterUp(System.String)">
+            <summary>
+            获取字符串的拼音首字母（大写）
+            </summary>
+            <param name="chineseChar"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.ItemRuleController">
+            <summary>
+            产品规则
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ItemRuleController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            物料规则信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ItemRuleController.UpdateData(CI.Server.Plugins.UD.DT.TBL_BD_ITEM)">
+            <summary>
+            更新物料规则信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.MaterialTrackingController">
+            <summary>
+            物料追溯
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MaterialTrackingController.GetMaterialBarcodeInfo(System.String)">
+            <summary>
+            扫描物料条码获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MaterialTrackingController.GetBindingDatas(System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            物料绑定记录
+            </summary>
+            <param name="condition"></param>
+            <param name="wcNo"></param>
+            <param name="type"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MaterialTrackingController.GetTrackingDatas(System.String,System.String,System.Int64,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            物料追溯记录
+            </summary>
+            <param name="condition"></param>
+            <param name="type"></param>
+            <param name="processId"></param>
+            <param name="wcNo"></param>
+            <param name="itemNo"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MaterialTrackingController.SaveBcMaterial(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_RECORD})">
+            <summary>
+            板材、PP物料防错提交
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MaterialTrackingController.SaveYmMaterial(CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_BIND)">
+            <summary>
+            油墨、干膜物料绑定
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.MessagePushController">
+            <summary>
+            消息推送
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.GetGroupDatas(System.String)">
+            <summary>
+            获取消息推送群组
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.AddGroupDatas(CI.Server.Plugins.UD.DT.TBL_MSG_GROUP)">
+            <summary>
+            新增群组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.UpdateGroupDatas(CI.Server.Plugins.UD.DT.TBL_MSG_GROUP)">
+            <summary>
+            更新群组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.DeleteGroupDatas(CI.Server.Plugins.UD.DT.TBL_MSG_GROUP)">
+            <summary>
+            删除群组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.GetUserDatas(System.Int64)">
+            <summary>
+            获取群组对应的用户
+            </summary>
+            <param name="groupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.GetMsgUserDatas(System.String)">
+            <summary>
+            获取消息推送用户
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.AddGroupUser(CI.Server.Plugins.UD.DT.TBL_MSG_GROUP_USER)">
+            <summary>
+            新增群组关联用户
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.DeleteGroupUser(CI.Server.Plugins.UD.DT.TBL_MSG_GROUP_USER)">
+            <summary>
+            删除群组关联用户
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.GetGroupConfigDatas(System.Int64)">
+            <summary>
+            获取群组对应的配置
+            </summary>
+            <param name="groupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.GetMsgConfigDatas(System.String)">
+            <summary>
+            获取消息推送配置
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.AddGroupConfig(CI.Server.Plugins.UD.DT.TBL_MSG_GROUP_PUSH)">
+            <summary>
+            新增群组关联配置
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.DeleteGroupConfig(CI.Server.Plugins.UD.DT.TBL_MSG_GROUP_PUSH)">
+            <summary>
+            删除群组关联配置
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.MessagePush">
+            <summary>
+            企业微信推送消息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.GetToken">
+            <summary>
+            获取企业微信token
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.MessagePushController.GetDecryptExportData(CI.Server.Plugins.UD.DT.FILE_DECRYPT)">
+            <summary>
+            解密企业微信导出JSON文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.OfflineController.GetItemInfo(System.String)">
+            <summary>
+            供应商接口，根据采购单号查询产品规格
+            </summary>
+            <param name="po"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.OfflineController.SubmitBarcodeInfos(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.Supplier_Barcode_Info})">
+            <summary>
+            物料条码数据上传接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PackageController.GetPackBarcodes(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            查询包装条码
+            </summary>
+            <param name="condition">关键字</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PackageController.GetAllBarcode(System.String,System.Int64)">
+            <summary>
+            通过包装条码ID查询该包装条码下的物料条码
+            </summary>
+            <param name="condition"></param>
+            <param name="packId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetTemplate">
+            <summary>
+            获取物理实验室模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetStandardImg(System.Int64)">
+            <summary>
+            获取送检图片
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.SaveImages(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_QM_PL_IMAGE})">
+            <summary>
+            送检图片上传
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetSubmissionWeb(System.Int64,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            送检清单查询WEB
+            </summary>
+            <param name="processId"></param>
+            <param name="testName"></param>
+            <param name="orderNo"></param>
+            <param name="moLot"></param>
+            <param name="itemNo"></param>
+            <param name="shift"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetTemplateItemById(System.Int64,System.Int64)">
+            <summary>
+            通过模板ID获取检验项目
+            </summary>
+            <param name="templateId">模板ID</param>
+            <param name="cid">送检记录ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.Save(CI.Server.Plugins.UD.DT.PL_OBJ)">
+            <summary>
+            送检清单保存
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetInspectionRecord(System.String,System.String,System.String,System.Nullable{System.Int64},System.String,System.String,System.String,System.Int32,System.Nullable{System.Int32},System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            检验记录查询
+            </summary>
+            <param name="orderCode"></param>
+            <param name="testItem"></param>
+            <param name="cmoLot"></param>
+            <param name="processId"></param>
+            <param name="customerCode"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cstatus"></param>
+            <param name="cresult"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetInspectItem(System.Int64)">
+            <summary>
+            检验记录项目详情
+            </summary>
+            <param name="inspectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetInspectionItem(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Nullable{System.Int32},System.Int64,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            检验项目查询
+            </summary>
+            <param name="customerCode"></param>
+            <param name="orderCode"></param>
+            <param name="testItem"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cstatus"></param>
+            <param name="cresult">检验结果：-1全部、1合格、2不合格</param>
+            <param name="processId"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetEditData(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            检验记录编辑查询
+            </summary>
+            <param name="orderCode"></param>
+            <param name="testItem"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.UpdateData(CI.Server.Plugins.UD.DT.PL_OBJ)">
+            <summary>
+            WEB页面检验记录修改
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.DeleteData(CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG)">
+            <summary>
+            删除数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.GetAuditData(System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            审核列表:只获取待审核状态数据
+            </summary>
+            <param name="orderCode"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG})">
+            <summary>
+            保存审核结果
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PlController.RemoveNotNumber(System.String)">
+            <summary>
+            去掉字符串中的非数字
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.ProductBomController">
+            <summary>
+            产品BOM
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.GetMaterialDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            物料信息弹窗
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.GetItemBom(System.Int64)">
+            <summary>
+            产品BOM
+            </summary>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.DeleteItemBom(System.Int64)">
+            <summary>
+            移除产品BOM
+            </summary>
+            <param name="childId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.AddItemBom(CI.Server.Plugins.UD.DT.TBL_BD_ITEM_BOM)">
+            <summary>
+            新增物料清单
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.GetItemBomReplace(System.Int64)">
+            <summary>
+            产品BOM替代料
+            </summary>
+            <param name="childId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.DeleteItemBomReplace(System.Int64)">
+            <summary>
+            移除产品BOM替代料
+            </summary>
+            <param name="replaceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.AddItemBomReplace(CI.Server.Plugins.UD.DT.TBL_BD_ITEM_BOM_REPLACE)">
+            <summary>
+            新增替代料
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ProductBomController.ImportItemBom(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_BD_ITEM_BOM_IMPORT})">
+            <summary>
+            导入物料清单
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PurchaseOrderController.GetAllPo(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            分页查询（订单信息）
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.PurchaseOrderController.GetReturnPoDtl(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            查询已退订单
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetReceivings(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            查询送货单接口
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="status">状态</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetPoDelivery(System.String,System.Int32,System.Int32)">
+            <summary>
+            已打条码采购订单明细（有交付信息）
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="PageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetPoNoDelivery(System.String,System.Int32,System.Int32)">
+            <summary>
+            已打条码采购订单明细(无交付信息)
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="PageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetPoDetail(System.String,System.Int32,System.Int32)">
+            <summary>
+            未打条码订单明细
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="pageIndex">页数</param>
+            <param name="pageSize">条数</param>
+            <param name="totalCount">总条数</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetPoDeliveryByBarcode(System.String)">
+            <summary>
+            通过条码获取订单明细
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetBarcodeByPodeliverID(System.Int64)">
+            <summary>
+            根据交付表ID查找条码信息
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.AddRecevingData(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.AddReceving})">
+            <summary>
+            提交送货单数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetBarcodeInfo(System.String,System.String)">
+            <summary>
+            获取条码信息
+            </summary>
+            <param name="barcode">包装或者物料条码</param>
+            <param name="CPO">采购订单</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.AddReceivingData1(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.AddReceiving1})">
+            <summary>
+            送货提交接口（扫条码送货）
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetBarcodesByPoDetailId(System.Int64)">
+            <summary>
+            根据采购订单明细获取下面的物料条码
+            </summary>
+            <param name="poDetailId">采购订单明细ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetReceivingDetails(System.String)">
+            <summary>
+            获取送货单明细
+            </summary>
+            <param name="receiving_no"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.DeleteReceiving(System.Int64)">
+            <summary>
+            删除送货单数据
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReceivingController.GetDeliveryNote(System.String)">
+            <summary>
+            获取补打送货单接口
+            </summary>
+            <param name="receiving_no"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.AddReceving.CRECEIVING_CUSTOMER">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.AddReceiving1">
+            <summary>
+            用于未生成交付信息的采购订单的送货单数据提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.AddReceiving1.CRECEIVING_CUSTOMER">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.AddReceiving1.CBATCH_CODE">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.AddReceiving1.BarcodeList">
+            <summary>
+            条码集合
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.RecipeController">
+            <summary>
+            配方管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetRecipeItems(System.String,System.Int32,System.Int32)">
+            <summary>
+            配方项目
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.AddBatch(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM})">
+            <summary>
+            批量添加配方项目（导入使用）
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.AddRecipeItem(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM)">
+            <summary>
+            添加配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.UpdateRecipeItem(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM)">
+            <summary>
+            更新配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.DeleteRecipeItem(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM)">
+            <summary>
+            删除配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.DeleteBatch(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM})">
+            <summary>
+            批量删除配方项目
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.UpdateRecipeItem(System.Int64,System.String)">
+            <summary>
+            更新配方项目状态
+            </summary>
+            <param name="id"></param>
+            <param name="state"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetItemGroup(System.String)">
+            <summary>
+            获取配方项目组
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.AddItemGroup(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM_GROUP)">
+            <summary>
+            新增配方项目组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.UpdateItemGroup(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM_GROUP)">
+            <summary>
+            更新配方项目组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.DeleteItemGroup(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM_GROUP)">
+            <summary>
+            删除配方项目组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetItemGroupLinks(System.Int64)">
+            <summary>
+            获取组和项目的关联
+            </summary>
+            <param name="groupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetItemGroupNotLinks(System.Int64,System.String)">
+            <summary>
+            获取组未关联项目
+            </summary>
+            <param name="groupId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.AddItemGroupLink(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM_GROUP_LINK})">
+            <summary>
+            新增配方项目组关联配方项目信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.DeleteItemGroupLink(System.Int64)">
+            <summary>
+            删除配方项目组关联配方项目信息
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetTemplate(System.String,System.Int32,System.Int32)">
+            <summary>
+            配方模板
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetItemByTemplateId(System.Int64)">
+            <summary>
+            通过模板ID获取配方项目数据
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetItems">
+            <summary>
+            获取配方项目
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.AddTemplateLink(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_TEMPLATE_LINK})">
+            <summary>
+            新增配方模板和项目关联
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.DeleteTemplateLink(System.Int64)">
+            <summary>
+            删除配方模板关联配方项目信息
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.DeleteTemplate(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_TEMPLATE)">
+            <summary>
+            删除配方模板
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.AddTemplate(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_TEMPLATE)">
+            <summary>
+            新增配方模板
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.UpdateTemplate(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_TEMPLATE)">
+            <summary>
+            更新配方模板
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.CopyTemplate(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_TEMPLATE)">
+            <summary>
+            复制配方项目模板
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetRecipeManage(System.String,System.Int32,System.Int32)">
+            <summary>
+            配方管理
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetParamLink(System.Int64)">
+            <summary>
+            通过配方管理ID获取关联配方项目参数
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetTemplateLink(System.Int64)">
+            <summary>
+            通过模板ID获取配方项目参数(添加和编辑弹窗使用)
+            </summary>
+            <param name="TemplateID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetWcList(System.Int64)">
+            <summary>
+            通过配方管理ID获取关联设备
+            </summary>
+            <param name="recipeID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.GetItemList(System.Int64)">
+            <summary>
+            通过配方管理ID获取关联产品
+            </summary>
+            <param name="recipeID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.AddRecipeManage(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_MANAGE)">
+            <summary>
+            新增配方管理
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.UpdateRecipeManage(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_MANAGE)">
+            <summary>
+            编辑配方管理
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.UpdateRecipeParamLink(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_PARAM_LINK})">
+            <summary>
+            更新配方关联参数
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.UpdateRecipeBinding(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_BANDING})">
+            <summary>
+            更新配方管理关联绑定
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.RecipeController.DeleteRecipeManage(CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_MANAGE)">
+            <summary>
+            删除配方管理
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.ReportController">
+            <summary>
+            报表服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetQmAssayPassRate(System.Int64,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            药水分析合格率
+            </summary>
+            <param name="medicineTankId"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="assayType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetHorizontalWc(System.String)">
+            <summary>
+            水平线设备下拉框
+            </summary>
+            <param name="contition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetHorizontalData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            水平线报表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetStationDatas">
+            <summary>
+            选择车间
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetWcByStation(System.Int64)">
+            <summary>
+            通过车间获取设备
+            </summary>
+            <param name="stationId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetDateTimeStatus(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            水平线碎片图
+            </summary>
+            <param name="charting">产品加工信息BARDATA、状态分布PIE、碎片图BAR</param>
+            <param name="deviceNo">设备编号</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetPmTemplate(System.String,System.String)">
+            <summary>
+            设备点检模板
+            </summary>
+            <param name="condition"></param>
+            <param name="wcNo">车间</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetPmTempWcByID(System.String,System.String)">
+            <summary>
+            通过设备点检模板ID获取关联设备
+            </summary>
+            <param name="condition"></param>
+            <param name="tempNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetPmEsopReport(System.String,System.Int64,System.String,System.String)">
+            <summary>
+            点检记录报表查询
+            </summary>
+            <param name="tempNo"></param>
+            <param name="deviceid"></param>
+            <param name="month"></param>
+            <param name="CTEMPLATE_TYPE"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetTemplate(System.Int32,System.String)">
+            <summary>
+            获取模板
+            </summary>
+            <param name="contition"></param>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetWcByTemplate(System.Int64,System.String)">
+            <summary>
+            获取模板关联生产记录设备
+            </summary>
+            <param name="templateId"></param>
+            <param name="contition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetSfcEsopReport(System.Int64,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            生产记录体系报表
+            </summary>
+            <param name="templateId"></param>
+            <param name="wcId"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetIpqcEsopReport(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            IPQC体系报表(分页)
+            </summary>
+            <param name="templateId"></param>
+            <param name="cshift"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:CI.Server.Plugins.UD.DT.ReportController.GetIpqcEsopReportAll(System.String,System.String,System.DateTime,System.DateTime)" -->
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetAssayEsopReport(System.String,System.String)">
+            <summary>
+            化学实验室体系报表
+            </summary>
+            <param name="templateId"></param>
+            <param name="month"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetWaitingTasks(System.String,System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            设备点检：获取待检任务
+            </summary>
+            <param name="templateName"></param>
+            <param name="parentWcNo"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="templateType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.ReportController.GetDetailItem(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取超管控、超工艺检验详情
+            </summary>
+            <param name="wc_no"></param>
+            <param name="type">1、超管控范围，2、超工艺范围</param>
+            <param name="year"></param>
+            <param name="month"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.SiteConfigController">
+            <summary>
+            站点配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.GetTagType">
+            <summary>
+            获取测点类型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.GetTagAttribute">
+            <summary>
+            获取测点属性
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.GetTreeList">
+            <summary>
+            获取树型数据集合
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.GetChildrenDatas(System.Int32,System.Int64)">
+            <summary>
+            获取子级数据（右边表格显示使用）
+            </summary>
+            <param name="type"></param>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.GetDataById(System.Int32,System.Int64)">
+            <summary>
+            根据ID获取数据（编辑使用）
+            </summary>
+            <param name="type"></param>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.AddStation(CI.Server.Plugins.UD.DT.TBL_EAP_STATION)">
+            <summary>
+            添加站点服务器
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.UpdateStation(CI.Server.Plugins.UD.DT.TBL_EAP_STATION)">
+            <summary>
+            更新站点服务器
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.AddDeviceGroup(CI.Server.Plugins.UD.DT.TBL_EAP_DEVICE_GROUP)">
+            <summary>
+            新增设备分组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.UpdateDeviceGroup(CI.Server.Plugins.UD.DT.TBL_EAP_DEVICE_GROUP)">
+            <summary>
+            更新设备分组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.AddDevice(CI.Server.Plugins.UD.DT.TBL_EAP_DEVICE)">
+            <summary>
+            新增设备
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.UpdateDevice(CI.Server.Plugins.UD.DT.TBL_EAP_DEVICE)">
+            <summary>
+            更新设备
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.AddTagGroup(CI.Server.Plugins.UD.DT.TBL_EAP_TAG_GROUP)">
+            <summary>
+            新增测点分组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.UpdateTagGroup(CI.Server.Plugins.UD.DT.TBL_EAP_TAG_GROUP)">
+            <summary>
+            更新测点分组
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.AddTag(CI.Server.Plugins.UD.DT.TBL_EAP_DEVICE_TAG)">
+            <summary>
+            新增测点
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.SiteConfigController.UpdateTag(CI.Server.Plugins.UD.DT.TBL_EAP_DEVICE_TAG)">
+            <summary>
+            更新测点
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.TemplateLinkController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取IPQC模板
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.TemplateLinkController.GetItemById(System.String,System.String)">
+            <summary>
+            获取所有工序（用户关联）
+            </summary>
+            <param name="condition">工序编码、工序名、拼音缩写</param>
+            <param name="user_code">用户编号</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.TemplateLinkController.GetTemplateByProcessId(System.String,System.Int64)">
+            <summary>
+            通过工序ID获取IPQC模板（
+            </summary>
+            <param name="condition"></param>
+            <param name="process_id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.TemplateLinkController.GetFirstLetterLow(System.String)">
+            <summary>
+            获取字符串的拼音首字母（小写）
+            </summary>
+            <param name="chineseChar"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.TemplateLinkController.GetFirstLetterUp(System.String)">
+            <summary>
+            获取字符串的拼音首字母（大写）
+            </summary>
+            <param name="chineseChar"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TorsionController">
+            <summary>
+            夹头扭力测试服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.TorsionController.GetAllData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            夹头扭力测试查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.TorsionController.BatchAdd(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE})">
+            <summary>
+            新增
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.WsController">
+            <summary>
+            生产记录服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.WsController.GetMoByWc(System.String,System.String)">
+            <summary>
+            通过设备获取工序对应的工单(龙南鼎泰)
+            </summary>
+            <param name="wcNo"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.Half_Time_UnCheck.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.MSG_PUST_MODEL.touser">
+            <summary>
+            推送用户：多个用户用|分隔
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.MSG_PUST_MODEL.agentid">
+            <summary>
+            企业应用ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.GETWCTASKINFO.CWC_NO">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.GETWCTASKINFO.CEMPOLYEE_NO">
+            <summary>
+            员工编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.GETWCTASKINFO.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.GETWCTASKINFO_RST.CTASKS">
+            <summary>
+            待执行任务列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.GETWCTEMPFREQ_RST.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP">
+            <summary>
+            TBL_BD_BASE_LINE_GROUP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP.CBASE_LINE_GROUP_NO">
+            <summary>
+            基准线分组编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP.CBASE_LINE_GROUP_NAME">
+            <summary>
+            基准线分组名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP.CBASE_LINE_GROUP_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP.CSEQ">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP_MAP">
+            <summary>
+            TBL_BD_BASE_LINE_GROUP_MAP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP_MAP.CBASE_LINE_GROUP_ID">
+            <summary>
+            基准线分组ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP_MAP.CBASE_LINE_VALUE_ID">
+            <summary>
+            基准值ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_GROUP_MAP.CSEQ">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_TYPE">
+            <summary>
+            TBL_BD_BASE_LINE_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_TYPE.CBASE_LINE_TYPE_NO">
+            <summary>
+            基准线类型编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_TYPE.CBASE_LINE_TYPE_NAME">
+            <summary>
+            基准线类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_TYPE.CBASE_LINE_TYPE_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_TYPE.CSEQ">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE">
+            <summary>
+            TBL_BD_BASE_LINE_VALUE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CBASE_LINE_TYPE_ID">
+            <summary>
+            基准线类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CBASE_LINE_NO">
+            <summary>
+            基准值编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CBASE_LINE_NAME">
+            <summary>
+            基准值名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CBASE_LINE_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CBASE_LINE_VALUE">
+            <summary>
+            目标值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CBASE_LINE_MIN_VALUE">
+            <summary>
+            最小值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CBASE_LINE_MAX_VALUE">
+            <summary>
+            最大值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_BD_BASE_LINE_VALUE.CSEQ">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_BD_CUSTOMER_PACK_REQ">
+            <summary>
+            客户包装要求
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_BD_ITEM_BOM">
+            <summary>
+            产品BOM
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_BD_ITEM_BOM_REPLACE">
+            <summary>
+            产品替代料
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT">
+            <summary>
+            夹头动态测试
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSP_QTY">
+            <summary>
+            SP值数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSP_INDEX">
+            <summary>
+            主轴
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_30">
+            <summary>
+            转速30
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_60">
+            <summary>
+            转速60
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_90">
+            <summary>
+            转速90
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_120">
+            <summary>
+            转速120
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_150">
+            <summary>
+            转速150
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_180">
+            <summary>
+            转速180
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_20">
+            <summary>
+            转速20
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CSPEED_40">
+            <summary>
+            转速40
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CRESULT">
+            <summary>
+            测试结果（判定）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_RUNOUT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE">
+            <summary>
+            夹头扭力测试
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP_QTY">
+            <summary>
+            主轴转速
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP1">
+            <summary>
+            SP1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP2">
+            <summary>
+            SP2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP3">
+            <summary>
+            SP3
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP4">
+            <summary>
+            SP4
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP5">
+            <summary>
+            SP5
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP6">
+            <summary>
+            SP6
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP7">
+            <summary>
+            SP7
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP8">
+            <summary>
+            SP8
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP9">
+            <summary>
+            SP9
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP10">
+            <summary>
+            SP10
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP11">
+            <summary>
+            SP11
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CSP12">
+            <summary>
+            SP12
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CRESULT">
+            <summary>
+            检测结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_DRILL_TWISTING_FORCE.CNumberofaxes">
+            <summary>
+            轴数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CTASK_NO">
+            <summary>
+            任务编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CTASK_TYPE">
+            <summary>
+            任务类型（自动任务、手动任务、主动任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CTASK_TAG">
+            <summary>
+            任务标签（用于区分任务属于哪一个频次的第几次任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CTASK_STATUS">
+            <summary>
+            任务状态（0待执行,1已执行,2已关闭(未执行)）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CCHECK_USER">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CCHECK_TIME">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CNO_PM_TIME">
+            <summary>
+            不执行操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CNO_PM_USER_NAME">
+            <summary>
+            不执行操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H_CHECK">
+            <summary>
+            点检确认表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H_CHECK.CTASK_ID">
+            <summary>
+            任务ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H_CHECK.CIPQC_CHECK_STATUS">
+            <summary>
+            确认状态（0待确认，1通过，2需复检）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_INSPECTION_H_CHECK.CIPQC_CHECK_REMARK">
+            <summary>
+            确认备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAM_PM_TEMPLATE.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD">
+            <summary>
+            TBL_EAP_DCJ_UPLOAD
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CMACHINE_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CORDER_NO">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CITEM_NO">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CLOT_NO">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CBARCODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CTEST_MODEL">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CTEST_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.COPEN_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CSHORT_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CMICRO_OPEN_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CMICRO_SHORT_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CPASS_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CYIELD_RETE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CTEST_VOLT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CINSULATION_RESIST">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CCONDUCTION_RESIST">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CTEST_START_TIME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CTEST_END_TIME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.CRESULT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD.Detailed">
+            <summary>
+            详细信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD_Details">
+            <summary>
+            TBL_EAP_DCJ_UPLOAD_Details
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD_Details.CPARENT_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD_Details.COORDINATE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD_Details.CTARGET">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD_Details.CVALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DCJ_UPLOAD_Details.CRESULT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_EAP_OEE">
+            <summary>
+            TBL_EAP_OEE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CWC_ID">
+            <summary>
+            工作中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CDEVICE_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CMACHINE_NAME">
+            <summary>
+            机器ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSHIFT_NO">
+            <summary>
+            机器ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSHIFT_ID">
+            <summary>
+            文件名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CDATE">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSHIFT_DATE">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSHIFT_DAY">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CYEAR">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CMONTH">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CDAY">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CHOUR">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CMINUTE">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CQTY">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSUB_QTY">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CQTY_H">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSUB_QTY_H">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CQTY_D">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSUB_QTY_D">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CQTY_S">
+            <summary>
+            小时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSUB_QTY_S">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CWORK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CWAIT">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CALARM">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CFAULT">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSTOP">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CIDLE">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.COFFLINE">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CERROR">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CTOTAL">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CSTANDARD_OEE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_OEE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS">
+            <summary>
+            TBL_EAP_DC_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CWC_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CDEVICE_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CMACHINE_TIME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CMACHINE_NAME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CMACHINE_USER">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CFILE_NAME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CREAL_STATUS">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CSTATUS">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CMANUAL_STATUS">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CUNIT_STATUS">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CUSE_TIME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CQTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CDURATION">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CPROGRESS">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CTEXT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CSCHEDULE_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CMO_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CITEM_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CITEM_NO">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CVERSION">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.COEE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CREMARK">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CLAST_COLLECT_TIME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CLAST_COLLECT_STATUS">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_EAP_DC_STATUS.CLAST_OEE_CAL_TIME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_ESOP_TEMPLATE.CFILE_ID">
+            <summary>
+            CFILE_ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_ESOP_TEMPLATE.CTEMP_FACTORY">
+            <summary>
+            CTEMP_FACTORY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_ESOP_TEMPLATE.CTEMP_MODEL">
+            <summary>
+            CTEMP_MODEL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_ESOP_TEMPLATE.CTEMP_ID">
+            <summary>
+            CTEMP_ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_BIND.CVENDOR_NO">
+            <summary>
+            供应商代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_BIND.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_RECORD.CPROOF_TYPE">
+            <summary>
+            物料类型：BC板材、PP、YM油墨、GM干膜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_RECORD.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_RECORD.CVENDOR_NO">
+            <summary>
+            供应商代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MEP_PROOF_RECORD.CFABRIC_TYPE">
+            <summary>
+            布种
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_MSG">
+            <summary>
+            TBL_MSG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CMSG_TYPE_ID">
+            <summary>
+            消息类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CMSG_NO">
+            <summary>
+            消息编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CMSG_TITLE">
+            <summary>
+            消息标题
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CMSG_SUMMARY">
+            <summary>
+            消息概述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CMSG_CONTENT">
+            <summary>
+            消息内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CSTATUS">
+            <summary>
+            状态:0未推送、1已推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CBILL_ID">
+            <summary>
+            单据ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CPARAMS">
+            <summary>
+            参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_CONFIG.CAGENTID">
+            <summary>
+            企业应用ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_CONFIG.CCORPID">
+            <summary>
+            企业ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_CONFIG.CCORPSECRET">
+            <summary>
+            应用凭证密钥
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG">
+            <summary>
+            TBL_MSG_SEND_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CMSG_ID">
+            <summary>
+            消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CSEND_TYPE">
+            <summary>
+            发送类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CSTATUS">
+            <summary>
+            状态：1推送成功、-1推送失败
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CUSER_ID">
+            <summary>
+            处理人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CSEND_DATETIME">
+            <summary>
+            发送日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CACCEPT_DATETIME">
+            <summary>
+            接收日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CCONFIRM_DATETIME">
+            <summary>
+            确认日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CDELETE_DATETIME">
+            <summary>
+            删除日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CCLOSE_DATETIME">
+            <summary>
+            关闭日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_MSG_SEND_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CDEFAULT_VALUE_TYPE">
+            <summary>
+            默认值类型：0静态数据、1MI数据、2存储过程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CINPUT_TYPE">
+            <summary>
+            录入框类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CLIST_SOURCE">
+            <summary>
+            下拉框选项集
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CSTANDRAD_SOURCE">
+            <summary>
+            标准值来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CINPUT_COUNT">
+            <summary>
+            检验值个数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CIS_COMPUTE_ITEM">
+            <summary>
+            是否计算
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_NP_TEMPLATE_ITEM.CUNIT_CONVERSION_CONSTANT">
+            <summary>
+            单位转换常量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_INSPECTION_RECORD_ITEM.CIS_PHYSICS_LAB">
+            <summary>
+            是否送物理实验室
+            </summary>        
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_IMAGE.CIMAGE_TYPE">
+            <summary>
+            类型：1送检提交图片、2检验图片
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG.CSHIFT">
+            <summary>
+            班次：白班、晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG.CRESULT">
+            <summary>
+            检验结果：1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG.CSTATUS">
+            <summary>
+            0待接收、1已接收待检验、2已检验待审核、3审核通过、4审核驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG.CIS_LAB">
+            <summary>
+            是否送检 Y：IPQC送检过来的， N 物理实验室自己提交的,  A :成品检验送检过来的
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG.CTEMP_DESC">
+            <summary>
+            模板描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CRESULT">
+            <summary>
+            检验结果：1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CSUBMIT_REQUEST">
+            <summary>
+            送检要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CTEXTBOX_QTY">
+            <summary>
+            文本框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CSCRAP_QTY">
+            <summary>
+            报废数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CINPUT_TYPE">
+            <summary>
+            录入框类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CLIST_SOURCE">
+            <summary>
+            下拉框选项集
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_INSPECT.CUNIT_CONVERSION_CONSTANT">
+            <summary>
+            单位转换常量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_ITEM.CRESULT">
+            <summary>
+            检验结果：1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_ITEM.CSUBMIT_REQUEST">
+            <summary>
+            送检要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_ITEM.CTEXTBOX_QTY">
+            <summary>
+            文本框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_QM_PL_LOG_ITEM.CSCRAP_QTY">
+            <summary>
+            报废数量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM">
+            <summary>
+            配方项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_NO">
+            <summary>
+            配方项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_DATA_TYPE">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_DATA_UNIT">
+            <summary>
+            配方项目数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_COLLECT_TYPE">
+            <summary>
+            配方项目数据采集方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_ISSUE_TYPE">
+            <summary>
+            配方项目数据下发方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_FREQUENCY">
+            <summary>
+            配方项目采集频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CRI_FREQUENCY_UNIT">
+            <summary>
+            配方项目采集频率单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SFC_RECIPE_ITEM.CIS_ITEM">
+            <summary>
+            是否与产品关联
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CPURCHASE_TYPE">
+            <summary>
+            采购方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CPURCHASE_DATE">
+            <summary>
+            采购日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CIS_MANUAL">
+            <summary>
+            是否手动录入
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CBUSINESS_TYPE">
+            <summary>
+            业务类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CCHANGE_DATETIME">
+            <summary>
+            变更时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CREVIEW_DATETIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CPERSON_ID">
+            <summary>
+            采购员ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CDEPT_ID">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CPO_DETAIL_ID">
+            <summary>
+            采购订单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CBATCH_CODE">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CASSIGNED_QTY">
+            <summary>
+            分配数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CDELIVERED_QTY">
+            <summary>
+            送货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CGENERATE_BARCODE_QTY">
+            <summary>
+            已打条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CIN_STOCK_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CSUPPLIER_CONFIRM_DELIVERY_DATE">
+            <summary>
+            供应商回复交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CSUPPLIER_CONFIRM_REMARK">
+            <summary>
+            供应商备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DELIVERY.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CPO_ID">
+            <summary>
+            采购订单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CPO">
+            <summary>
+            采购订单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CSEQ">
+            <summary>
+            订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CQTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CASSIGNED_QTY">
+            <summary>
+            分配数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CDELIVERED_QTY">
+            <summary>
+            已交货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CGENERATE_BARCODE_QTY">
+            <summary>
+            已打条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CIN_STOCK_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CDELIVERY_DATETIME">
+            <summary>
+            交货日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CCHANGE_DATETIME">
+            <summary>
+            变更时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CORIGIN_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CBUSINESS_BILL_CODE">
+            <summary>
+            业务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CSUPPLIER_NO">
+            <summary>
+            供应商编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CADDRESS">
+            <summary>
+            供应商地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_PO_DETAIL.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CBILL_TYPE">
+            <summary>
+            单据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CPURCHASE_TYPE">
+            <summary>
+            采购类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CRECEIVING_NO">
+            <summary>
+            收货单号
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CRECEIVING_DATE" -->
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CRECEIVING_USER">
+            <summary>
+            收货人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CRECEIVING_DEPT">
+            <summary>
+            收货部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CBUSINESS_TYPE">
+            <summary>
+            业务类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CRECEIVING_CUSTOMER">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING.CBATCH_CODE">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_BARCODE.CRECEIVING_DTL_ID">
+            <summary>
+            收货单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CRECEIVING_ID">
+            <summary>
+            收货单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CRECEIVING_NO">
+            <summary>
+            收货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CRECEIVING_BATCH">
+            <summary>
+            收货单批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSEQ">
+            <summary>
+            收货单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CBATCH_CODE">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CPO_SEQ">
+            <summary>
+            采购订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CPO_QTY">
+            <summary>
+            采购数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CPO_DETAIL_ID">
+            <summary>
+            采购单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CPO_DELIVERY_ID">
+            <summary>
+            采购单交付ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CDELIVER_QTY">
+            <summary>
+            供应商送货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CRECEIVING_QTY">
+            <summary>
+            收货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CGOOD_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CNG_QTY">
+            <summary>
+            不合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CINSOTCK_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CINSPECT_DATETIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CINSPECT_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CINSPECT_RESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CINSTOCK_DATETIME">
+            <summary>
+            入库时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSOURCE_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSOURCE_NO">
+            <summary>
+            来源单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSO">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CEMERGENCY_LEVEL">
+            <summary>
+            来料检验紧急程度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSUPPLIER_NO">
+            <summary>
+            供应商编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CADDRESS">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CRECEIVING_CUSTOMER">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CSUPPLIER_LOT_NO">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.CBALANCE_QTY">
+            <summary>
+            条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SRM_RECEIVING_DTL.SerialNumber">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_SYS_CWC_ORG_MAP">
+            <summary>
+            TBL_SYS_CWC_ORG_MAP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SYS_CWC_ORG_MAP.CWC_ID">
+            <summary>
+            车间ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SYS_CWC_ORG_MAP.CORG_ID">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SYS_CWC_ORG_MAP.CORG_NAME">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SYS_USER_SUPPLIER_MAP.CUSER_ID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SYS_USER_SUPPLIER_MAP.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_SYS_USER_SUPPLIER_MAP.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CLOT_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CPACKING_ID">
+            <summary>
+            包装条码ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CPACKING_DATETIME">
+            <summary>
+            包装时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSPLIT_ID">
+            <summary>
+            拆分ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSPLIT_DATETIME">
+            <summary>
+            拆分时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CPRINT_TIMES">
+            <summary>
+            打印时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CEXPIRATION_TIME">
+            <summary>
+            有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSCRAP_TIME">
+            <summary>
+            报废时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CIS_BARCODE_TYPE">
+            <summary>
+            是否有条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSUPPLIER_NO">
+            <summary>
+            供应商编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSUM_QTY">
+            <summary>
+            包装条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSRC_ID">
+            <summary>
+            来源记录ID（这里保存的是采购订单交付表的ID）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CBALANCE_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CBARCODE_TYPE">
+            <summary>
+            条码类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSRC_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CUSE_QTY">
+            <summary>
+            使用数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CEFFECTIVE_STATUS">
+            <summary>
+            是否超期 2 已超期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CLOCATION_CODE">
+            <summary>
+            货位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CLOCATION_SN">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CSTORAGE_TIME">
+            <summary>
+            入库日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CPI_DTL_ID">
+            <summary>
+            入库明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_BARCODE.CERP_LOT_NO">
+            <summary>
+            ERP批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_PACKING_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_PACKING_BARCODE.CPARENT_ID">
+            <summary>
+            父级ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_PACKING_BARCODE.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_PACKING_BARCODE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_ITEM_PACKING_BARCODE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION">
+            <summary>
+            仓库货位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CWAREHOUSE_CODE">
+            <summary>
+            仓库编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CWAREHOUSE_NAME">
+            <summary>
+            仓库
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CLOCATION_SN">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CLOCATION_CODE">
+            <summary>
+            货位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CLOCATION_NAME">
+            <summary>
+            货位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CAREA_ID">
+            <summary>
+            库区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CAREA_CODE">
+            <summary>
+            库区编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CAREA_NAME">
+            <summary>
+            库区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CSHELVES_CODE">
+            <summary>
+            货架编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CSHELVES_NAME">
+            <summary>
+            货架名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CPACKING_SEQ">
+            <summary>
+            拣货顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CMAX_CAPACITY">
+            <summary>
+            最大容量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CMAX_WEIGHT">
+            <summary>
+            最大重量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CTYPE">
+            <summary>
+            货位类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CTYPE_NAME">
+            <summary>
+            货位类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_LOCATION.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_WMS_MI">
+            <summary>
+            备料单主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CMI_TYPE">
+            <summary>
+            备料来源单类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CMI_NO">
+            <summary>
+            单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CDEPARTMENT_ID">
+            <summary>
+            生产部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CDEPARTMENT_CODE">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CMITEM_USER">
+            <summary>
+            物料员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CMO_ID">
+            <summary>
+            生产工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CMO">
+            <summary>
+            生产工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CSOURCE_BILL_TYPE">
+            <summary>
+            来源单源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CSOURCE_BILL_NO">
+            <summary>
+            来源单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CSOURCE_BILL_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CMI_DATETIME">
+            <summary>
+            备料单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI.CWC_ID">
+            <summary>
+            线体Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_WMS_MI_BARCODE">
+            <summary>
+            备料条码表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL">
+            <summary>
+            备料单子表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CMI_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CWP_CODE">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CSTATION_CODE">
+            <summary>
+            工站编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CSOURCE_BILL_TYPE">
+            <summary>
+            来源单源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CSOURCE_BILL_NO">
+            <summary>
+            来源单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CSOURCE_BILL_ROW">
+            <summary>
+            来源单行
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CMO_QTY">
+            <summary>
+            工单标准用量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CLOSS_RATE">
+            <summary>
+            生产损耗率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CQTY">
+            <summary>
+            应发数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CSEND_QTY">
+            <summary>
+            累计发料数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CRETURN_QTY">
+            <summary>
+            退料数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CSOURCE_BILL_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_MI_DTL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_WMS_PI">
+            <summary>
+            出入库主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CBILL_TYPE">
+            <summary>
+            单据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CPI_NO">
+            <summary>
+            单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CSR_FLAG">
+            <summary>
+            收发标志；1为收；0为发--入库为'0'  0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CRB_FLAG">
+            <summary>
+            红蓝标识；1为正；-1为负--入库为'1' -1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CCUSTOMER_CODE">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CSALESMAN_CODE">
+            <summary>
+            业务员编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CDEPT_CODE">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CWAREHOUSE_USER">
+            <summary>
+            仓管员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CBILL_SOURCE">
+            <summary>
+            单据来源 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CERP_STATUS">
+            <summary>
+            ERP接口状态；0新增；1修改；2删除；9调用成功，10调用失败
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CPI_DATETIME">
+            <summary>
+            业务日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CPI_ID">
+            <summary>
+            //主表关联ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CBARCODE_TYPE">
+            <summary>
+            条码类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.PI_DTL_ID">
+            <summary>
+            入库单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CLOCATION_ID">
+            <summary>
+            入库单明细货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI.CLOCATION_SN">
+            <summary>
+            入库单明细货位SN
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.Models.TBL_WMS_PI_BARCODE">
+            <summary>
+            出入库条码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.Models.TBL_WMS_PI_BARCODE.CPI_DTL_ID">
+            <summary>
+            出入库子表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.Models.TBL_WMS_PI_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL">
+            <summary>
+            出入库明细表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CBATCH_NO">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CRB_FLAG">
+            <summary>
+            红蓝标识；1为正；-1为负
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CQTY">
+            <summary>
+            实际出入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CNUMBER">
+            <summary>
+            实际出入库件数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CSOURCE_BILL_TYPE">
+            <summary>
+            来源单类型；收货单、工单领料单、其他领料、退料…
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CSOURCE_BILL_ID">
+            <summary>
+            来源单ID；收货单：收货单子表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CSOURCE_BILL_NO">
+            <summary>
+            来源单单号；收货单：收货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CPO">
+            <summary>
+            采购订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CSALE_NO">
+            <summary>
+            销售订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CMO">
+            <summary>
+            生产工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CSTATUS">
+            <summary>
+            状态；0待入库，1已入库，2已备料，3已出库
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_PI_DTL.CERP_STATUS">
+            <summary>
+            ERP接口状态；0新增；1修改；2删除；9调用成功，10调用失败
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE">
+            <summary>
+            仓库信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CWAREHOUSE_CODE">
+            <summary>
+            仓库编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CWAREHOUSE_NAME">
+            <summary>
+            仓库名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CWAREHOUSE_TYPE_ID">
+            <summary>
+            仓库分类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CWAREHOUSE_ADDRESS">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CDEPARTMENT_CODE">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CPERSON_ID">
+            <summary>
+            管理员ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CIS_BATCH">
+            <summary>
+            是否批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CIS_POSITION">
+            <summary>
+            是否货位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CIS_PRINT">
+            <summary>
+            是否打条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.TBL_WMS_WAREHOUSE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CID">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CFILE_NO">
+            <summary>
+            CFILE_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CFILE_NAME">
+            <summary>
+            CFILE_NAME
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CFILE_VERSION">
+            <summary>
+            CFILE_VERSION
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CTEMP_MODEL">
+            <summary>
+            CTEMP_MODEL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CTEMP_NO">
+            <summary>
+            CTEMP_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CTEMP_NAME">
+            <summary>
+            CTEMP_NAME
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VM_TBL_ESOP_TEMPLATE.CWC_NAME">
+            <summary>
+            车间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_MEP_PROOF_RECORD.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_MEP_PROOF_RECORD.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_MEP_PROOF_RECORD.CFABRIC_TYPE">
+            <summary>
+            布种
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CID">
+            <summary>
+            包装条码ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CPO">
+            <summary>
+            采购订单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CSEQ">
+            <summary>
+            订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CSUM_QTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CDATETIME_CREATED">
+            <summary>
+            打印包装条码时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CSUPPLIER_NO">
+            <summary>
+            供应商编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.DT.VW_WMS_PACK_BARCODE_INFO.CSUPPLIER_LOT_NO">
+            <summary>
+            供应商批次号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.DT.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.DT.Utils.InspectRecordFacade.InsertPlAsync(System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_QM_INSPECT_RECORD},System.Collections.Generic.List{CI.Server.Plugins.UD.DT.TBL_QM_INSPECTION_RECORD_ITEM},System.String)">
+            <summary>
+            新增物理实验室记录
+            </summary>
+            <param name="InspectRecord"></param>
+            <param name="InspectItem"></param>        
+            <param name="user"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

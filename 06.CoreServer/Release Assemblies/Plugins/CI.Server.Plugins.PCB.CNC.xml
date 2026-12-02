@@ -1,0 +1,1104 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.PCB.CNC</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.PCB.CNC.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetDictionaryDatas(System.String)">
+            <summary>
+            获取数据字典
+            </summary>
+            <param name="parent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetMaterialDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取物料信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetSupplierDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取供应商信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetDrillLocationDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取货位条码信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetAllProcessDatas(System.String)">
+            <summary>
+            获取所有工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetProcessDatas(System.String)">
+            <summary>
+            获取钻孔工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetProcessCX(System.String)">
+            <summary>
+            获取成型工序
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetDeviceDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取钻孔机锣机
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetWcInfo(System.String)">
+            <summary>
+            获取设备信息
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetDrillNo">
+             <summary>
+            获取钻机设备数据
+             </summary>
+             <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.Get12DrillNo">
+             <summary>
+            获取钻机设备数据
+             </summary>
+             <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetAllUserDatas(System.String)">
+            <summary>
+            获取所有用户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetWcDatas(System.String,System.String)">
+            <summary>
+            获取钻机、锣机设备信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.AddTemperature(CI.Server.Plugins.PCB.CNC.Models.Temperature)">
+            <summary>
+            模板明细表新增 新增
+            </summary>
+            <param name="Model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetWcInfo_AVI(System.String)">
+            <summary>
+            获取AVI设备信息
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetWcInfoByVRS(System.String)">
+            <summary>
+            获取内层检修机
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.CommonController.GetWcInfoByODF(System.String)">
+            <summary>
+            获取中测检修机
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.DeviceController">
+            <summary>
+            设备服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DeviceController.GetRRJInfoByMoOrder(System.String)">
+            <summary>
+            根据工单获取热熔机设备信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DeviceController.GetYHPPInfoByMoOrder(System.String)">
+            <summary>
+            根据工单获取设备压合pp信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.DrillBitController">
+            <summary>
+            钻咀管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.GetDrillBarcodeInfo(System.String,System.String)">
+            <summary>
+            获取钻咀条码信息
+            </summary>
+            <param name="barcode"></param>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.AddFinishGrind(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND})">
+            <summary>
+            研磨完工
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.AddGrind(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND})">
+            <summary>
+            钻咀研磨接收
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.AddScrap(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_SCRAP})">
+            <summary>
+            钻咀条码报废
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.AddChange(CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE)">
+            <summary>
+            钻咀条码修改
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.GetDrillBarcode(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            钻咀条码查询
+            </summary>
+            <param name="condition"></param>
+            <param name="status"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.GetWaitingStorage(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            待入库钻咀信息
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.BarcodeWarehousing(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE})">
+            <summary>
+            钻咀入库
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.SplitBarcode(System.String,System.Int32,System.String)">
+            <summary>
+            拆卡数量
+            </summary>
+            <param name="barcode"></param>
+            <param name="qty"></param>
+            <param name="remark"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillBitController.SaveDrillBarcode(CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE)">
+            <summary>
+            钻咀条码生成
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.DrillFileController">
+            <summary>
+            钻带服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.GetPageDatas(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            钻带上传列表查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.CheckDrillFile(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.ModelDrillFilePath})">
+            <summary>
+            验证钻带文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.RepeatCheck(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAP_DRILL_FILE})">
+            <summary>
+            钻带重复性验证
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.AddDrillFile(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAP_DRILL_FILE})">
+            <summary>
+            钻带文件上传
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.UpdateDrillFile(CI.Server.Plugins.PCB.CNC.TBL_EAP_DRILL_FILE)">
+            <summary>
+            钻带文件更新
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.GetDrillFilesNew(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            获取钻带文件列表
+            </summary>
+            <param name="personNo"></param>
+            <param name="MachineNo"></param>
+            <param name="Param_x"></param>
+            <param name="Param_y"></param>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.DownLoadFile(CI.Server.Plugins.PCB.CNC.ModelDrillFile)">
+            <summary>
+            钻带文件下发
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.GetDownLoadRecord1(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            APP历史记录
+            </summary>
+            <param name="SearchCondition"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.UpdateState(System.Int64,System.String)">
+            <summary>
+            更新钻带状态
+            </summary>
+            <param name="id"></param>
+            <param name="state"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillFileController.GetFileBase64Datas(System.Int64)">
+            <summary>
+            钻带文件下载
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.DrillHandoverController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillHandoverController.GetAllData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            APP历史记录
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.DrillLifeController">
+            <summary>
+            钻咀寿命服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillLifeController.GetDrillLifeTypeDatas">
+            <summary>
+            钻咀寿命类型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillLifeController.AddDrillLifeType(CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_LIFE_TYPE)">
+            <summary>
+            新增钻咀寿命类型
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillLifeController.UpdateDrillLifeType(CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_LIFE_TYPE)">
+            <summary>
+            更新钻咀寿命类型
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillLifeController.GetDrillLifeByType(System.String)">
+            <summary>
+            已关联的钻咀
+            </summary>
+            <param name="typeNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillLifeController.GetKnifedidmeterDatas(System.String)">
+            <summary>
+            获取钻咀刀径
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DrillLifeController.SavetDrillLife(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_LIFE})">
+            <summary>
+            保存钻咀研次寿命
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.DynamicController">
+            <summary>
+            夹头动态测试服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DynamicController.GetAllData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            夹头动态测试查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.DynamicController.BatchAdd(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT})">
+            <summary>
+            新增
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.GongFileController">
+            <summary>
+            锣带服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.GetPageDatas(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            锣带上传列表查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.CheckGongFile(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.ModelDrillFilePath})">
+            <summary>
+            验证锣带文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.RepeatCheck(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAP_GONG_FILE})">
+            <summary>
+            锣带重复性验证
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.AddGongFile(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAP_GONG_FILE})">
+            <summary>
+            锣带文件上传
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.UpdateGongFile(CI.Server.Plugins.PCB.CNC.TBL_EAP_GONG_FILE)">
+            <summary>
+            锣带文件更新
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.GetGongFilesNew(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            获取锣带文件列表
+            </summary>
+            <param name="personNo"></param>
+            <param name="MachineNo"></param>
+            <param name="Param_x"></param>
+            <param name="Param_y"></param>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.DownLoadGongFile(CI.Server.Plugins.PCB.CNC.ModelDrillFile)">
+            <summary>
+            锣带文件下发
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.GetDownLoadRecord1(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            APP历史记录
+            </summary>
+            <param name="SearchCondition"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.UpLoadFile(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAP_GONG_FILE},System.String,System.String,System.String,System.String)">
+            <summary>  
+            WebClient上传文件至服务器，默认不自动改名  
+            </summary>  
+            <param name="datas">文件数据</param>  
+            <param name="uriString">服务器文件夹路径</param>  
+            <param name="MachineNo">机台编号</param>  
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.UpLoadFile(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAP_GONG_FILE},System.String,System.Boolean,System.String,System.String,System.String)">
+            <summary>  
+            WebClient上传文件至服务器  
+            </summary>  
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.UpdateState(System.Int64,System.String)">
+            <summary>
+            更新锣带状态
+            </summary>
+            <param name="id"></param>
+            <param name="state"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.GongFileController.GetFileBase64Datas(System.Int64)">
+            <summary>
+            锣带文件下载
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.ReportController">
+            <summary>
+            报表服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDeviceStatusOfZL(System.String,System.String)">
+            <summary>
+            设备状态
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDeviceStatusBySp3(System.String,System.String)">
+            <summary>
+            钻孔车间状态报表
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetOeeReport(System.String,System.String)">
+            <summary>
+            钻孔机稼动率
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetOeeReport1(System.String,System.String)">
+            <summary>
+            12轴钻孔机稼动率
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDateTimeStatus(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            钻机碎片图
+            </summary>
+            <param name="charting">产品加工信息BARDATA、状态分布PIE、碎片图BAR</param>
+            <param name="drillno">设备编号</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillAlarmReport(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            钻机报警分析
+            </summary>
+            <param name="wcNo"></param>
+            <param name="dateType"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillStopReport(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            钻孔停机分析
+            </summary>
+            <param name="wcNo"></param>
+            <param name="dateType"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillBrokenReport(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            钻孔断针分析
+            </summary>
+            <param name="wcNo"></param>
+            <param name="dateType"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillStartRate(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            钻孔开动率
+            </summary>
+            <param name="wcNo"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillTwistingForce(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            夹头扭力详情报表
+            </summary>
+            <param name="condition"></param>
+            <param name="wcNo"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillCollectRunout(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            夹头动态详情报表
+            </summary>
+            <param name="condition"></param>
+            <param name="wcNo"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillUserOee(System.String,System.DateTime,System.String)">
+            <summary>
+            值机员稼动率排名
+            </summary>
+            <param name="wcNo"></param>
+            <param name="date"></param>
+            <param name="shiftNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillOeeMachine(System.String,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            钻机稼动率
+            </summary>
+            <param name="condition"></param>
+            <param name="axle"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetDrillOeeDay(System.String,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            钻机稼动率
+            </summary>
+            <param name="condition"></param>
+            <param name="axle"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetCncOeeMachine(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            锣机稼动率
+            </summary>
+            <param name="condition"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.ReportController.GetCncOeeDay(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            锣机稼动率
+            </summary>
+            <param name="condition"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TorsionController">
+            <summary>
+            夹头扭力测试服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.TorsionController.GetAllData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            夹头扭力测试查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.CNC.TorsionController.BatchAdd(System.Collections.Generic.List{CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE})">
+            <summary>
+            新增
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.Models.Temperatureinfo.lastPustTime">
+            <summary>
+            最近推送时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT">
+            <summary>
+            夹头动态测试
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSP_QTY">
+            <summary>
+            SP值数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSP_INDEX">
+            <summary>
+            主轴
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_30">
+            <summary>
+            转速30
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_60">
+            <summary>
+            转速60
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_90">
+            <summary>
+            转速90
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_120">
+            <summary>
+            转速120
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_150">
+            <summary>
+            转速150
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_180">
+            <summary>
+            转速180
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_20">
+            <summary>
+            转速20
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CSPEED_40">
+            <summary>
+            转速40
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CRESULT">
+            <summary>
+            测试结果（判定）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_RUNOUT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE">
+            <summary>
+            夹头扭力测试
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSP_QTY">
+            <summary>
+            主轴转速
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSP1">
+            <summary>
+            SP1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSP2">
+            <summary>
+            SP2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSP3">
+            <summary>
+            SP3
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSP4">
+            <summary>
+            SP4
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSP5">
+            <summary>
+            SP5
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CSP6">
+            <summary>
+            SP6
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CRESULT">
+            <summary>
+            检测结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_EAM_DRILL_TWISTING_FORCE.CNumberofaxes">
+            <summary>
+            轴数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_EAP_DRILL_HANDOVER">
+            <summary>
+            钻机员工交接记录
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_MSG_USER">
+            <summary>
+            消息推送用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_MSG_USER.CACCOUNT">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_MSG_USER.CUSER_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_MSG_USER.CUSER_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE">
+            <summary>
+            钻咀条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CQTY">
+            <summary>
+            条码数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CBALANCE_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CPRODUCTION_DATETIME">
+            <summary>
+            生产日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CLOT_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CSUPPLIER_LOT">
+            <summary>
+            供应商批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CLOC_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CSTATUS">
+            <summary>
+            条码状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CGRIND_NUMBER">
+            <summary>
+            研磨次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CDIAMETER">
+            <summary>
+            钻咀直径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CORDERNO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CDRILLLENGTH">
+            <summary>
+            钻咀长度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CSTOCK_USER">
+            <summary>
+            入库人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CSTOCK_DATE">
+            <summary>
+            入库时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CSCRAP_USER">
+            <summary>
+            报废人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_BARCODE.CSCRAP_DATE">
+            <summary>
+            报废时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_CHANGE">
+            <summary>
+            钻咀修改记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_CHANGE.CBARCODE">
+            <summary>
+            钻咀条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_CHANGE.CGRIND_BEFORE">
+            <summary>
+            变更前磨次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_CHANGE.CGRIND_AFTER">
+            <summary>
+            变更后磨次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_CHANGE.CQTY_BEFORE">
+            <summary>
+            变更前数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_CHANGE.CQTY_AFTER">
+            <summary>
+            变更后数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_CHANGE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND">
+            <summary>
+            钻咀研磨接收
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CBARCODE">
+            <summary>
+            钻咀条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CGRIND_NUMBER">
+            <summary>
+            研磨次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CRECIPIENT">
+            <summary>
+            接收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CRECEIPT_TIME">
+            <summary>
+            接收时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CCOMPLETION_MAN">
+            <summary>
+            完工人/研磨人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CCOMPLETION_TIME">
+            <summary>
+            完工时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CEQUIPMENT_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CLOCATION_SERIALNUMBER">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_GRIND.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_KNIFEDIAMETER">
+            <summary>
+            钻咀刀径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_KNIFEDIAMETER.CDRILL_NO">
+            <summary>
+            钻咀编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_KNIFEDIAMETER.CKnifeDiameter">
+            <summary>
+            刀径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_KNIFEDIAMETER.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_KNIFEDIAMETER.CDM_CHECKED">
+            <summary>
+            是否镀膜
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_SCRAP">
+            <summary>
+            钻咀报废记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_SCRAP.CBARCODE">
+            <summary>
+            钻咀条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_SCRAP.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_SCRAP.CGRIND_NUMBER">
+            <summary>
+            研磨次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_SCRAP.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.CNC.TBL_WMS_DRILL_SCRAP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.CNC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

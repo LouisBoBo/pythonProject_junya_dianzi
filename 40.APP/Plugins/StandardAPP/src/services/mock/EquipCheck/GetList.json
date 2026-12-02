@@ -1,0 +1,108 @@
+{
+   
+    "data": [
+        {   
+            "CID": 100000001,
+            "CITEMNAME": "微蚀缸温度1",  
+            "CITEMCODE": "01",
+            "CGROUPCODE": "1",
+            "CUPVALUE": "3.6",
+            "CDOWNVALUE": "-1.5",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": true
+        },
+        {
+            "CID": 100000002,
+            "CITEMNAME": "微蚀缸温度2",  
+            "CITEMCODE": "02",
+            "CGROUPCODE": "2",
+            "CUPVALUE": "0.68",
+            "CDOWNVALUE": "0.23",
+            "CVALUE": "",
+            "CTYPE": "checkbox",
+            "CISMUST": true
+            
+        },
+        {
+            "CID": 100000003,
+            "CITEMNAME": "微蚀缸温度3",  
+            "CITEMCODE": "03",
+            "CGROUPCODE": "3",
+            "CUPVALUE": "4.5",
+            "CDOWNVALUE": "1.3",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": true
+        },
+        {
+            "CID": 100000004,
+            "CITEMNAME": "检查传动系统1",  
+            "CITEMCODE": "04",
+            "CGROUPCODE": "1",
+            "CUPVALUE": "2.3455",
+            "CDOWNVALUE": "0.3534",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": true
+        },
+        {
+            "CID": 100000005,
+            "CITEMNAME": "检查传动系统2",  
+            "CITEMCODE": "05",
+            "CGROUPCODE": "2",
+            "CUPVALUE": "3",
+            "CDOWNVALUE": "1",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": true
+        },
+        {
+            "CID": 100000006,
+            "CITEMNAME": "检查传动系统3",  
+            "CITEMCODE": "06",
+            "CGROUPCODE": "3",
+            "CUPVALUE": "2.34",
+            "CDOWNVALUE": "0.87",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": true
+        },
+        {
+            "CID": 100000007,
+            "CITEMNAME": "过滤机压力1",  
+            "CITEMCODE": "07",
+            "CGROUPCODE": "1",
+            "CUPVALUE": "5.33",
+            "CDOWNVALUE": "4.83",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": true
+        },
+        {
+            "CID": 100000008,
+            "CITEMNAME": "过滤机压力2",  
+            "CITEMCODE": "08",
+            "CGROUPCODE": "2",
+            "CUPVALUE": "7.33",
+            "CDOWNVALUE": "5.37",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": true
+        },
+        {
+            "CID": 100000009,
+            "CITEMNAME": "过滤机压力3",  
+            "CITEMCODE": "09",
+            "CGROUPCODE": "3",
+            "CUPVALUE": "0.233",
+            "CDOWNVALUE": "0.122",
+            "CVALUE": "",
+            "CTYPE": "number",
+            "CISMUST": false
+        }
+    ],
+    "Success": true,
+    "TotalRows": 9,
+    "Content": "成功获取数据"
+}

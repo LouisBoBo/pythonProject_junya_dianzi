@@ -1,0 +1,489 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.MEP.Material</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.MEP.Material.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetAllProcessDatas(System.String)">
+            <summary>
+            获取所有工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetEquipmentDatas(System.String,System.Int32)">
+            <summary>
+            获取设备下拉框
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetWcDatas(System.String)">
+            <summary>
+            弹窗设备
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetWcInfo(System.String)">
+            <summary>
+            扫描设备获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetDictionaryDatas(System.String)">
+            <summary>
+            获取数据字典
+            </summary>
+            <param name="parent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetMoInfo(System.String)">
+            <summary>
+            扫描工单获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetMoDatas(System.String)">
+            <summary>
+            工单弹窗数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.DownloadFile(System.String)">
+            <summary>
+            Excel文件下载
+            </summary>
+            <param name="fileName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetWorkShop(System.String)">
+            <summary>
+            获取车间信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.CommonController.GetMachineDataByWc(System.String,System.String)">
+            <summary>
+            通过车间获取设备
+            </summary>
+            <param name="wcNo">车间编码</param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.MaterialController">
+            <summary>
+            物料信息追溯
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.GetList(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取实际物料绑定历史数据
+            </summary>
+            <param name="condition">关键字</param>
+            <param name="type">物料类型</param>
+            <param name="processNo">工序编码</param>
+            <param name="wcNo">设备编码</param>
+            <param name="itemNo">产品型号</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.GetAll_Customer(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取实际物料绑定历史数据
+            </summary>
+            <param name="condition">关键字</param>
+            <param name="type">物料类型</param>
+            <param name="processNo">工序编码</param>
+            <param name="wcNo">设备编码</param>
+            <param name="itemNo">产品型号</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.CheckMaterial(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            根据工单获取BOM信息
+            </summary>
+            <param name="orderNo"></param>
+            <param name="type"></param>
+            <param name="barcode"></param>
+            <param name="userno"></param>
+            <param name="CWC_NO"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.AddRecord(CI.Server.Plugins.MEP.Material.Submit_Bc_PP_Data)">
+            <summary>
+            PP和板材防错接口
+            </summary>
+            <param name="obj">类型，表明现在是板材还是PP，只有两个值：BC和PP</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.AddMaterialBinding(CI.Server.Plugins.MEP.Material.Submit_Data)">
+            <summary>
+            油墨和干膜绑定设备
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.GetBindingDatas(System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            油墨绑定历史记录查询
+            </summary>
+            <param name="condition"></param>
+            <param name="wcNo"></param>
+            <param name="type"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.CheckEqupmentMaterial(CI.Server.Plugins.MEP.Material.EqupmentMaterial)">
+            <summary>
+            油墨干膜验证
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.AddEqupmentMaterial(CI.Server.Plugins.MEP.Material.EqupmentMaterial)">
+            <summary>
+            油墨干膜绑定
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.GetProcessDatas">
+            <summary>
+            物料防错工序下拉框数据源，这边直接查询BOM里的数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.GetWcLikeData(System.String,System.Int32)">
+            <summary>
+            物料防错设备下拉框数据源
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.GetBindingCWCData(System.String)">
+            <summary>
+            查找最近绑定的油墨信息
+            </summary>
+            <param name="wcNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialController.parseMaterBarcodeNew(System.String)">
+            <summary>
+            解析条码
+            </summary>
+            <param name="barCode"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.MaterialTrackingController">
+            <summary>
+            物料追溯
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialTrackingController.GetMaterialBarcodeInfo(System.String)">
+            <summary>
+            扫描物料条码获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialTrackingController.GetBindingDatas(System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            字符油墨添加记录
+            </summary>
+            <param name="condition"></param>
+            <param name="wcNo"></param>
+            <param name="type"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialTrackingController.GetTrackingDatas(System.String,System.String,System.Int64,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            物料追溯记录
+            </summary>
+            <param name="condition"></param>
+            <param name="type"></param>
+            <param name="processId"></param>
+            <param name="wcNo"></param>
+            <param name="itemNo"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialTrackingController.SaveBcMaterial(System.Collections.Generic.List{CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_RECORD})">
+            <summary>
+            板材、PP物料防错提交
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.MaterialTrackingController.SaveYmMaterial(CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_BIND)">
+            <summary>
+            油墨、干膜物料绑定
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.ProductBomController">
+            <summary>
+            产品BOM
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.GetMaterialDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            物料信息弹窗
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.GetItemBom(System.Int64)">
+            <summary>
+            产品BOM
+            </summary>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.DeleteItemBom(System.Int64)">
+            <summary>
+            移除产品BOM
+            </summary>
+            <param name="childId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.AddItemBom(CI.Server.Plugins.MEP.Material.TBL_BD_ITEM_BOM)">
+            <summary>
+            新增物料清单
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.GetItemBomReplace(System.Int64)">
+            <summary>
+            产品BOM替代料
+            </summary>
+            <param name="childId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.DeleteItemBomReplace(System.Int64)">
+            <summary>
+            移除产品BOM替代料
+            </summary>
+            <param name="replaceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.AddItemBomReplace(CI.Server.Plugins.MEP.Material.TBL_BD_ITEM_BOM_REPLACE)">
+            <summary>
+            新增替代料
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MEP.Material.ProductBomController.ImportItemBom(System.Collections.Generic.List{CI.Server.Plugins.MEP.Material.TBL_BD_ITEM_BOM_IMPORT})">
+            <summary>
+            导入物料清单
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.cVouchCode">
+            <summary>
+            发料批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.MaterialNo">
+            <summary>
+            //物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.count">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.InStockID">
+            <summary>
+            库存ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.VendorDelBatchno">
+            <summary>
+            供应商批次(批次号)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.VendorID">
+            <summary>
+            供应商码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.ProductDate">
+            <summary>
+            生产日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.pono">
+            <summary>
+            PO 单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.ProcessCode">
+            <summary>
+            流程号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.BarcodeParse.isParseSuccess">
+            <summary>
+            解析是否成功
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.TBL_BD_ITEM_BOM">
+            <summary>
+            产品BOM
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.TBL_BD_ITEM_BOM_REPLACE">
+            <summary>
+            产品替代料
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_BIND">
+            <summary>
+            油墨添加表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_BIND.CVENDOR_NO">
+            <summary>
+            供应商代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_BIND.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_RECORD">
+            <summary>
+            物料防错记录表（绑定表）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_RECORD.CPROOF_TYPE">
+            <summary>
+            物料类型：BC板材、PP、YM油墨、GM干膜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_RECORD.CVENDOR_NO">
+            <summary>
+            供应商代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.TBL_MEP_PROOF_RECORD.CEQUIPMENT_NUMBER">
+            <summary>
+            设备号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM">
+            <summary>
+            产品BOM视图
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CPRODUCT_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CPRODUCT_NO">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CPRODUCT_VERSION">
+            <summary>
+            产品版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CCHILD_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CITEM_NO">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CPORCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_BD_PRODUCT_BOM.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MEP.Material.VW_MEP_PROOF_RECORD.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MEP.Material.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

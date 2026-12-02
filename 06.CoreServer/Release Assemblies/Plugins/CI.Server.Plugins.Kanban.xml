@@ -1,0 +1,497 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.Kanban</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.Kanban.KanbanComponentController">
+            <summary>
+            看板组件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.GetList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查询组件列表
+            </summary>
+            <param name="type">组件类型(0:vue组件,1:echart组件)</param>
+            <param name="condition">关键字查询</param>
+            <param name="start">当前页</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.Detail(System.Int64)">
+            <summary>
+            查询组件详情
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.Delete(CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT)">
+            <summary>
+            删除指定组件
+            </summary>
+            <param name="model">组件</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.Save(CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT)">
+            <summary>
+            保存组件
+            </summary>
+            <param name="model">组件</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.UploadFile(System.Byte[])">
+            <summary>
+            上传文件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.Import(System.Collections.Generic.List{CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanComponentController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Kanban.KanbanController">
+            <summary>
+            大屏看板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.List(System.Int32,System.String)">
+            <summary>
+            获取看板列表
+            </summary>
+            <param name="type"></param>
+            <param name="queryJson">字典参数JSON字符串</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.GetListByQueryJson(System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取看板分页列表
+            </summary>
+            <param name="type">看板类型(0:看板数据,1:看板模板)</param>
+            <param name="queryJson">字典参数JSON字符串</param>
+            <param name="start">当前页</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.AddKanban(CI.Middleware.Plugins.Kanban.ModelKanban)">
+            <summary>
+            添加看板信息
+            </summary>
+            <param name="model">看板信息实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.UpdateKanban(CI.Middleware.Plugins.Kanban.ModelKanban)">
+            <summary>
+            更新看板信息
+            </summary>
+            <param name="model">看板信息实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.Delete(CI.Middleware.Plugins.Kanban.TBL_KANBAN)">
+            <summary>
+            删除看板信息
+            </summary>
+            <param name="model">看板ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.Copy(System.Int64)">
+            <summary>
+            复制看板信息
+            </summary>
+            <param name="id">看板ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.Import(System.Collections.Generic.List{CI.Middleware.Plugins.Kanban.ModelKanban})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Kanban.KanbanGroupController">
+            <summary>
+            看板分组
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.GetList(System.String)">
+            <summary>
+            获取看板分类列表
+            </summary>
+            <param name="condition">字典参数JSON字符串</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取看板分类分页列表
+            </summary>
+            <param name="condition">字典参数JSON字符串</param>
+            <param name="start">当前页</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.Detail(System.Int64)">
+            <summary>
+            根据指定id获取看板分类信息
+            </summary>
+            <param name="id">看板分类ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.UpdateNodePath(CI.Middleware.Plugins.Kanban.TBL_KANBAN_GROUP)">
+            <summary>
+            更新父子节点路径
+            </summary>
+            <param name="model">实体信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.Add(CI.Middleware.Plugins.Kanban.TBL_KANBAN_GROUP)">
+            <summary>
+            添加看板分类
+            </summary>
+            <param name="model">看板分类实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.Update(CI.Middleware.Plugins.Kanban.TBL_KANBAN_GROUP)">
+            <summary>
+            更新看板分类
+            </summary>
+            <param name="model">看板分类实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.Change(System.Int64,System.Int64)">
+            <summary>
+            修改节点路径
+            </summary>
+            <param name="cID">当前节点ID</param>
+            <param name="rID">目标节点ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.Delete(CI.Middleware.Plugins.Kanban.TBL_KANBAN_GROUP)">
+            <summary>
+            根据ID删除看板分类
+            </summary>
+            <param name="model">看板分类实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.Import(System.Collections.Generic.List{CI.Middleware.Plugins.Kanban.TBL_KANBAN_GROUP})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanGroupController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Kanban.KanbanImageController">
+            <summary>
+            看板图片
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanImageController.Import(System.Collections.Generic.List{CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanImageController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanImageController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Kanban.KanbanLabelController">
+            <summary>
+            看板标签
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.UpdateNodePath(CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL)">
+            <summary>
+            更新父子节点路径
+            </summary>
+            <param name="model">实体信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.Add(CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL)">
+            <summary>
+            添加看板标签
+            </summary>
+            <param name="model">看板标签实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.Update(CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL)">
+            <summary>
+            更新看板标签
+            </summary>
+            <param name="model">看板标签实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.Change(System.Int64,System.Int64)">
+            <summary>
+            修改节点路径
+            </summary>
+            <param name="cID">当前节点ID</param>
+            <param name="rID">目标节点ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.Delete(CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL)">
+            <summary>
+            根据ID删除看板标签
+            </summary>
+            <param name="model">看板标签实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.Import(System.Collections.Generic.List{CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanLabelController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Kanban.KanbanMapController">
+            <summary>
+            看板地图
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanMapController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取看板地图分页列表
+            </summary>
+            <param name="condition">字典参数JSON字符串</param>
+            <param name="start">当前页</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanMapController.Import(System.Collections.Generic.List{CI.Middleware.Plugins.Kanban.TBL_KANBAN_MAP})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanMapController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanMapController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Kanban.KanbanTemplateController">
+            <summary>
+            看板模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取看板模板分页列表
+            </summary>
+            <param name="condition">动态条件参数JSON字符串</param>
+            <param name="start">当前页</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.Detail(System.Int64)">
+            <summary>
+            根据指定id获取看板模板信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.AddTemplate(CI.Middleware.Plugins.Kanban.ModelKanban)">
+            <summary>
+            添加看板模板信息
+            </summary>
+            <param name="model">看板模板信息实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.UpdateTemplate(CI.Middleware.Plugins.Kanban.ModelKanban)">
+            <summary>
+            更新看板模板信息
+            </summary>
+            <param name="model">看板模板信息实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.Delete(CI.Middleware.Plugins.Kanban.TBL_KANBAN)">
+            <summary>
+            删除看板模板信息
+            </summary>
+            <param name="model">看板模板信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.Copy(System.Int64)">
+            <summary>
+            复制看板模板信息
+            </summary>
+            <param name="id">看板模板ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.UploadFile(System.Byte[])">
+            <summary>
+            上传文件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.Import(System.Collections.Generic.List{CI.Middleware.Plugins.Kanban.TBL_KANBAN})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Kanban.KanbanTemplateController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.Kanban.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="T:CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT">
+            <summary>
+            看板组件实体表
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT.CNAME">
+            <summary>
+            组件名称
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT.CCONTEXT">
+            <summary>
+            组件内容
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT.CTYPE">
+            <summary>
+            组件类型
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT.CREMARK">
+            <summary>
+            组件描述
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_COMPONENT.CIMG_URL">
+            <summary>
+            组件缩略图
+            </summary>
+        </member>
+        <member name="T:CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES">
+            <summary>
+            看板图片实体类
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES.CIMAGE_NAME">
+            <summary>
+            图片名称
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES.CIMAGE_PATH">
+            <summary>
+            图片路径
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES.CIMAGE_SIZE">
+            <summary>
+            图片尺寸
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES.CIMAGE_TYPE">
+            <summary>
+            图片类型(如:image/png)
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES.CIMAGE_DESC">
+            <summary>
+            图片描述
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_IMAGES.CIMAGE_MD5">
+            <summary>
+            图片MD5
+            </summary>
+        </member>
+        <member name="T:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL">
+            <summary>
+            看板标签
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL.CCODE">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL.CNAME">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL.CPARENT_ID">
+            <summary>
+            父级节点ID
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL.CSEQ">
+            <summary>
+            排序序号
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL.CPATH">
+            <summary>
+            路径
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL.CNAME_PATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_LABEL.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Middleware.Plugins.Kanban.TBL_KANBAN_MAP">
+            <summary>
+            看板地图实体表
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_MAP.CNAME">
+            <summary>
+            地图名称
+            </summary>
+        </member>
+        <member name="P:CI.Middleware.Plugins.Kanban.TBL_KANBAN_MAP.CDATA">
+            <summary>
+            CDATA
+            </summary>
+        </member>
+    </members>
+</doc>

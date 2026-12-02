@@ -1,0 +1,14 @@
+
+
+
+{
+   
+    "data": {
+        "CEQUIPNAME": "液压冲床",  
+        "CEQUIPMODEL": "BM-EP-06",
+        "CEQUIPCHECKTYPE": "日点检"
+    },
+    "Success": true,
+    "TotalRows": 0,
+    "Content": "成功获取数据"
+}

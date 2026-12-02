@@ -1,0 +1,4283 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.PCB.DefectiveProd</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.Common.GetRoleNoInNightByRespBelong(System.String)">
+            <summary>
+            根据责任归属，取对应夜班角色
+            </summary>
+            <param name="respProcess"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.Common.CreateDelegateNode(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE,System.Int32,SqlSugar.SqlSugarClient)">
+            <summary>
+            创建委托（转办任务）节点
+            </summary>
+            <param name="nextNode"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.Common.CheckNodeIsTheLastToDeal(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto,SqlSugar.SqlSugarClient)">
+            <summary>
+            检验当前节点是否是最后一个待处理节点
+            </summary>
+            <param name="dto"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBill">
+            <summary>
+            不合格品处理单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBill.DefectiveBillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto)">
+            <summary>
+            我发起的不合格处理单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBill.WatingForExaminDefectiveBillForMe(CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto)">
+            <summary>
+            我待审批的不合格品处理
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBill.UpdateShowcase(System.Int64,System.Nullable{System.Boolean})">
+            <summary>
+            只更新客户展示
+            </summary>
+            <param name="cid"></param>
+            <param name="showcase"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBill.GetGeneralByUserName(System.String)">
+            <summary>
+            根据人员
+            </summary>
+            <param name="userName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine">
+            <summary>
+            不合格品处理单审批
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.ExamineBill(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            不合格品处理单审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.CreateExamineNodes(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            创建审批节点
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.ExaminePzConfirm(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+             IPQA主管审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.ExaminePzConfirmNew(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+             IPQA主管审批（新）
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.Designate(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            指派
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.ExaminePrecaution(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            预防措施审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.ExamineVerify(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            跟进验证审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.ReturnBillExamine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto,CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE)">
+            <summary>
+            审批节点退回
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.GetRespRoleCode(System.Int64)">
+            <summary>
+            取责任归属角色
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.GetRespDeptCode(System.Int64,System.String@)">
+            <summary>
+            责任归属部门
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.CreateNextDealNodeByProcess(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto,System.DateTime,System.String,System.String,System.Int64,System.String)">
+            <summary>
+            根据工序创建下一个节点
+            </summary>
+            <param name="dto"></param>
+            <param name="date"></param>
+            <param name="currNodeName"></param>
+            <param name="nextNodeName"></param>
+            <param name="procId"></param>
+            <param name="kind"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamine.CreateCorrectDealNode(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto,System.String,System.String,System.DateTime,System.String,System.String,System.String)">
+            <summary>
+            创建纠正和预防处理节点
+            </summary>
+            <param name="dto"></param>
+            <param name="date"></param>
+            <param name="currNodeName"></param>
+            <param name="tgtNodeName"></param>
+            <param name="nextNodeName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamineBak">
+            <summary>
+            不合格品处理单审批
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamineBak.ExaminePrecaution(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            预防措施审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamineBak.ExamineVerify(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            跟进验证审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamineBak.GetRespRoleCode(System.Int64)">
+            <summary>
+            取责任归属角色
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillExamineBak.GetRespDeptCode(System.Int64,System.String@)">
+            <summary>
+            责任归属部门
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview">
+            <summary>
+            不合格品处理单审批
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview.ExaminePzConfirm(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+             IPQA主管审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview.ExamineBill(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            不合格品处理单审批——部门经理会审
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview.ManagerBillExamineToApproveByTechnical(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto,CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            由经理会审到技术总监
+            </summary>
+            <param name="dto"></param>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview.CreateExamineNodes(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            创建审批节点
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview.ReturnBillExamine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto,CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE)">
+            <summary>
+            审批节点退回
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview.CreateNextDealNodeByProcess(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto,System.DateTime,System.String,System.String,System.Int64,System.String,System.Int32)">
+            <summary>
+            根据工序创建下一个节点
+            </summary>
+            <param name="dto"></param>
+            <param name="date"></param>
+            <param name="currNodeName"></param>
+            <param name="nextNodeName"></param>
+            <param name="procId"></param>
+            <param name="kind"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.DefectiveDealBillReview.CreateDealNodeByRoleAsync(System.Int64,System.String,System.DateTime,System.String,System.String)">
+            <summary>
+            根据角色创建节点
+            </summary>
+            <param name="billId"></param>
+            <param name="userName"></param>
+            <param name="date"></param>
+            <param name="nodeName"></param>
+            <param name="roleCode"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive">
+            <summary>
+            纠正/预防措施
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.BillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto)">
+            <summary>
+            我发起的返工单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.WatingForExaminBillForMe(CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto)">
+            <summary>
+            我待审批的单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.SaveDealBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+            保存申请单
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.SaveRecemanDeal(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+             保存接受人处理信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.SaveAnalyzeReasonActionDeal(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+             保存原因分析及对策制定
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.SaveEffectConfirm(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+             保存预防措施确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.SaveFMEAControl(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+             FMEA/变更控制修改
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.Examine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            审批单据
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EffectPreventive.ExamineBill(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto,System.String,System.String,System.String,System.String,System.Int32,System.Boolean)">
+            <summary>
+            审批业务单
+            </summary>
+            <param name="dto"></param>
+            <param name="currNode"></param>
+            <param name="deptNo"></param>
+            <param name="nextRoleCode"></param>
+            <param name="nightRoleCode"></param>
+            <param name="nodeKind"></param>
+            <param name="isEndNode"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.EntrustEmp">
+            <summary>
+            委托
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EntrustEmp.AddEntrust(CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST)">
+            <summary>
+            新增委托
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EntrustEmp.UpdateEntrustStatus(CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST)">
+            <summary>
+            更新委托状态
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.EntrustEmp.EntrustEmpForMe(System.String)">
+            <summary>
+            我的委托人列表
+            </summary>
+            <param name="loginName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill">
+            <summary>
+            不合格品处理单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ReworkBillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto)">
+            <summary>
+            我发起的返工单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.WatingForExaminReworkBillForMe(CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto)">
+            <summary>
+            我待审批的返工单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.SaveDealBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK)">
+            <summary>
+             保存返工单
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.SaveReworkRecord(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK)">
+            <summary>
+             保存返工记录
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExamineGY(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            工艺经理审批（已取消）
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExamineGY_PZ(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            工艺、品质经理审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExamineTechDirector(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            技术总监审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExaminePlanManager(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            计划经理会签（不用）
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExamineProduceManager(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            生产/计划经理会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExamineProduceDirector(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            生产总监会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExamineZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            总经理审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.ReworkDealBill.ExamineConfirmIPQC(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK)">
+            <summary>
+            IPQC主管确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice">
+            <summary>
+            停产通知单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.BillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto)">
+            <summary>
+            我发起的停产通知单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.WatingForExaminBillForMe(CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto)">
+            <summary>
+            我待审批的停产通知单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.Search(CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto)">
+            <summary>
+            停产通知单查询
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.SaveDealBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+             保存停产通知单
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineProdAndGYSign(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            生产和工艺会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExaminePZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            品质经理审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ApprovalPZZJ(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            品质总监批准
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.SaveImproveScheme(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+             保存改善方案
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineSign(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            部门会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineFGLDBAK(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            分管领导会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineFGLD(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            分管领导审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            总经理批准
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.SaveCorrectScheme(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+             制定长期有效纠正措施
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineCorrectScheme(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            制定长期有效纠正措施审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ConfirmResult(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+            效果确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineConfirmResult(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            效果确认审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.RecoverProduceNotice(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+            恢复正常生产通知
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.StopProdNotice.ExamineRecoverProduceNotice(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            恢复正常生产通知审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm">
+            <summary>
+            特采单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.BillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto)">
+            <summary>
+            我发起的特采单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.WatingForExaminBillForMe(CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto)">
+            <summary>
+            我待审批的特采单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.UpdateShowcase(System.Int64,System.Nullable{System.Boolean})">
+            <summary>
+            只更新客户展示
+            </summary>
+            <param name="cid"></param>
+            <param name="showcase"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.SaveDealBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+             保存特采单
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.SaveDealBillNew(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+             保存特采单(新)
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.SavePzConfirm(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+             保存品质确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.SaveGyReasonAnalyse(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+             保存原因分析和改善措施
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.ExamineGY(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            工艺主管审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.ExamineSign(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            部门会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.GetUserIsPZManager(System.String)">
+            <summary>
+            获取用户是否是品质部经理
+            </summary>
+            <param name="userName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.GetUserPZOrgName(System.String)">
+            <summary>
+            获取用户不合格品部门
+            </summary>
+            <param name="userName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.ExamineSignNew(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            部门会签(新)
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.ExamineFGLD(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            分管领导
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.ExamineZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            总经理审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.ExaminePZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            品质经理审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.RetornToNodeProcess(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto,CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow,CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+            退回到指定节点：关闭当前同级未处理待办，按目标节点重建待办。必须在事务内调用。
+            </summary>
+            <param name="dto">审批入参，ToNodeName 为空则退回未提交</param>
+            <param name="workFlow">流程节点创建器</param>
+            <param name="model">特采单主表，方法内会改当前节点和状态</param>
+            <returns>目标节点待办列表，退回未提交时为空</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.EnsureCanExamineAsync(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM,CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto,System.String)">
+            <summary>
+            校验当前单据仍停留在待处理节点，防止退回后旧待办继续审批。
+            </summary>
+            <param name="model">特采单主表</param>
+            <param name="dto">审批入参，含当前待办节点ID、节点名称</param>
+            <param name="expectedNodeName">期望的当前节点名称，为空则只校验 dto.NodeName</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.CloseSameLevelPendingNodesAsync(System.Int64,System.String,System.Int64)">
+            <summary>
+            串行节点任一人通过后，关闭同级其余未处理待办，避免退回重走后待办累积。
+            </summary>
+            <param name="billId">特采单ID</param>
+            <param name="nodeName">当前节点名称</param>
+            <param name="exceptNodeId">当前操作人待办ID，不关闭这条</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.InsertDealNodeListAsync(System.Collections.Generic.List{CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE})">
+            <summary>
+            插入待办节点，空列表不写库。
+            </summary>
+            <param name="nodeList">待插入的审批节点</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.ExamineZGPZGCS(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            主管/品质工程师审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.SaveFQAConfirm(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+             FQA确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.SpecialForm.InsertDealNode(System.Int64,System.Int64,System.String,System.DateTime,System.String,System.String)">
+            <summary>
+            重建会签签署表：先删该单旧记录再插入，避免退回重走后签署行重复。
+            </summary>
+            <param name="billId">特采单ID</param>
+            <param name="nodeId">当前会签节点ID</param>
+            <param name="userName">操作人账号</param>
+            <param name="dealTime">处理时间</param>
+            <param name="deptNos">会签部门编号，逗号分隔</param>
+            <param name="deptNames">会签部门名称，逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow">
+            <summary>
+            工作流
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.CreateDealNode(System.Int64,System.String,System.DateTime,System.String,System.Int32,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            创建审核节点
+            </summary>
+            <param name="billId">业务单据ID</param>
+            <param name="userName">当前提交人</param>
+            <param name="date">当前提交时间</param>
+            <param name="nodeName">当前节点名称</param>
+            <param name="orgLevel">1：经理 2：主管</param>
+            <param name="deptCode">部门编号</param>
+            <param name="deptName">部门名称</param>
+            <param name="roleNoInNight">业务角色编码</param>
+            <param name="nodeKind">1：处理节点 2：审核节点</param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.CreateNextDealNodeByProcess(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto,System.DateTime,System.String,System.String,System.Int64,System.String,System.Int32)">
+            <summary>
+            根据工序创建下一个节点
+            </summary>
+            <param name="dto"></param>
+            <param name="date"></param>
+            <param name="currNodeName"></param>
+            <param name="nextNodeName"></param>
+            <param name="procId"></param>
+            <param name="kind"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.CreateNextDealNodeByProcessName(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto,System.DateTime,System.String,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            根据工序创建下一个节点
+            </summary>
+            <param name="dto"></param>
+            <param name="date"></param>
+            <param name="currNodeName"></param>
+            <param name="nextNodeName"></param>
+            <param name="procName"></param>
+            <param name="kind"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.CreateDealNodeByProcessId(System.Int64,System.String,System.DateTime,System.String,System.Int64,System.String,System.Int32)">
+            <summary>
+            根据责任工序，取相应的处理人
+            </summary>
+            <param name="billId"></param>
+            <param name="userName"></param>
+            <param name="date"></param>
+            <param name="nodeName"></param>
+            <param name="procId"></param>
+            <param name="kind"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.CreateDealNodeByProcessName(System.Int64,System.String,System.DateTime,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            根据责任工序，取相应的处理人
+            </summary>
+            <param name="billId"></param>
+            <param name="userName"></param>
+            <param name="date"></param>
+            <param name="nodeName"></param>
+            <param name="procName"></param>
+            <param name="kind"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.CreateZuguanDealNodeByCreatedUserName(System.Int64,System.String,System.DateTime,System.String,System.Int32)">
+            <summary>
+            根据添加人获取其主管节点列表
+            </summary>
+            <param name="billId"></param>
+            <param name="userName"></param>
+            <param name="date"></param>
+            <param name="nodeName"></param>
+            <param name="nodeKind"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.ReturnBillExamine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            审批节点退回
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.Bll.WorkFlow.GetGeneralByUserName(System.String)">
+            <summary>
+            根据人员
+            </summary>
+            <param name="userName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController">
+            <summary>
+            不合格品处理单管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetDictionaryByParentCode(System.String)">
+            <summary>
+            根据上级字典编号取字典列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetUserIdByUserName(System.String)">
+            <summary>
+            根据上级字典编号取字典列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetProcessList">
+            <summary>
+            取工序列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetEmpListByRoleCodeAndDept(System.String,System.String)">
+            <summary>
+            根据角色获取人员列表
+            </summary>
+            <param name="roleCode"></param>
+            <param name="deptNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetEgineerListForIPQA">
+            <summary>
+            取IPQA工程师
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetEgineerListForGY">
+            <summary>
+            取工艺部工程师
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetRespEngineerList(System.Int64)">
+            <summary>
+            取责任单位工程师
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetReturnNodeList(System.Int64)">
+            <summary>
+            获取返回节点
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetSpecialFormReturnNodeList(System.Int64)">
+            <summary>
+            获取返回节点
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetEffectPreventiveReturnNodeList(System.Int64)">
+            <summary>
+            获取纠正及预防措施返回节点
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetHasFinishedNodeList(System.Int64)">
+            <summary>
+            获取已完成的所有节点列表
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetHasFinishedNodeListNew(System.Int64)">
+            <summary>
+            获取已完成的所有节点列表
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.UploadAttaches(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传Attaches文件
+            </summary>
+            <param name="formFile"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.DefectiveBillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto)">
+            <summary>
+            我发起的不合格品处理单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.WatingForExaminDefectiveBillForMe(CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto)">
+            <summary>
+            待我审批处理的单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.Search(CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto)">
+            <summary>
+            不合格品处理单查询
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.UpdateShowcase(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            更新客户展示
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetBillDetail(System.Int64)">
+            <summary>
+            查看详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetBillDetailNew(System.Int64)">
+            <summary>
+            查看详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.GetBillDetailNewList(System.String)">
+            <summary>
+            查看详情列表
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.SaveApplyBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            保存申请单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.SaveQualityConfirm(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            保存品质确认(IPQA工程师确认)
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.SaveFollowUp(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            保存工艺跟踪
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.SaveReasonAnaly(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            保存原因分析
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.SavePrecaution(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            保存纠正措施
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.SaveVerify(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA)">
+            <summary>
+            保存跟进验证
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.Examine(CI.Server.Plugins.PCB.DefectiveProd.ExamineDto)">
+            <summary>
+            不合格品处理单审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.BillManagerController.ExamineBill(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            不合格品处理单审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController">
+            <summary>
+            返工单管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.GetReceiveDeptList">
+            <summary>
+             取接受部门列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.GetReturnNodeList(System.Int64)">
+            <summary>
+            获取返回节点
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.BillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto)">
+            <summary>
+            我发起的返工单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.WatingForExaminBillForMe(CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto)">
+            <summary>
+            待我审批处理的单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.Search(CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto)">
+            <summary>
+            不合格品处理单查询
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.GetBillDetail(System.Int64)">
+            <summary>
+            查看详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.SaveApplyBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+            保存申请单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.Examine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            工艺经理审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.SaveRecemanDeal(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+            接受人处理
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.SaveAnalyzeReasonActionDeal(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+            保存原因分析及对策制定
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.SaveEffectConfirm(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+            纠正及预防措施效果确认
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveManagerController.SaveFMEAControl(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE)">
+            <summary>
+            保存FMEA/变更控制修改
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.EmpEntrustController">
+            <summary>
+            人员委托
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EmpEntrustController.EntrustEmpForMe(System.String)">
+            <summary>
+            获取返回节点
+            </summary>
+            <param name="loginName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EmpEntrustController.AddEntrust(CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST)">
+            <summary>
+            新增或更换委托人
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EmpEntrustController.UpdateEntrustStatus(CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST)">
+            <summary>
+            更新委托状态
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.EmpEntrustController.Search(CI.Server.Plugins.PCB.DefectiveProd.SearchDto)">
+            <summary>
+            委托查询
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController">
+            <summary>
+            返工单管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.GetReturnNodeList(System.Int64)">
+            <summary>
+            获取返回节点
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ReworkBillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto)">
+            <summary>
+            我发起的返工单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.WatingForExaminReworkBillForMe(CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto)">
+            <summary>
+            待我审批处理的单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.Search(CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto)">
+            <summary>
+            不合格品处理单查询
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.GetBillDetail(System.Int64)">
+            <summary>
+            查看详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.GetBillDetailRecordList(System.Int64)">
+            <summary>
+            查看详情的数据集（需要导出）
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.SaveApplyBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK)">
+            <summary>
+            保存申请单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.SaveReworkRecord(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK)">
+            <summary>
+            保存返工记录
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ExamineGY(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            工艺经理审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ExamineGY_PZ(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            工艺、品质经理审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ExamineTechDirector(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            技术总监审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ExaminePlanManager(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            计划经理会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ExamineProduceManager(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            生产/计划经理会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ExamineProduceDirector(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            生产总监会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.ExamineConfirmIPQC(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK)">
+            <summary>
+            IPQC主管确认
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillManagerController.Examine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            审批节点统一调用
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController">
+            <summary>
+            返工单管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.GetReturnNodeList(System.Int64)">
+            <summary>
+            获取返回节点
+            </summary>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.BillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto)">
+            <summary>
+            我发起的返工单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.WatingForExaminBillForMe(CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto)">
+            <summary>
+            待我审批处理的单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.Search(CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto)">
+            <summary>
+            不合格品处理单查询
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.UpdateShowcase(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+            更新客户展示
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.GetBillDetail(System.Int64)">
+            <summary>
+            查看详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.SaveApplyBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+            保存申请单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.SavePzConfirm(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+            品质审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.SavePzConfirmNew(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+            品质审核(新)
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.SaveGyReasonAnalyse(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+            原因分析、纠正改善措施
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.ExamineGY(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            工艺主管审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.Examine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.GetUserIsPZManager(System.String)">
+            <summary>
+            获取用户是否是品质部经理
+            </summary>
+            <param name="userName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.GetUserPZOrgName(System.String)">
+            <summary>
+            获取用户不合格品部门
+            </summary>
+            <param name="userName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.ExamineSign(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            部门会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.ExamineFGLD(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            分管领导
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.ExamineZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            总经理
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.SaveFQAConfirm(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM)">
+            <summary>
+            FQA确认
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormManagerController.DeleteForm(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            删除
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController">
+            <summary>
+            停产通知单管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.BillIsMyLauch(CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto)">
+            <summary>
+            我发起的停产通知单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.WatingForExaminBillForMe(CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto)">
+            <summary>
+            我待审批的停产通知单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.Search(CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto)">
+            <summary>
+            停产通知单查询
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.GetBillDetail(System.Int64)">
+            <summary>
+            查看详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.SaveDealBill(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+            保存停产通知单
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExamineProdAndGYSign(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            生产和工艺会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExaminePZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            品质经理审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ApprovalPZZJ(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            品质总监批准
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.SaveImproveScheme(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+            保存改善方案
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExamineSign(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            部门会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.Examine(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            流程审批
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExamineFGLD(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            分管领导会签
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExamineZJL(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            总经理批准
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.SaveCorrectScheme(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+            制定长期有效纠正措施
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExamineCorrectScheme(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            制定长期有效纠正措施审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ConfirmResult(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+            效果确认(含恢复生产通知)
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExamineConfirmResult(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            效果确认审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.RecoverProduceNotice(CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE)">
+            <summary>
+            恢复正常生产通知
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeManagerController.ExamineRecoverProduceNotice(CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto)">
+            <summary>
+            恢复正常生产通知审核
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.Id">
+            <summary>
+            业务表单id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.NodeId">
+            <summary>
+            节点ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.NodeName">
+            <summary>
+            节点名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.DealResult">
+            <summary>
+            1:同意 2：退回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.DealContent">
+            <summary>
+            处理意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.UserId">
+            <summary>
+            处理人ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.UserName">
+            <summary>
+            处理人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.RealName">
+            <summary>
+            处理人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.IsReturnNode">
+            <summary>
+            是否是退回节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.ReturnNodeId">
+            <summary>
+            退回节点ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineDto.NextDealEmp">
+            <summary>
+            指派人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto.ToNodeName">
+            <summary>
+            退回到指定的节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto.dateTime">
+            <summary>
+            计划完成时间(目前只用于计划经理会签流程节点)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto.Kind">
+            <summary>
+            01:生产 02：工艺 03：品质 04：计划 05：采购 06:总经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ExamineBillDto.IsNeedManagerAudit">
+            <summary>
+            是否总经理审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.Dto.GetSpecialFormReturnNodeDto.CNAME">
+            <summary>
+            处理节点的名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.Dto.ReturnNodeDto.CNAME">
+            <summary>
+            处理节点的名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.Dto.NodeDTO.NODE_NAME">
+            <summary>
+            节点名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.Dto.NodeDTO.NODE_VALUE">
+            <summary>
+            节点值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.FinishStatus">
+            <summary>
+            1:已完成 0：未完成 2：全部
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.ProcessName">
+            <summary>
+            发起工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.ItemNo">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.LotNo">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.AbnormalType">
+            <summary>
+            异常类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.DefectType">
+            <summary>
+            缺陷类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.ApplyName">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.QaulityJudge">
+            <summary>
+            质量判定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.SeverityLevel">
+            <summary>
+            验证等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.ResBelong">
+            <summary>
+            责任归属
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.HandSuggest">
+            <summary>
+            处理意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.CurrNodeName">
+            <summary>
+            当前环节
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.DefectiveBillSearchDto.CurrStatus">
+            <summary>
+            1:处理中 2：已结案 3：审批中 4：审批完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto.FinishStatus">
+            <summary>
+            1:已完成 0：未完成 2：全部
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto.ProcessName">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto.ItemNo">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto.LotNo">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto.CurrNodeName">
+            <summary>
+            当前环节
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.ReworkBillSearchDto.CurrStatus">
+            <summary>
+            1:处理中 2：已结案 3：审批中 4：审批完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto.ApplyProcessName">
+            <summary>
+            申请工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto.NgName">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.SpecialFormSearchDto.Cycle">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto.OccurProcessName">
+            <summary>
+            发生工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto.Category">
+            <summary>
+            停机种类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.StopProdNoticeSearchDto.StopDesc">
+            <summary>
+            停机说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto.InitDeptNo">
+            <summary>
+            发布部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto.ReceDeptNo">
+            <summary>
+            接受部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto.OccurredPlace">
+            <summary>
+            发送地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.EffectPreventiveSearchDto.DefectiveClass">
+            <summary>
+            缺陷级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST.CENTRUST_FROM">
+            <summary>
+             谁委托
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST.CENTRUST_TO">
+            <summary>
+            委托谁
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST.CSDATE">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_EMP_ENTRUST.CEDATE">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CORG_ID">
+            <summary>
+            关联部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CPROCESS_NAME">
+            <summary>
+             工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CFLOOR">
+            <summary>
+            楼层
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CDIRECTOR_NO">
+            <summary>
+            主管ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CENGINEER_GY_NO">
+            <summary>
+            工程工程师ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CENGINEER_PZ_NO">
+            <summary>
+            品质工程师ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CENGINEER_WH_NO">
+            <summary>
+            维护工程师ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CDIRECTOR_NAME">
+            <summary>
+            主管
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CENGINEER_GY_NAME">
+            <summary>
+            工艺工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CENGINEER_PZ_NAME">
+            <summary>
+            品质工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.CENGINEER_WH_NAME">
+            <summary>
+            维护工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.SUPPLIER_NO">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.SUPPLIER_NAME">
+            <summary>
+            供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.ENGINEERING_NO">
+            <summary>
+            工程ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.ENGINEERING_NAME">
+            <summary>
+            工程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.OTHER_NO">
+            <summary>
+            其他ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_BD_FUNC_FOUR_CONF.OTHER_NAME">
+            <summary>
+            其他
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_MSG_USER">
+            <summary>
+            消息推送用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_MSG_USER.CACCOUNT">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_MSG_USER.CUSER_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_MSG_USER.CUSER_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_ATTACHES">
+            <summary>
+            TBL_QC_ATTACHES
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_ATTACHES.CTAB_NAME">
+            <summary>
+            业务，保存关联的表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_ATTACHES.CKIND">
+            <summary>
+            类别，表单的某个部分
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_ATTACHES.CPATH">
+            <summary>
+            附件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_ATTACHES.CBID">
+            <summary>
+            关联业务表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE">
+            <summary>
+            流程环节节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CNAME">
+            <summary>
+            处理节点的名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CROLE_ID">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.ROLE_NAME">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CDEAL_MAN_ID">
+            <summary>
+            处理人ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CDEAL_MAN">
+            <summary>
+            处理人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CDEAL_TIME">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CIS_DEAL">
+            <summary>
+            1：已处理 0：未处理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CDEAL_RESULT">
+            <summary>
+            0:未处理 1：同意 2：退回 3：驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CDEAL_CONTETNT">
+            <summary>
+            处理意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CMAIN_ID">
+            <summary>
+            处理单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CKIND">
+            <summary>
+            1:表单处理 2：审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CEXAMINE_KIND">
+            <summary>
+            只有当不合格品处理单为审批状态时，有用：01:生产 02：工艺 03：品质 04：计划 05：采购 06:总经理  07技术总监
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CRETURN_TO_NODE_NAME">
+            <summary>
+            退回到节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEAL_NODE.CATTACH_TAG">
+            <summary>
+            附件标签
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA">
+            <summary>
+            不合格品处理申请单（包括品质确认）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CPROCESS_NAME">
+            <summary>
+            发生工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CPROCESS_NO">
+            <summary>
+            工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.ERROR_MSG">
+            <summary>
+            问题描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CAPPLICANT_MAN">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CAPPLICANT_TIME">
+            <summary>
+            申请时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CSUPERVISE_MAN">
+            <summary>
+            主管确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CSUPERVISE_TIME">
+            <summary>
+            主管确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CAPPLICANT_DEPARTMENT">
+            <summary>
+            申请部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CAPPLICANT_DEPT_NO">
+            <summary>
+            申请部门编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CABNORMAL_TYPE">
+            <summary>
+            异常类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CABNORMAL_OHTER">
+            <summary>
+            异常类型其他
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CNG_TYPE">
+            <summary>
+            不良类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CLOT">
+            <summary>
+            料号/批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CLOT_NO">
+            <summary>
+            Lot卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CHECK_NUMBER">
+            <summary>
+            抽查数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CNG_NUMBER">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CNG_RATE">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CQC_RULE">
+            <summary>
+            品质部判定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CQC_LEVEL">
+            <summary>
+            严重程度(品质部认为的严重程度)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CQC_CRES_BELONG">
+            <summary>
+            责任归属
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CSAVE_TIME">
+            <summary>
+            记录保存年数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CNG_NO">
+            <summary>
+            不合格品表单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCURR_NODE">
+            <summary>
+            当前处理节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CUNIT">
+            <summary>
+            单位(不合格品单位)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CSBA_ID">
+            <summary>
+            特采申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCAR_NO">
+            <summary>
+            car编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCURR_STATUS">
+            <summary>
+            0:未提交 1:处理中 2：审批中 3：审批完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.COTHER">
+            <summary>
+            责任归属：其他
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CHAND_SUGGEST_ITEM">
+            <summary>
+            处理意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CHAND_SUGGEST">
+            <summary>
+            处理意见明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CSUPERVISE_MAN_PZ">
+            <summary>
+            品质主管确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CSUPERVISE_TIME_PZ">
+            <summary>
+            品质主管确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CIS_CONFIG">
+            <summary>
+            品质确认： 0:未确认 1：已确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CIS_CONFIG_PZ">
+            <summary>
+            品质主管确认 0:未确认 1：已确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CIS_CONFIG_MAN_PZ">
+            <summary>
+            品质确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CIS_CONFIG_TIME_PZ">
+            <summary>
+            品质确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT">
+            <summary>
+            申请所属主管确认结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT_PZ">
+            <summary>
+            品质主管确认结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CIS_FINISH">
+            <summary>
+            0:未完成 1：已完成（结案）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CFINISH_TIME">
+            <summary>
+            完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CPROC_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CPROC_NAME">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CIS_DO_PRECAUTION">
+            <summary>
+            是否做纠正预防措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CREWORK_ID">
+            <summary>
+            返工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.ExamineNode">
+            <summary>
+            审批节点（待审批列表该字段不为空）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.ApplyName">
+            <summary>
+            发起人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT_ZRZG">
+            <summary>
+            主体流程——确认结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT_MAN_ZRZG">
+            <summary>
+            主体流程——责任主管确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT_TIME_ZRZG">
+            <summary>
+            主体流程——责任主管确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT_GY">
+             <summary>
+            工艺确认结果
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT_MAN_GY">
+            <summary>
+            主体流程——工艺确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CCONFIG_RESULT_TIME_GY">
+            <summary>
+            主体流程——工艺确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.CSHOWCASE">
+            <summary>
+            客户展示
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.GyFollowUpList">
+            <summary>
+            工艺根据列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.ReasonAnalyList">
+            <summary>
+            原因分析列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.PzFollowUpList">
+            <summary>
+            品质跟进列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.PrecautionList">
+            <summary>
+            纠正和预防措施列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.ExamineList">
+            <summary>
+            审批列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_APPLY_DATA.NextDealEmp">
+            <summary>
+            下一个节点处理人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE">
+            <summary>
+            审批信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE.CMAIN_ID">
+            <summary>
+            关联不合格品处理单表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE.CNODE_ID">
+            <summary>
+            处理节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE.CKIND">
+            <summary>
+            01:生产 02：工艺 03：品质 04：计划 05：采购 06:总经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE.CCONTENT">
+            <summary>
+            审批意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE.CDEAL_MAN">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE.CDEAL_RESULT">
+            <summary>
+            1:同意 2：退回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_EXAMINE.CRETURN_TO_NODE_NAME">
+            <summary>
+            退回到节点
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP">
+            <summary>
+            工艺根据信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CMAIN_ID">
+            <summary>
+            关联不合格品处理单表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CGY_REMARK">
+            <summary>
+            工艺部跟进：(含返修方法)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CGY_CONFIRM_MAN">
+            <summary>
+            工艺部确认人(工艺工程师)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CGY_CONFIRM_TIME">
+            <summary>
+            工艺部确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CGY_CSUPERVISE_MAN">
+            <summary>
+            工艺部主管确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CGY_CSUPERVISE_TIME">
+            <summary>
+            工艺部主管确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CCRES_SUPERVISE_RESULT">
+            <summary>
+            责任主管处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.CNODE_ID">
+            <summary>
+            处理节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_GY_FOLLOW_UP.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION">
+            <summary>
+            纠正和预防措施信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CMAIN_ID">
+            <summary>
+            关联不合格品处理单表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CNODE_ID">
+            <summary>
+            处理节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_RULE">
+            <summary>
+            改善措施确定(纠正和预防措施)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_RULE_OTHER">
+            <summary>
+            其他描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_CRES_SUPERVISE">
+            <summary>
+            责任工序主管(改善措施确定)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_CRES_SUPERVISE_TIME">
+            <summary>
+            责任工序主管确认时间(改善措施确定)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_GY_SUPERVISE">
+            <summary>
+            工艺部(改善措施确定)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_GY_SUPERVISE_TIME">
+            <summary>
+            工艺部确认时间(改善措施确定)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_TIME">
+            <summary>
+            时间(改善措施确定)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_CRES_MANAGE">
+            <summary>
+            责任工序经理(改善措施确定)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CACTION_CRES_MANAGE_TIME">
+            <summary>
+            责任工序经理确认时间(改善措施确定)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CCRES_SUPERVISE_RESULT">
+            <summary>
+            责任工序经理处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CCRES_SUPERVISE_RESULT_QY">
+            <summary>
+            工艺处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.CCONTENT">
+            <summary>
+            处理内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PRECAUTION.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP">
+            <summary>
+            品质跟进信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CMAIN_ID">
+            <summary>
+            关联不合格品处理单表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CNODE_ID">
+            <summary>
+            处理节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP">
+            <summary>
+            跟进验证（品质部）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP_NO">
+            <summary>
+            CAR编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP_REMARK">
+            <summary>
+            描述(跟进验证（品质部）)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP_MAN">
+            <summary>
+            跟进人（品质部）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP_MAN_TIME">
+            <summary>
+            跟进人确认（品质部）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP_SUPERVISE">
+            <summary>
+            单位主管（跟进验证，品质部）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP_SUPERVISE_TIME">
+            <summary>
+            单位主管确认时间（跟进验证，品质部）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CCRES_SUPERVISE_RESULT">
+            <summary>
+            责任主管处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.CQC_FOLLOW_UP_TIME">
+            <summary>
+            跟进验证日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_PZ_FOLLOW_UP.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY">
+            <summary>
+            原因分析信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CMAIN_ID">
+            <summary>
+            关联不合格品处理单表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CRES_CONFIRM_MAN">
+            <summary>
+            分析人(责任部门(原因分析))
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CRES_CONFIRM_TIME">
+            <summary>
+            分析人确认时间(责任部门(原因分析))
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CCONTENT">
+            <summary>
+            分析内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CNODE_ID">
+            <summary>
+            处理节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CCRES_SUPERVISE">
+             <summary>
+            责任工序主管
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CCRES_SUPERVISE_TIME">
+             <summary>
+            责任主管审批时间
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.CCRES_SUPERVISE_RESULT">
+            <summary>
+            责任主管处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_DEFECTIVE_REASON_ANALY.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE">
+            <summary>
+            TBL_QC_EFFECT_PREVENTIVE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CINIT_DEPT_NO">
+            <summary>
+            发布部门编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CAPPLY_NAME">
+            <summary>
+            发起人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CAPPLY_DATE">
+            <summary>
+            发文时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CNO">
+            <summary>
+            编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCURR_STATUS">
+            <summary>
+            0:未提交 1:审批中 2：审批完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCURR_NODE_ID">
+            <summary>
+            当前节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCURR_NODE">
+            <summary>
+            当前处理节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CIS_FINISH">
+            <summary>
+            0:未完成 1：已完成（结案）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CFINISH_TIME">
+            <summary>
+            完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CSHIFT_NO">
+            <summary>
+            A:白班 B：晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CINIT_DEPT">
+            <summary>
+            发起部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRESULT">
+            <summary>
+            OK/NG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRESULT_DESC">
+            <summary>
+            处理结果描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRECE_DEPT_NO">
+            <summary>
+            接受部门编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRECE_DEPT">
+            <summary>
+            接受部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CREASON">
+            <summary>
+            发出原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRISK_QTY">
+            <summary>
+            风险数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CSAMPLE_QTY">
+            <summary>
+            检查数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDEFECT_QTY">
+            <summary>
+            不良数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDEFECT_RATE">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COCCURRED_PLACE_NO">
+            <summary>
+            01：来料 02：第三方审核 03：生产过程 04：目标 05：客户投诉 06：其他 07：退货
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COCCURRED_PLACE">
+            <summary>
+            01：来料 02：第三方审核 03：生产过程 04：目标 05：客户投诉 06：其他 07：退货
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDC">
+            <summary>
+            DC
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDEFECT_CLASS_NO">
+            <summary>
+            01:致命 02：严重 03:一般
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDEFECT_CLASS">
+            <summary>
+            01:致命 02：严重 03:一般
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COCCURRED_DATE">
+            <summary>
+            发生日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COCCURRED_CLASS_NO">
+            <summary>
+            01：初次 02：再次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COCCURRED_CLASS">
+            <summary>
+            01：初次 02：再次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CREPLY_TIME">
+            <summary>
+            回复时限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDEFECT_DESC">
+            <summary>
+            不良现象描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRESP_PROCESS_ID">
+            <summary>
+            责任工序ID,关联tbl_bd_func_four_conf
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRESP_PROCESS">
+            <summary>
+            责任工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CLEADERS">
+            <summary>
+            主导
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CMEMBERS">
+            <summary>
+            成员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCONTAINMENTS">
+            <summary>
+            即时对策
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COWNER">
+            <summary>
+            责任人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COWNER_USER_NAME">
+            <summary>
+            责任人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.COWNER_DATE">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCHECK_MAN">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCHECK_USER_NAME">
+            <summary>
+            审批人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCHECK_DATE">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CAPPROVAL_MAN">
+            <summary>
+            核准人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CAPPROVAL_USER_NAME">
+            <summary>
+            核准人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CAPPROVAL_DATE">
+            <summary>
+            核准时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CEXAMINE_MAN">
+            <summary>
+            审核人（主管）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CEXAMINE_USER_NAME">
+            <summary>
+            审核人账号（主管）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CEXAMINE_DATE">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRECE_MAN">
+            <summary>
+            接受人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CRECE_USER_NAME">
+            <summary>
+            接受人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CROOT_REASON">
+            <summary>
+            不良发生原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CROOT_REASON_MAN">
+            <summary>
+            接受人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CROOT_REASON_USER_NAME">
+            <summary>
+            接受人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CROOT_REASAON_DATE">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCAUSE_FOR_ESCAPE">
+            <summary>
+            不良品流出原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCAUSE_FOR_ESCAPE_MAN">
+            <summary>
+            接受人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCAUSE_FOR_ESCAPE_USER_NAME">
+            <summary>
+            接受人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCAUSE_FOR_ESCAPE_DATE">
+            <summary>
+            处理数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CSIMILAR_EFFECT">
+            <summary>
+            对相似过程或产品的影响
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CLONG_COUNTERMEASURE">
+            <summary>
+            长期对策
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CLONG_COUNTERMEASURE_MAN">
+            <summary>
+            接受人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CLONG_COUNTERMEASURE_USER_NAME">
+            <summary>
+            接受人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CLONG_COUNTERMEASURE_DATE">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CPREVENTIVE_ACTION">
+            <summary>
+            纠正/预防措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CPREVENTIVE_ACTION_MAN">
+            <summary>
+            接受人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CPREVENTIVE_ACTION_USER_NAME">
+            <summary>
+            接受人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CPREVENTIVE_ACTION_DATE">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CMANAGER_APPROVAL_MAN">
+            <summary>
+            部门经理审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CMANAGER_APPROVAL_USER_NAME">
+            <summary>
+            部门经理审核账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CMANAGER_APPROVAL_DATE">
+            <summary>
+            部门经理审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CEFFECT_CONFIRM">
+            <summary>
+            纠正/预防措施效果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CIS_UPDATE_FMEA">
+            <summary>
+            是否更新FMEA Y:是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CIS_UPDATE_CONTROL">
+            <summary>
+            是否更新控制计划 Y：是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDIRECTOR_MAN">
+            <summary>
+            主管
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDIRECTOR_USER_NAME">
+            <summary>
+            主管账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDIRECTOR_DATE">
+            <summary>
+            主管审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CMANAGR_MAN">
+            <summary>
+            经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CMANGER_USER_NAME">
+            <summary>
+            经理账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CMANAGER_DATE">
+            <summary>
+            经理审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CCTO_MAN">
+            <summary>
+            品质总监
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CTO_USER_NAME">
+            <summary>
+            品质总监账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CTO_DATE">
+            <summary>
+            品质总监审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.CDEFECTIVE_ID">
+            <summary>
+            不合格品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.ExamineNode">
+            <summary>
+            审批节点（待审批列表该字段不为空）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_EFFECT_PREVENTIVE.NodeList">
+            <summary>
+            流转节点
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE">
+            <summary>
+            流程退回节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE.CMAIN_ID">
+            <summary>
+            处理单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE.CBILL_ID">
+            <summary>
+            处理单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE.CTO_NODE_NAME">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE.CFROM_USER_NAME">
+            <summary>
+            退回的节点用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE.CFROM_NODE_NAME">
+            <summary>
+            退回的节点名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_RETURN_NODE.CFROM_NODE_ID">
+            <summary>
+            退回的节点ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK">
+            <summary>
+            TBL_QC_REWORK
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CCUSTOMER">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CLOT_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CRESP_PROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CUNIT">
+            <summary>
+            单位：pnl/set/pcs
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CAREA">
+            <summary>
+            面积：FT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CAPPLY_NAME">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CAPPLY_DATE">
+            <summary>
+            申请时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CNO">
+            <summary>
+            编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CCURR_STATUS">
+            <summary>
+            0:未提交 1:审批中 2：审批完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CCURR_NODE_ID">
+            <summary>
+            当前节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CCURR_NODE">
+            <summary>
+            当前处理节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CIS_FINISH">
+            <summary>
+            0:未完成 1：已完成（结案）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CFINISH_TIME">
+            <summary>
+            完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CSHIFT_NO">
+            <summary>
+            A:白班 B：晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CRESP_PROCESS_NAME">
+            <summary>
+            责任工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.CDEFECTIVE_ID">
+            <summary>
+            不合格品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.ExamineNode">
+            <summary>
+            审批节点（待审批列表该字段不为空）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.RecordList">
+            <summary>
+            返工记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK.ReworkNodeList">
+            <summary>
+            审批节点
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_NODE">
+            <summary>
+            TBL_QC_REWORK_NODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_NODE.CHID">
+            <summary>
+            关联返工表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_NODE.CKIND">
+            <summary>
+            GY：工艺 GY_APPR：工艺审批 PZ_APPR:品质审批 CTO_APPR:技术总监 JH_SIGN：计划会审 SC_SIGN:生产会签 PTO_SIGN:生产总监会签
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_NODE.CREAL_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_NODE.CFINISH_TIME">
+            <summary>
+            完成时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD">
+            <summary>
+            TBL_QC_REWORK_RECORD
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CGY_FLOW">
+            <summary>
+            工艺流程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CREWORK_FLOW">
+            <summary>
+            返工责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CPARAMS">
+            <summary>
+            参数说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CRISK">
+            <summary>
+            返工风险
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CSEND_QTY">
+            <summary>
+            送板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CREC_QTY">
+            <summary>
+            收板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CFINISH_DATE">
+            <summary>
+            完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CNG_RECORD">
+            <summary>
+            不良记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CQA">
+            <summary>
+            QA确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_REWORK_RECORD.CHID">
+            <summary>
+            关联返工表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM">
+            <summary>
+            TBL_QC_SPECIAL_FORM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CCUSTOMER">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CLOT_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CRESP_PROCESS_ID">
+            <summary>
+            责任工序ID,关联tbl_bd_func_four_conf
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CAPPLY_NAME">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CAPPLY_DATE">
+            <summary>
+            申请时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CNO">
+            <summary>
+            编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CCURR_STATUS">
+            <summary>
+            0:未提交 1:审批中 2：审批完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CCURR_NODE_ID">
+            <summary>
+            当前节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CCURR_NODE">
+            <summary>
+            当前处理节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CIS_FINISH">
+            <summary>
+            0:未完成 1：已完成（结案）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFINISH_TIME">
+            <summary>
+            完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CSHIFT_NO">
+            <summary>
+            A:白班 B：晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CRESP_PROCESS_NAME">
+            <summary>
+            责任工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CAPPLY_PROCESS_NO">
+            <summary>
+            申请工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CAPPLY_PROCESS_NAME">
+            <summary>
+            申请工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CNG_NAME">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CNG_DESC">
+            <summary>
+            缺陷描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_LET_OFF">
+            <summary>
+            厂内评估特采放行  Y：是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_ACCPET">
+            <summary>
+            客户同意让步接受 Y：是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_ADD_COMMENT">
+            <summary>
+            补充意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_USER_NAME">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_MAN">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_DATE">
+            <summary>
+            品质审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_REASON_ANALY">
+            <summary>
+            原因分析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_CORR_ACTION">
+            <summary>
+            纠正改善措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFQA_CONFIRM">
+            <summary>
+            跟进效果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_UNDER_LINE">
+            <summary>
+            板边划线 Y:是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_UNDER_LINE_DESC">
+            <summary>
+            板边划线描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_OUTER_SIGN">
+            <summary>
+            成品外箱标识 Y:是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_OUTER_SIGN_DESC">
+            <summary>
+            成品外箱标识描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFQA_MAN">
+            <summary>
+            FAQ确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFQA_DATE">
+            <summary>
+            FAQ确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFQA_USER_NAME">
+            <summary>
+            FAQ确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_MAN">
+            <summary>
+            工艺确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_DATE">
+            <summary>
+            工艺确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_USER_NAME">
+            <summary>
+            工艺确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_SIGN_DEPTS">
+            <summary>
+            会审部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_SIGN_DEPT_NOS">
+            <summary>
+            会审部门编号，逗号分割
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_USER_NAME_IN">
+            <summary>
+            品质录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_MAN_IN">
+            <summary>
+            品质录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CPZ_DATE_IN">
+            <summary>
+            品质录入时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_USER_NAME_IN">
+            <summary>
+            工艺录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_MAN_IN">
+            <summary>
+            工艺录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CGY_DATE_IN">
+            <summary>
+            工艺录入时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFQA_USER_NAME_IN">
+            <summary>
+            FQA录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFQA_MAN_IN">
+            <summary>
+            FQA录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CFQA_DATE_IN">
+            <summary>
+            FQA录入时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CDEFECTIVE_ID">
+            <summary>
+            不合格品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CSHOWCASE">
+            <summary>
+            客户展示
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.ExamineNode">
+            <summary>
+            审批节点（待审批列表该字段不为空）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.SignNodeList">
+            <summary>
+            会签节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.CIS_MANAGER_AUDIT">
+            <summary>
+            是否总经理审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.DealResult">
+            <summary>
+            1:同意 2：退回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.ToNodeName">
+            <summary>
+            退回到指定的节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM.DealContent">
+            <summary>
+            处理意见
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM_NODE">
+            <summary>
+            TBL_QC_SPECIAL_FORM_NODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM_NODE.CHID">
+            <summary>
+            关联特采单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM_NODE.CKIND">
+            <summary>
+            PZ：品质部 SC：生产部  GY:工艺部 JH:计划 GC：工程部 PZSH:品质售后 FGLD:分管领导
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM_NODE.CREAL_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM_NODE.CDEAL_RESULT">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_SPECIAL_FORM_NODE.CDEAL_CONTENT">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE">
+            <summary>
+            TBL_QC_STOP_PROD_NOTICE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESP_PROCESS_ID">
+            <summary>
+            责任工序ID,关联tbl_bd_func_four_conf
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CAPPLY_NAME">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CAPPLY_DATE">
+            <summary>
+            发生时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CNO">
+            <summary>
+            编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CCURR_STATUS">
+            <summary>
+            0:未提交 1:审批中 2：审批完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CCURR_NODE_ID">
+            <summary>
+            当前节点id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CCURR_NODE">
+            <summary>
+            当前处理节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIS_FINISH">
+            <summary>
+            0:未完成 1：已完成（结案）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CFINISH_TIME">
+            <summary>
+            完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSHIFT_NO">
+            <summary>
+            A:白班 B：晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESP_PROCESS_NAME">
+            <summary>
+            责任工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.COCCUR_PROCESS_NO">
+            <summary>
+            发生部门编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.COCCUR_PROCESS_NAME">
+            <summary>
+            申请工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CCATEGORY">
+            <summary>
+            暂停种类 01:参数异常 02：品质异常 03：设备异常  04：客户原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CCATEGORY_NAME">
+            <summary>
+            暂停种类 01:参数异常 02：品质异常 03：设备异常  04：客户原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQTY">
+            <summary>
+            批量数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CNG_QTY">
+            <summary>
+            不良数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CNG_RATE">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSTOP_DESC">
+            <summary>
+            停产说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGN_DESC">
+            <summary>
+            不合格说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CITEM_NOS">
+            <summary>
+            受影响料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSC_CONFIRM_MAN">
+            <summary>
+            生产确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSC_CONFIRM_USER_NAME">
+            <summary>
+            生产确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSC_CONFIRM_DATE">
+            <summary>
+            生产确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_CONFIRM_MAN">
+            <summary>
+            工艺确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_CONFIRM_USER_NAME">
+            <summary>
+            工艺确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_CONFIRM_DATE">
+            <summary>
+            工艺确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CPZ_EXAMINE_MAN">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CPZ_EXAMINE_USER_NAME">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CPZ_EXAMINE_DATE">
+            <summary>
+            品质审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CPZ_APPROVE_MAN">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CPZ_APPROVE_USER_NAME">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CPZ_APPROVE_DATE">
+            <summary>
+            品质审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CTEMP_SCHEME">
+            <summary>
+            改善或临时对策
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CPRE_FINISH_DATE">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSCHEME_IN_MAN">
+            <summary>
+            临时方案确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSCHEME_IN_USER_NAME">
+            <summary>
+            临时方案确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSCHEME_IN_DATE">
+            <summary>
+            临时方案确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSCHEME_EXAMINE_MAN">
+            <summary>
+            临时方案审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSCHEME_EXAMINE_USER_NAME">
+            <summary>
+            临时方案审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CSCHEME_EXAMINE_DATE">
+            <summary>
+            临时方案审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CCORRECT_SCHEME">
+            <summary>
+            长期有效纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_IN_MAN">
+            <summary>
+            工艺确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_IN_USER_NAME">
+            <summary>
+            工艺确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_IN_DATE">
+            <summary>
+            工艺确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_EXAMINE_MAN">
+            <summary>
+            工艺审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_EXAMINE_USER_NAME">
+            <summary>
+            工艺审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CGY_EXAMINE_DATE">
+            <summary>
+            工艺审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIPQA_CONFIRM">
+            <summary>
+            IPQA效果确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIPQA_IN_MAN">
+            <summary>
+            IPQA录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIPQA_IN_USER_NAME">
+            <summary>
+            IPQA录入人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIPQA_IN_DATE">
+            <summary>
+            IPQA录入时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIPQA_EXAMINE_MAN">
+            <summary>
+            IPQA审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIPQA_EXAMINE_USER_NAME">
+            <summary>
+            IPQA审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CIPQA_EXAMINE_DATE">
+            <summary>
+            IPQA审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQA_PROD_STATUS">
+            <summary>
+            改善后生产状况
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQA_IN_MAN">
+            <summary>
+            QA记录人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQA_IN_USER_NAME">
+            <summary>
+            QA记录人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQA_IN_DATE">
+            <summary>
+            QA记录时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQA_EXAMINE_MAN">
+            <summary>
+            QA审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQA_EXAMINE_USER_NAME">
+            <summary>
+            QA审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CQA_EXAMINE_DATE">
+            <summary>
+            QA审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESTORE_NOTICE">
+            <summary>
+            恢复生产通知
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESTORE_IN_MAN">
+            <summary>
+            通知人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESTORE_IN_USER_NAME">
+            <summary>
+            通知人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESTORE_IN_DATE">
+            <summary>
+            通知时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESTORE_EXAMINE_MAN">
+            <summary>
+            通知审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESTORE_EXAMINE_USER_NAME">
+            <summary>
+            通知审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.CRESTORE_EXAMINE_DATE">
+            <summary>
+            通知审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.ExamineNode">
+            <summary>
+            审批节点（待审批列表该字段不为空）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.Mode">
+            <summary>
+            1:保存 2：提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.AttachList">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE.SignNodeList">
+            <summary>
+            会签节点
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE_NODE">
+            <summary>
+            TBL_QC_STOP_PROD_NOTICE_NODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE_NODE.CHID">
+            <summary>
+            关联停产通知单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE_NODE.CKIND">
+            <summary>
+            02：生产部  11:工艺部 06:设备 FGLD:分管领导 01：总经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE_NODE.CREAL_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE_NODE.CDEAL_RESULT">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE_NODE.CKIND_NAME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.TBL_QC_STOP_PROD_NOTICE_NODE.CDEAL_CONTENT">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP">
+            <summary>
+            人员角色
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.cid">
+            <summary>
+            人员id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.cuser_name">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.cdisplay_name">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.crole_name">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.crole_code">
+            <summary>
+            角色编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.corg_id">
+            <summary>
+            部门id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.corg_no">
+            <summary>
+            部门编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_ROLE_EMP.corg_name">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.VM_USER_INFO">
+            <summary>
+            人员信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_USER_INFO.cid">
+            <summary>
+            人员id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_USER_INFO.cuser_name">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_USER_INFO.cdisplay_name">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_USER_INFO.corg_id">
+            <summary>
+            部门id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_USER_INFO.corg_no">
+            <summary>
+            部门编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.DefectiveProd.VM_USER_INFO.corg_name">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.DefectiveProd.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="T:CI.EAP.Infrastructure.ApiMessage">
+            <summary>
+            错误消息类
+            </summary>
+        </member>
+        <member name="T:CI.EAP.Infrastructure.ApiMessage.Success">
+            <summary>
+            成功消息
+            </summary>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ConvertToTimeStamp(System.DateTime)">
+            <summary>
+            日期转换为时间戳（时间戳单位秒）
+            </summary>
+            <param name="TimeStamp"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ConvertToLocalTimeStamp(System.DateTime)">
+            <summary>
+            
+            </summary>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ExtractObj(System.String)">
+            <summary>
+            提取json字符串对象
+            </summary>
+            <param name="jsonObject">JSON字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ExtractObj(Newtonsoft.Json.Linq.JObject)">
+            <summary>
+            
+            </summary>
+            <param name="job"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ExtractArr(System.String)">
+            <summary>
+            提取json字符串数组(尽量不用此重载)
+            例如输入：["5","6","[\"3\",\"4\",\"[\\\"1\\\",\\\"2\\\"]\"]"]
+            例如输出：["5","6",["3","4",["1","2"]]]
+            </summary>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ExtractArr(Newtonsoft.Json.Linq.JArray)">
+            <summary>
+            提取json数组
+            例如输入：["5","6","[\"3\",\"4\",\"[\\\"1\\\",\\\"2\\\"]\"]"]
+            例如输出：["5","6",["3","4",["1","2"]]]
+            </summary>
+            <param name="jArr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ExtractAll(System.String)">
+            <summary>
+            提取json字符串（支持对象或数组）(尽量不用此重载)
+            例如输入：["5","6","[\"3\",\"4\",\"[\\\"1\\\",\\\"2\\\"]\"]","{\"1\":2,\"a\":\"ab\"}"]
+            例如输出：["5","6",["3","4",["1","2"]],{"1":2,"a":"ab"}]
+            </summary>
+            <param name="json"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.ExtractAll(Newtonsoft.Json.Linq.JToken)">
+            <summary>
+            提取json字符串（支持对象或数组）
+            例如输入：["5","6","[\"3\",\"4\",\"[\\\"1\\\",\\\"2\\\"]\"]","{\"1\":2,\"a\":\"ab\"}"]
+            例如输出：["5","6",["3","4",["1","2"]],{"1":2,"a":"ab"}]
+            </summary>
+            <param name="json"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.EAP.Infrastructure.JSONHelper.IsJson(System.String)">
+            <summary>
+            是否为json（开头是{或[）
+            </summary>
+        </member>
+        <member name="T:CI.EAP.Infrastructure.ResponseMessage`1">
+            <summary>
+            消息
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="P:CI.EAP.Infrastructure.ResponseMessage`1.data">
+            <summary>
+            数据
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,1415 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.ProjectManager</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController">
+            <summary>
+            报销统计
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.GetList(CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter)">
+            <summary>
+            查询报销统计列表
+            </summary>
+            <param name="model">查询参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticsByPayment(CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter)">
+            <summary>
+            按费用中心统计(月)
+            </summary>
+            <param name="model">查询参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticsByProject(CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter)">
+            <summary>
+            按项目统计(月)
+            </summary>
+            <param name="model">查询参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticsByUser(CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter)">
+            <summary>
+            按人员统计(月)
+            </summary>
+            <param name="model">查询参数</param>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter.Condition">
+            <summary>
+            搜索关键字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter.Type">
+            <summary>
+            统计类型(0:费用中心,1:项目,2:人员)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter.StartTime">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter.EndTime">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter.PageIndex">
+            <summary>
+            当前页码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.Controllers.ClaimStatisticsController.StatisticParameter.PageSize">
+            <summary>
+            每页记录数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.ExpenseClaimController">
+            <summary>
+            费用报销维护
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.ExpenseClaimController.GetAllPayments(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查询所有的报销记录
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="userId">用户ID</param>
+            <param name="date">日期(年月)</param>
+            <param name="pageIndex">当前页</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.ExpenseClaimController.GetAllDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查询所有的报销明细
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="userId">费用人ID</param>
+            <param name="receiptBy">报销人ID</param>
+            <param name="projectName">项目名称</param>
+            <param name="startDate">开始时间</param>
+            <param name="endDate">结束时间</param>
+            <param name="pageIndex">当前页</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.ExpenseClaimController.GetPaymentByManager(System.String,System.Int64,System.Int32,System.Int32)">
+            <summary>
+            报销审核主表数据
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="userId">用户ID</param>
+            <param name="pageIndex">当前页</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.ExpenseClaimController.SavePaymentDetails(CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT)">
+            <summary>
+            保存报销明细
+            </summary>
+            <param name="model">报销明细</param>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.PositionController">
+            <summary>
+            岗位数据维护
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.PositionController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取所有岗位列表
+            </summary>
+            <param name="condition">条件表达式</param>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.Condition">
+            <summary>
+            搜索关键字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.PageIndex">
+            <summary>
+            当前页码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.PageSize">
+            <summary>
+            每页记录数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.IsOnlyShowInCycle">
+            <summary>
+            是否只显示当前周期有人天的记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.ProjectId">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.ProjectTypeId">
+            <summary>
+            项目类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.ProjectPhase">
+            <summary>
+            项目阶段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.StartDate">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.SearchModel.EndDate">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.ProjectController">
+            <summary>
+            项目管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.ProjectController.GetLogByUser(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            获取用户的工资历史记录
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.ProjectController.AddUserInfo(CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO)">
+            <summary>
+            添加项目成员
+            </summary>
+            <param name="model">成员信息</param>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.ProjectController.UPDATEUSERSTATUS">
+            <summary>
+            更新项目成员状态请求参数实体类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.ProjectController.UPDATEUSERSTATUS.CID">
+            <summary>
+            主键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.ProjectController.UPDATEUSERSTATUS.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TaskManagerController">
+            <summary>
+            任务管理维护
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.TaskManagerController.ChangeSeq(CI.Server.Infrastructure.Helpers.SortParams)">
+            <summary>
+            更新拖拽节点
+            </summary>
+            <param name="sortParams">排序参数</param>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.UserProjectWorkController">
+            <summary>
+            项目人天服务
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKLOG">
+            <summary>
+            根据时间范围获取用户人天信息请求参数实体类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKLOG.UserID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKLOG.Dates">
+            <summary>
+            日期列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE">
+            <summary>
+            获取用户人天信息请求参数实体类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.UserID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.ProjectName">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.UserName">
+            <summary>
+            用户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.Status">
+            <summary>
+            项目状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.StartDate">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.EndDate">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.WorkType">
+            <summary>
+            工时类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.RecordType">
+            <summary>
+            记录类型
+            0:所有人
+            1:自己的
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.PageIndex">
+            <summary>
+            当前页码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETUSERPROJECTWORKPAGE.PageSize">
+            <summary>
+            当前每页记录数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.UserProjectWorkController.SEARCHPROJECT">
+            <summary>
+            搜索项目参数实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.SEARCHPROJECT.UserID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.SEARCHPROJECT.Condition">
+            <summary>
+            查询条件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.SEARCHPROJECT.PageIndex">
+            <summary>
+            当前页码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.SEARCHPROJECT.PageSize">
+            <summary>
+            每页记录数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GetSelfManageProject(CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK)">
+            <summary>
+            获取项目人员类型是管理类型的人天记录
+            </summary>
+            <param name="model">查询参数</param>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.CUSER_ID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.UserID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.ProjectName">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.UserName">
+            <summary>
+            用户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.Status">
+            <summary>
+            项目状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.StartDate">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.EndDate">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.WorkType">
+            <summary>
+            工时类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.PageIndex">
+            <summary>
+            当前页码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.GETSELFMANAGEPROJECTNOTCONFIMWORK.PageSize">
+            <summary>
+            当前每页记录数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.UserProjectWorkController.InvalidProjectUserWork(System.Collections.Generic.List{CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_WORK_LOG})">
+            <summary>
+            批量作废人天记录
+            </summary>
+            <param name="list">人天信息列表</param>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG">
+            <summary>
+            请求参数实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.UserID">
+            <summary>
+            登录用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.CUSER_ID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.CUSER_NAME">
+            <summary>
+            用户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.WorkLogType">
+            <summary>
+            人天类型列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.DeptId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.DeptName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.ProjectID">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.ProjectName">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.StartTime">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.EndTime">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.PageIndex">
+            <summary>
+            当前页码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG.PageSize">
+            <summary>
+            每页记录数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ProjectManager.UserProjectWorkController.ProjectUserManageWorkLog(CI.Server.Plugins.ProjectManager.UserProjectWorkController.PROJECTUSERWORKLOG)">
+            <summary>
+            查看管理的项目人天信息
+            </summary>
+            <param name="model">请求参数实体</param>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_BD_WORK_CALENDAR">
+            <summary>
+            工作日历
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_BD_WORK_CALENDAR.CCALENDAR_DAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_BD_WORK_CALENDAR.CIS_WORKING_DAY">
+            <summary>
+            类型
+            0:休息日
+            1:工作日
+            2:节假日
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_BD_WORK_CALENDAR.CWORK_TIME">
+            <summary>
+            工作时长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_BD_WORK_CALENDAR.CREMARK">
+            <summary>
+            工作中心
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_POSITION">
+            <summary>
+            岗位表实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_POSITION.CPOSITION_CODE">
+            <summary>
+            岗位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_POSITION.CPOSITION_NAME">
+            <summary>
+            岗位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_POSITION.CPOSITION_WAGE">
+            <summary>
+            岗位工资
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_POSITION.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT">
+            <summary>
+            项目表实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CPROJECT_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CTIME_START">
+            <summary>
+            项目开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CTIME_END">
+            <summary>
+            项目结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CMANAGER_USER_ID">
+            <summary>
+            负责人ID
+            来自 TBL_SYS_USER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CDIFFICULTLY">
+            <summary>
+            难度系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CPROJECT_TYPE_ID">
+            <summary>
+            项目类型ID
+            来自 TBL_CO_PROJECT_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CPROJECT_STATUS">
+            <summary>
+            项目状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CPROJECT_PHASE">
+            <summary>
+            项目阶段
+            来自 TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CSEQ">
+            <summary>
+            项目排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CPROJECT_TYPE_NAME">
+            <summary>
+            项目类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CMANAGER_USER_NAME">
+            <summary>
+            负责人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CPROJECT_PHASE_NAME">
+            <summary>
+            项目阶段名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CCOST_INFO">
+            <summary>
+            项目成本信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT.CUSER_INFO">
+            <summary>
+            用户信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO">
+            <summary>
+            项目成本信息表实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CPROJECT_ID">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CPROJECT_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CCONTRACT_AMOUNT">
+            <summary>
+            项目合同金额
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CACTUAL_TAX_INCLUSIVE_AMOUNT">
+            <summary>
+            项目实际金额（含税）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CGROSS_PROFIT">
+            <summary>
+            项目毛利润
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CUSER_DAY_COST">
+            <summary>
+            项目人天成本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CTRAVEL_COST">
+            <summary>
+            项目差旅成本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CBONUS_COST">
+            <summary>
+            项目奖金成本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.COTHER_COST">
+            <summary>
+            其他成本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CTOTAL_COST">
+            <summary>
+            项目总成本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_COST_INFO.CUSER_TARGET_DAY_COST">
+            <summary>
+            项目投入人天
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT">
+            <summary>
+            报销录入主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CYEAR_AND_MONTH">
+            <summary>
+            报销月份
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CTITLE">
+            <summary>
+            标题
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CUSER_ID">
+            <summary>
+            提交人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CTOTAL_COST">
+            <summary>
+            总金额
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CSTATUS">
+            <summary>
+            审核状态
+            创建中/已提交/已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CUSER_NAME">
+            <summary>
+            提交人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CAUDIT_BY">
+            <summary>
+            需审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CAUDITED_BY">
+            <summary>
+            已审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT.CDETAILS">
+            <summary>
+            报销明细列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_AUDITOR">
+            <summary>
+            报销审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_AUDITOR.CPAYMENT_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_AUDITOR.CAUDIT_BY">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_AUDITOR.CSTATUS">
+            <summary>
+            审核状态
+            0:创建中
+            10:已提交
+            20:已确认
+            30:已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_AUDITOR.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_AUDITOR.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_COST_TYPE">
+            <summary>
+            会计科目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_COST_TYPE.CCOST_TYPE_NO">
+            <summary>
+            科目代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_COST_TYPE.CCOST_TYPE_NAME">
+            <summary>
+            科目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_COST_TYPE.CCOST_TYPE_DESC">
+            <summary>
+            科目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_COST_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_COST_TYPE.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL">
+            <summary>
+            报销录入明细表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CPAYMENT_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CYEAR_AND_MONTH">
+            <summary>
+            报销月份
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CDATE">
+            <summary>
+            报销日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CAUDIT_DATE">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CUSER_ID">
+            <summary>
+            费用人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CPAYMENT_TYPE_NO">
+            <summary>
+            费用类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CPAYMENT_COST_TYPE_NO">
+            <summary>
+            成本类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CCOST">
+            <summary>
+            单项金额
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CSTATUS">
+            <summary>
+            审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CIS_HAVE_PAPER">
+            <summary>
+            是否有发票
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CPROJECT_ID">
+            <summary>
+            项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CCUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CDEPT_NAME">
+            <summary>
+            费用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CGROUP">
+            <summary>
+            分组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CDIGEST">
+            <summary>
+            摘要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CPAYMENT_BY">
+            <summary>
+            报销人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CTOTAL_COST">
+            <summary>
+            合计金额
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CFIELDS">
+            <summary>
+            费用项目列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CTYPE_NAME">
+            <summary>
+            费用类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CCOST_TYPE_NAME">
+            <summary>
+            成本类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CPROJECT_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CDISPLAY_NAME">
+            <summary>
+            费用人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CMANAGER_USER_ID">
+            <summary>
+            责任人ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CMANAGER_USER_NAME">
+            <summary>
+            责任人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_DETAIL.CPAYMENT_BY_NAME">
+            <summary>
+            报销人名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_TYPE">
+            <summary>
+            费用类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_TYPE.CTYPE_NO">
+            <summary>
+            费用类型代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_TYPE.CTYPE_NAME">
+            <summary>
+            费用类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_TYPE.CTYPE_DESC">
+            <summary>
+            费用类型描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_PAYMENT_TYPE.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK">
+            <summary>
+            项目成员关联表实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CPROJECT_ID">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CUSER_ID">
+            <summary>
+            项目成员ID
+            来自 TBL_CO_USER_INFO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CPROJECT_USER_TYPE_ID">
+            <summary>
+            项目成员类型ID
+            来自 TBL_CO_PROJECT_USER_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CSTATUS">
+            <summary>
+            项目成员状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CIS_MAIN">
+            <summary>
+            是否主项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CPROJECT_USER_TYPE_NAME">
+            <summary>
+            项目成员类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CUSER_CODE">
+            <summary>
+            成员编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_LINK.CUSER_NAME">
+            <summary>
+            成员名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_WORK_LOG.CSTATUS">
+            <summary>
+            审核状态
+            0:待确认
+            1:已确认
+            2:已驳回
+            3:已作废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_WORK_LOG.CWORK_TYPE">
+            <summary>
+            人天类型
+            0:正常上班
+            1:工作日加班
+            2:周末加班
+            3:节假日加班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_WORK_LOG.CUPDATE_TYPE">
+            <summary>
+            操作标记：0不变，1修改，2新增，3删除
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_PROJECT_USER_WORK_LOG.CMANAGER_USER_NAME">
+            <summary>
+            负责人名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_IMAGES">
+            <summary>
+            任务图片
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_IMAGES.CTASK_RECORD_ID">
+            <summary>
+            任务记录ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_IMAGES.CIMAGE_PATH">
+            <summary>
+            图片路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_IMAGES.CIMAGE_CONTENT">
+            <summary>
+            图片内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_IMAGES.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO">
+            <summary>
+            任务信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_NO">
+            <summary>
+            任务编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CPROJECT_ID">
+            <summary>
+            所属项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_TYPE_ID">
+            <summary>
+            任务类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_PHASE_ID">
+            <summary>
+            任务阶段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_STATE_ID">
+            <summary>
+            任务状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_CONTENT">
+            <summary>
+            任务内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CACTION_RECORD">
+            <summary>
+            执行记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CESTIMATED_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CUSER_ID">
+            <summary>
+            当前责任人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CSTART_TIME">
+            <summary>
+            当前开始时间
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CPHASE_ESTIMATED_TIME" -->
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CPARENT_ID">
+            <summary>
+            父级节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_PATH">
+            <summary>
+            节点路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CCREATEBY_NAME">
+            <summary>
+            创建人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CPROJECT_NAME">
+            <summary>
+            所属项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_TYPE_NAME">
+            <summary>
+            任务类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_PHASE_NAME">
+            <summary>
+            任务阶段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_STATE_NAME">
+            <summary>
+            任务状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CUSER_NAME">
+            <summary>
+            当前责任人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_INFO.CTASK_IMAGES">
+            <summary>
+            图片列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_PHASE">
+            <summary>
+            任务阶段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_PHASE.CTASK_PHASE_DESC">
+            <summary>
+            任务阶段描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_PHASE.CTASK_PHASE_NAME">
+            <summary>
+            任务阶段名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_PHASE.CTASK_PHASE_NO">
+            <summary>
+            任务阶段编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_PHASE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD">
+            <summary>
+            任务记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CTASK_ID">
+            <summary>
+            任务编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CTASK_PHASE_ID">
+            <summary>
+            任务阶段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CTASK_STATE_ID">
+            <summary>
+            任务状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CACTION_RECORD">
+            <summary>
+            执行记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CPHASE_ESTIMATED_TIME">
+            <summary>
+            当前阶段预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CUSER_NAME">
+            <summary>
+            当前责任人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CTASK_PHASE_NAME">
+            <summary>
+            任务阶段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CTASK_STATE_NAME">
+            <summary>
+            任务状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_RECORD.CTASK_IMAGES">
+            <summary>
+            图片列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_STATE">
+            <summary>
+            任务状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_STATE.CTASK_STATE_DESC">
+            <summary>
+            任务状态描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_STATE.CTASK_STATE_NAME">
+            <summary>
+            任务状态名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_STATE.CTASK_STATE_NO">
+            <summary>
+            任务状态编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_STATE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_TYPE">
+            <summary>
+            任务类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_TYPE.CTASK_TYPE_DESC">
+            <summary>
+            任务类别描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_TYPE.CTASK_TYPE_NAME">
+            <summary>
+            任务类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_TYPE.CTASK_TYPE_NO">
+            <summary>
+            任务类别编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_TASK_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO">
+            <summary>
+            人员信息表实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CUSER_ID">
+            <summary>
+            用户ID，来自TBL_SYS_USER表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CUSER_TYPE_ID">
+            <summary>
+            用户类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CWAGE">
+            <summary>
+            当前工资
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CPOST_WAGE">
+            <summary>
+            岗位工资
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CPOSITION_ID">
+            <summary>
+            岗位，来自TBL_CO_POSITION
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CUSER_NAME">
+            <summary>
+            用户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CDISPLAY_NAME">
+            <summary>
+            用户显示名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CEMAIL">
+            <summary>
+            用户邮件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CMOBILEPHONE">
+            <summary>
+            手机号码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CGENDER">
+            <summary>
+            性别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CTYPE_CODE">
+            <summary>
+            用户类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CTYPE_NAME">
+            <summary>
+            用户类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CTYPE_DESC">
+            <summary>
+            用户类型备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CPOSITION_CODE">
+            <summary>
+            用户岗位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO.CPOSITION_NAME">
+            <summary>
+            用户岗位名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG">
+            <summary>
+            工资历史记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CUSER_ID">
+            <summary>
+            用户ID，来自TBL_SYS_USER表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CUSER_TYPE_ID">
+            <summary>
+            用户类型ID,来自TBL_CO_USER_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CWAGE">
+            <summary>
+            当前工资
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CPOST_WAGE">
+            <summary>
+            岗位工资
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CPOSITION_ID">
+            <summary>
+            岗位，来自TBL_CO_POSITION
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CDATE">
+            <summary>
+            变更时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CUSER_TYPE_NAME">
+            <summary>
+            用户类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ProjectManager.TBL_CO_USER_INFO_LOG.CPOSITION_NAME">
+            <summary>
+            用户岗位名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ProjectManager.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

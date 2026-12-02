@@ -1,0 +1,321 @@
+﻿<Plugin:PagePlugin
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:controls="http://schemas.CIMOM.com/controls"
+     xmlns:metro="http://schemas.CIMOM.com/controls"
+    xmlns:Plugin="http://schemas.CIMOM.com/plugin"
+    xmlns:local="clr-namespace:CI.Client.Plugins.UD.JY.FP.Package.OffPackage"
+    x:Class="CI.Client.Plugins.UD.JY.FP.Package.OffPackage.InventoryPackLot"  
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+	xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/charts"
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid" 
+    xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm" 
+    dx:ThemeManager.ThemeName="Office2016White"
+    mc:Ignorable="d" 
+	Title="扫描Lot打印内箱外箱标签"   >
+    <Plugin:PagePlugin.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/Strings.zh-cn.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/CI.Controls;component/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="{x:Type dxg:GridColumnHeader}">
+                <!--表头风格-->
+                <Setter Property="Height" Value="30"/>
+                <Setter Property="Background" Value="#FFF7F7F7"/>
+                <Setter Property="BorderBrush" Value="lightgray"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+            <Style TargetType="{x:Type dxg:GridColumn}">
+                <!--表头及行文字居中风格-->
+                <!--列头居中-->
+                <Setter Property="HorizontalHeaderContentAlignment" Value="Center" />
+                <!--列值居中-->
+                <Setter Property="EditSettings">
+                    <Setter.Value>
+                        <dxe:TextEditSettings HorizontalContentAlignment="Center" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Plugin:PagePlugin.Resources>
+    <!--ContentStart-->
+    <Grid Name="LayoutRoot"
+		Margin="3"     >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="45" />
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="330"/>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{Binding BackgroundColor}" Margin="5 5 5 0" BorderBrush="{Binding BackgroundColor}" BorderThickness="2 2 2 0"    >
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="MouseDown">
+                    <i:InvokeCommandAction Command="{Binding ClickCommand}" CommandParameter="MOUSEDOWN"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            <Grid Margin="5" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel   Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" VerticalAlignment="Center" HorizontalAlignment="Left" >
+                    <TextBlock Text="离线标签打印"   Foreground="White"    FontSize="18"   ></TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Grid.Column="3"   >
+                    <controls:IconButton BorderThickness="0" 
+						        Content="{DynamicResource CN_GL_REFRESH}"  Foreground="White"   Command="{Binding RefreshCommand}"       
+						        ImageSource="/CI.Controls;component/Images/ToolBar/Refresh_32x32.png"   VerticalAlignment="Center" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"  Margin="5 0 5 5"  Background="Transparent" BorderBrush="{Binding BackgroundColor}" BorderThickness="2 0 2 2"   >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"></ColumnDefinition>
+                    <ColumnDefinition Width="300"></ColumnDefinition>
+                    <ColumnDefinition Width="100"></ColumnDefinition>
+                    <ColumnDefinition Width="300"></ColumnDefinition>
+                    <ColumnDefinition Width="200"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+                <!--<StackPanel  Grid.Column="0" Orientation="Horizontal" Width="110"  Margin="10 0 10 0"     >
+                    <Label Content="本厂型号:"    FontSize="20"  VerticalAlignment="Center" HorizontalAlignment="Center"></Label> 
+                </StackPanel>
+                <StackPanel  Grid.Column="1"  VerticalAlignment="Center" Background="Aquamarine" HorizontalAlignment="Stretch"   Margin="0 5 0 5"  >
+                    <TextBox Name="txt_barcode" FontSize="25" Height="45" FontWeight="Light" Style="{DynamicResource SearchMetroTextBox}" IsReadOnly="True" BorderBrush="Gray" HorizontalAlignment="Stretch" 
+                                 Text="{Binding SCAN_TXT,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" controls:TextBoxHelper.ButtonCommand="{Binding Path=DataContext.SelItemCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"/>
+                </StackPanel>-->
+
+                <StackPanel  Grid.Column="0" Orientation="Horizontal" Width="110"  Margin="10 0 10 0"     >
+                    <Label Content="工单编号:"    FontSize="14"  VerticalAlignment="Center" HorizontalAlignment="Center"></Label>
+                </StackPanel>
+
+
+
+                <StackPanel  Grid.Column="2" Orientation="Horizontal" Width="110"  Margin="10 0 10 0"  >
+
+                    <Label Content="选择型号:"    FontSize="14"  VerticalAlignment="Center" HorizontalAlignment="Center"></Label>
+
+                </StackPanel>
+
+
+                <StackPanel  Grid.Column="1"  VerticalAlignment="Center" Background="Aquamarine" HorizontalAlignment="Stretch"   Margin="0 5 0 5"  >
+                    <TextBox FontSize="14"  controls:TextBoxHelper.Watermark="请扫描工单号"     Height="32" FontWeight="Light" Name="txt_barcode"   Text="{Binding SCAN_TXT,Mode=OneWayToSource}" BorderBrush="Gray" HorizontalAlignment="Stretch" Margin="0,0,-0.2,0" >
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding CommandEnterDown}" 
+                                CommandParameter="ENTER"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </StackPanel>
+
+                <StackPanel  Grid.Column="3" VerticalAlignment="Center"  HorizontalAlignment="Stretch"   Margin="0 5 0 5" >
+                    <TextBox  Width="220" FontWeight="Light" Name="CITEM_NO"
+                            controls:TextBoxHelper.Watermark="" 
+                             Style="{DynamicResource SearchMetroTextBox}" Text="{Binding Path=DataContext.CUSTNAME_PO, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                             VerticalAlignment="Center" HorizontalAlignment="Left"   IsReadOnly="True"  
+ controls:TextBoxHelper.ButtonCommand="{Binding Path=DataContext.SelCustomerCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"/>
+                </StackPanel>
+
+                <StackPanel  Grid.Column="4"  Width="580" Orientation="Horizontal" VerticalAlignment="Center" Margin="20 0 20 0"    >
+                    <Button Margin="40,0,0,0" Content="打印标签"  Style="{StaticResource KeyButtonStyle}" 
+                           Name="btnPrintPackage" Command="{Binding PrintPackageCommand}"></Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <GroupBox Margin="5,0.2,5.6,109.6" Header="产品信息" FontSize="12" Grid.Row="2" Grid.RowSpan="2"  >
+            <Grid DataContext="{Binding PackageInfo}" Margin="0,0,0,10.6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="40*" MaxWidth="200"></ColumnDefinition>
+                    <ColumnDefinition Width="240" MaxWidth="400"></ColumnDefinition>
+                    <ColumnDefinition Width="48*" MaxWidth="200"></ColumnDefinition>
+                    <ColumnDefinition Width="120*" MaxWidth="400"></ColumnDefinition>
+                    <ColumnDefinition Width="55*" MaxWidth="200"></ColumnDefinition>
+                    <ColumnDefinition Width="120*" MaxWidth="400"></ColumnDefinition>
+                    <ColumnDefinition Width="0*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Row="0"  Grid.Column="1"  VerticalAlignment="Stretch" HorizontalAlignment="Left" Orientation="Horizontal"  >
+
+
+                    <Label Margin="0 0 0 0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="15" Foreground="Gray" FontWeight="Bold" Content="{Binding CITEM_NAME_VERSION}"/>
+                    <Label Margin="0 0 0 0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="15" Foreground="Gray" FontWeight="Bold" Content="{Binding CCUSTOMER_MATERIEL_NO}"/>
+
+                </StackPanel>
+                <Label Grid.Row="2" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="周期：" Foreground="{Binding Path=DataContext.CycleColor, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Grid.Row="2" Name="txtCycle" Grid.Column="5" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CCYCLE}"  VerticalAlignment="Center" FontSize="12"/>
+
+                <Label Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="15" Content=" 在线数量：" Foreground="{Binding Path=DataContext.SumQtyColor, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0.4,12.4"/>
+                <TextBox Grid.Row="1" Name="txtAllSumQty" IsEnabled="False"  Grid.Column="1" Margin="0 0 20 0" HorizontalAlignment="Stretch"    VerticalAlignment="Center" FontSize="12" />
+
+                <Label Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="15" Content=" 已打印数量：" Foreground="{Binding Path=DataContext.SumQtyColor, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0.4,12.4"/>
+                <TextBox Grid.Row="1" Name="txtPrintSumQty" IsEnabled="False"  Grid.Column="3" Margin="0 0 20 0" HorizontalAlignment="Stretch"    VerticalAlignment="Center" FontSize="12" />
+
+
+                <Label Grid.Row="1" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="15" Content=" 本次打印数量：" Foreground="{Binding Path=DataContext.SumQtyColor, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0.4,12.4"/>
+                <TextBox Grid.Row="1" Name="txtSumQty"   Grid.Column="5" Margin="0 0 20 0" HorizontalAlignment="Stretch"    VerticalAlignment="Center" FontSize="12" />
+
+                <Label Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="单包数量：" Foreground="{Binding Path=DataContext.QtyColor, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                <StackPanel Orientation="Horizontal" Grid.Row="2"  Grid.Column="1" Margin="0 0 20 0">
+                    <TextBox  Name="txtSetYQty"  HorizontalAlignment="Stretch" Text="{Binding CSET_Y_QTY}"  Width="220" VerticalAlignment="Center" FontSize="12" Margin="0,10,0,10.4"/>
+                </StackPanel>
+                <Label Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="每箱标准数：" Foreground="{Binding Path=DataContext.BoxColor, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"  />
+                <TextBox Grid.Row="2" Name="txtBoxQty"  Grid.Column="3" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CBOX_QTY}"   VerticalAlignment="Center" FontSize="12"/>
+                <Label Grid.Row="3" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="内箱-打印机："/>
+                <ComboBox Grid.Row="3" Grid.Column="3" Margin="0 0 20 0" 
+                          HorizontalAlignment="Left" VerticalAlignment="Center" Width="220"
+                          Style="{StaticResource MetroComboBox}"
+                          SelectedValue="{Binding Path=DataContext.PRINT_NAME, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                           DisplayMemberPath="CDIC_NAME" SelectedValuePath="CDIC_CODE"  SelectedIndex="0"
+                          ItemsSource="{Binding Path=DataContext.Printers, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" >
+                </ComboBox>
+                <StackPanel Orientation="Horizontal" Grid.Row="4"  Grid.Column="1" Margin="0 0 20 0"/>
+                <Label Grid.Row="0" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="客户批次号：" Foreground="{Binding Path=DataContext.CycleColor, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Grid.Row="0" Name="txtBatch_Number"  Grid.Column="5" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CustomerBatch}"  VerticalAlignment="Center" FontSize="12"/>
+                <Label Grid.Row="3" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="外箱-打印机："/>
+                <ComboBox Grid.Row="3" Grid.Column="5" Margin="0 0 20 0"
+                          HorizontalAlignment="Left" VerticalAlignment="Center" Width="220"
+                          Style="{StaticResource MetroComboBox}"
+                          SelectedValue="{Binding Path=DataContext.PRINT_NAME_W, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                           DisplayMemberPath="CDIC_NAME" SelectedValuePath="CDIC_CODE"  SelectedIndex="0"
+                          ItemsSource="{Binding Path=DataContext.Printers, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" >
+                </ComboBox>
+                <Label Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="是否套打："/>
+
+                <ComboBox Grid.Row="3" x:Name="PrintType" Grid.Column="1" Margin="0 0 20 0" 
+                          HorizontalAlignment="Left" VerticalAlignment="Center" Width="220"
+                          Style="{StaticResource MetroComboBox}"
+                          SelectedValue="{Binding Path=DataContext.PRINTNAME, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                           DisplayMemberPath="CUSTOMER_ABBR" SelectedValuePath="CUSTOMER_CODE"  SelectedIndex="0"
+                          ItemsSource="{Binding Path=DataContext.PrintSelect, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" >
+                </ComboBox>
+
+                <Label Grid.Row="5" Grid.Column="0"  HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="生产日期："/>
+                
+                <controls:DateTimePicker Grid.Row="5" Grid.Column="1"  Name="CPRODUCTION_DATE"  HorizontalAlignment="Left" Margin="0 0 20 0" Width="200" SelectedDate="{Binding CDATE,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" controls:TextBoxHelper.Watermark=" "  SelectedDateFormat="Long" Culture="zh-CN"   Height="35" VerticalAlignment="Center" />
+
+                <Label Grid.Row="5" Grid.Column="2"  HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15"
+       Content="出货日期："/>
+                <controls:DateTimePicker Grid.Row="5" Grid.Column="3"  Name="CPS_DATETIME"  HorizontalAlignment="Left" Margin="0 0 20 0" Width="200" SelectedDate="{Binding CPS_DATETIME,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" controls:TextBoxHelper.Watermark=" "  SelectedDateFormat="Long" Culture="zh-CN"   Height="35" VerticalAlignment="Center" />
+                
+                
+                
+                <!--<Label Grid.Row="0" Grid.Column="3" Margin="0 0 35 0"  HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="X-OUT"/>-->
+
+                <CheckBox Grid.Row="0" Grid.Column="3"  x:Name="chkState1"  Margin="60 0 0 0" 
+                                            HorizontalAlignment="Right"  Visibility="Hidden"
+      
+                                            >
+                </CheckBox>
+
+
+
+                <Label Grid.Row="0" Grid.Column="2"   HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="客户料号："/>
+                <TextBox Grid.Row="0" Name="CCUSTOMER_MATERIAL" IsEnabled="False"  Grid.Column="3"  Margin="0,10,0,10.4" HorizontalAlignment="Left" Text="{Binding Path=DataContext.Customer_Desc, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                         VerticalAlignment="Center" FontSize="12" Width="205"/>
+
+                <Label Grid.Row="0" Grid.Column="0"  HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="客户型号："/>
+                <TextBox Grid.Row="0"  Grid.Column="1" Name="CUSTOMER_TYPE" IsEnabled="False"   Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding Path=DataContext.Customer_Part, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                         VerticalAlignment="Center" FontSize="12" TextChanged="CUSTOMER_TYPE_TextChanged" />
+
+
+                <Label Grid.Row="5" Grid.Column="0" Name="lab_address" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed" FontSize="15" Content="发货地："/>
+                <ComboBox Grid.Row="5" Grid.Column="1" Margin="0 0 20 0" Visibility="Collapsed" Name="cbx_address"
+                          HorizontalAlignment="Left" VerticalAlignment="Center" Width="220"
+                          Style="{StaticResource MetroComboBox}"
+                          SelectedValue="{Binding Path=DataContext.ADDRESS, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                           DisplayMemberPath="CDIC_NAME" SelectedValuePath="CDIC_CODE"  SelectedIndex="0"
+                          ItemsSource="{Binding Path=DataContext.AddressList, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" >
+                </ComboBox>
+                <Label Grid.Row="5" Grid.Column="0" Name="lab_so" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="销售订单："/>
+                <TextBox Grid.Row="5"  Grid.Column="1" Name="txt_so" Visibility="Collapsed" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CSO}"  VerticalAlignment="Center" FontSize="12"/>
+                <Label Grid.Row="5" Grid.Column="0" Name="lab_lot" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="生产批次号："/>
+                <TextBox Grid.Row="5"  Grid.Column="1" Name="txt_lot" Visibility="Collapsed" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CPRODUCTION_LOT}"  VerticalAlignment="Center" FontSize="12"/>
+                <Label Grid.Row="5" Grid.Column="0" Name="lab_remark" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="备注："/>
+                <TextBox Grid.Row="5"  Grid.Column="1" Name="txt_remark" Visibility="Collapsed" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CREMARK}"   VerticalAlignment="Center" FontSize="15"/>
+
+                <Label Grid.Row="5" Grid.Column="2" Name="lab_cust_order" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="客户订单："/>
+                <TextBox Grid.Row="5"  Grid.Column="3" Name="txt_cust_order" Visibility="Collapsed" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CUST_ORDER}"  VerticalAlignment="Center" FontSize="12"/>
+
+                <Label Grid.Row="5" Grid.Column="4" Name="lab_cust_cust_no" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="客户代号："/>
+                <TextBox Grid.Row="5"  Grid.Column="5" Name="txt_cust_cust_no" Visibility="Collapsed" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CCUST_CUST_NO}"  VerticalAlignment="Center" FontSize="12"/>
+                <!--<Label Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="油墨颜色："/>
+                <TextBox Grid.Row="2"  Grid.Column="1" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CYM_COLOUR}"   VerticalAlignment="Center" FontSize="12"/>
+                <Label Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="批号(Lot No)："/>
+                <TextBox Grid.Row="2"  Grid.Column="3" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CPRODUCTION_LOT}"   VerticalAlignment="Center" FontSize="12"/>
+                <Label Grid.Row="2" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="叉位："/>
+                <TextBox Grid.Row="2"  Grid.Column="5" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CFAIL_QTY}"   VerticalAlignment="Center" FontSize="12"/>
+                
+                <Label Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="备注(SPEC)："/>
+                <TextBox Grid.Row="3"  Grid.Column="1" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CREMARK}"   VerticalAlignment="Center" FontSize="12"/>
+                
+                <Label Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="单SET的PCS数："/>
+                <TextBox Grid.Row="4"  Grid.Column="1" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CSET_Y_QTY}"  VerticalAlignment="Center" FontSize="12"/>
+                <Label Grid.Row="4" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="最小包装数量："/>
+                <TextBox Grid.Row="4"  Grid.Column="3" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CQTY}"  VerticalAlignment="Center" FontSize="12"/>                
+                <Label Grid.Row="4" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Content="打印标签数："/>
+                <TextBox Grid.Row="4"  Grid.Column="5" Margin="0 0 20 0" HorizontalAlignment="Stretch" Text="{Binding CPRINT_QTY}"  VerticalAlignment="Center" FontSize="12"/>-->
+
+            </Grid>
+        </GroupBox>
+        <Grid Grid.Row="2" Name="grid"  Margin="0,261.2,0.4,-0.4" Grid.RowSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <!--属性信息-->
+            <Grid Grid.Column="0"  Margin="5 5 5 5">
+                <dxg:GridControl   x:Name="AttrGrid"     ItemsSource="{Binding AttrDatas}"   
+                              SelectionMode="Row" >
+                    <dxg:GridControl.Columns>
+                        <dxg:GridColumn x:Name="CBATCH_NUMBER"   HorizontalHeaderContentAlignment="Center"    FieldName="CBATCH_NUMBER" ReadOnly="True"  
+                                    Header="批次号"   Width="100" FixedWidth="True" />
+                        <dxg:GridColumn x:Name="CBARCODE"   HorizontalHeaderContentAlignment="Center"    FieldName="CBARCODE" ReadOnly="True"  
+                                    Header="包装条码"   Width="auto" FixedWidth="False" />
+                        <!--<dxg:GridColumn x:Name="CQTY"   HorizontalHeaderContentAlignment="Center"    FieldName="CQTY" ReadOnly="True"  
+                                    Header="包装数量"   Width="110" FixedWidth="True" />-->
+                        <dxg:GridColumn x:Name="CQTY"   HorizontalHeaderContentAlignment="Center"    FieldName="CQTY" ReadOnly="True"  
+                                    Header="数量"   Width="110" FixedWidth="True" />
+                        <dxg:GridColumn x:Name="CLEVEL"   HorizontalHeaderContentAlignment="Center"    FieldName="CLEVEL" ReadOnly="True"  
+                                    Header="类型"   Width="110" FixedWidth="True" />
+                    </dxg:GridControl.Columns>
+                    <dxg:GridControl.View>
+                        <dxg:TableView x:Name="view" AutoWidth="True"   ShowGroupPanel="false"  AllowEditing="False" AllowGrouping="False" AllowColumnFiltering="False" AllowPerPixelScrolling="False" AllowScrollHeaders="False" ShowAutoFilterRow="False" 
+                                      AllowFixedColumnMenu="False" UseEvenRowBackground="True"  />
+                    </dxg:GridControl.View>
+                </dxg:GridControl>
+            </Grid>
+            <!--扫描信息-->
+            <Grid Grid.Column="1" Margin="5 5 5 5">
+                <dxg:GridControl   x:Name="LogGrid"     ItemsSource="{Binding ScanDatas}" >
+                    <dxg:GridControl.Columns>
+                        <dxg:GridColumn x:Name="CSCAN_TIME"   HorizontalHeaderContentAlignment="Center"    FieldName="CSCAN_TIME" ReadOnly="True"  
+                                    Header="扫描时间"   Width="140" FixedWidth="True" />
+                        <dxg:GridColumn x:Name="CSCAN_INFO"   HorizontalHeaderContentAlignment="Center"    FieldName="CSCAN_INFO" ReadOnly="True"  
+                                    Header="扫描信息"   Width="auto" FixedWidth="False" />
+                    </dxg:GridControl.Columns>
+                    <dxg:GridControl.View>
+                        <dxg:TableView x:Name="Logview" AutoWidth="True"   ShowGroupPanel="false"  AllowEditing="False" AllowGrouping="False" AllowColumnFiltering="False" AllowPerPixelScrolling="False" AllowScrollHeaders="False" ShowAutoFilterRow="False" 
+                                      AllowFixedColumnMenu="False" UseEvenRowBackground="True"/>
+                    </dxg:GridControl.View>
+                </dxg:GridControl>
+            </Grid>
+        </Grid>
+    </Grid>
+    <!--ContentEnd-->
+</Plugin:PagePlugin>

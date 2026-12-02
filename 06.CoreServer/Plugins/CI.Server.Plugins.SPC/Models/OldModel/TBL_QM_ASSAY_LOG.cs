@@ -1,0 +1,34 @@
+﻿using CI.Server.Infrastructure;
+using SqlSugar;
+
+namespace CI.Server.Plugins.SPC
+{
+    [SugarTable("TBL_QM_ASSAY_LOG")]
+    public class TBL_QM_ASSAY_LOG : ModelBase
+    {
+        public string CTASK_NO { get; set; }
+        public int? CTASK_TYPE { get; set; }
+        public string CTASK_TAG { get; set; }
+        public long? CWC_ID { get; set; }
+        public long? CMEDICINE_TANK_ID { get; set; }
+        public DateTime? CTASK_STAND_TIME_S { get; set; }
+        public DateTime? CTASK_STAND_TIME_E { get; set; }
+        public string CBASE_TASK_NO { get; set; }
+        public int? CTASK_STATUS { get; set; }
+        public string CSAMPLE_USER { get; set; }
+        public DateTime? CSAMPLE_TIME { get; set; }
+        public string CASSAY_USER { get; set; }
+        public DateTime? CASSAY_TIME { get; set; }
+        public string CSHIFT { get; set; }
+        public int? CASSAY_STATUS { get; set; }
+        public int? CASSAY_RESULT { get; set; }
+        public int? CCHECK_STATUS { get; set; }
+        public string CCHECK_REMARK { get; set; }
+        public string CCHECK_USER { get; set; }
+        public DateTime? CCHECK_TIME { get; set; }
+        public string CREMARK { get; set; }
+        public long? CTEMPLATE_ID { get; set; }
+        public string CSAMPLE_BARCODE { get; set; }
+        public string CSAMPLE_REMARK { get; set; }
+    }
+}

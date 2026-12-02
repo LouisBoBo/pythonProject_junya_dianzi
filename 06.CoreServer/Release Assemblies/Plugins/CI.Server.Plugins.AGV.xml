@@ -1,0 +1,991 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.AGV</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.AGV.AgvCallbackServiceController">
+            <summary>
+            AGV回写服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvCallbackServiceController.agvCallback(CI.Server.Plugins.AGV.HikModel)">
+            <summary>
+            由AGV告知当前任务的执行状态（开始、暂停、结束）
+            </summary>
+            <param name="hikModel"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.AgvTaskController">
+            <summary>
+            AGV服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAllData(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            查询列表接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAppLog(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            APP历史记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAGVTaskStates(System.String)">
+            <summary>
+            AGV记录更新
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAGVTaskList(CI.Server.Plugins.AGV.CancleModel)">
+            <summary>
+            获取AGV任务下拉列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAGVStatus(System.String)">
+            <summary>
+            获取AGV状态
+            </summary>
+            <param name="robotCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.AddAGVTask_Empty(CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK)">
+            <summary>
+            空盘运转保存
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.AddAGVTask(CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK)">
+            <summary>
+            保存AGV呼叫转运任务,同时请求RCS接口 把MES系统的AGV运转任务 推送过去 MES->RCS
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.UpdateLocationState(System.String,System.String,System.String)">
+            <summary>
+            修改储位状态
+            </summary>
+            <param name="code"></param>
+            <param name="state"></param>
+            <param name="userno"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.Update_STATE(CI.Server.Plugins.AGV.StateModel1)">
+            <summary>
+            更新AGV储位状态
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAGVTask_Cancle">
+            <summary>
+            获取AGV可以取消任务下拉列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAGVTaskByCID_Cancle(System.Int64)">
+            <summary>
+            2）根据选中的任务CID，获取AGV可以取消的详情
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAGVTaskCancleList">
+            <summary>
+            AGV取消任务列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.UpdateAGVTaskRscBack_Cancle(CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK)">
+            <summary>
+            取消AGV任务
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAgvList">
+            <summary>
+            获取所有AGV信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.Suspend(CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK)">
+            <summary>
+            AGV暂停/继续
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.RemoveAgvTask(CI.Server.Plugins.AGV.CancelTaskModel)">
+            <summary>
+            撤销AGV任务
+            POST
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.GetAGVTask_States_Server">
+            <summary>
+            更新AGV任务状态
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.ContinueAgvTask(CI.Server.Plugins.AGV.ContinueTaskModel)">
+            <summary>
+            
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.AgvTaskController.AddTransport(CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK)">
+            <summary>
+            二期AGV搬运
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.CommonController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.CommonController.GetAllProcessDatas(System.String)">
+            <summary>
+            获取所有工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.CommonController.GetDictionaryDatas(System.String)">
+            <summary>
+            获取数据字典
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.CommonController.GetUserInfo(System.String)">
+            <summary>
+            获取用户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.CommonController.GetMOInfo(System.String)">
+            <summary>
+            根据工单号获取基本信息
+            </summary>
+            <param name="cwo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.CommonController.GetAllWc(System.String)">
+            <summary>
+            获取所有工作中心
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.WorkLocationController">
+            <summary>
+            储位管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询列表接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.AddData(CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION)">
+            <summary>
+            新增
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.UpdateData(CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION)">
+            <summary>
+            更新
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.InitAGVWCList">
+            <summary>
+            获取站位工序下拉列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.ScanAGVLocation(System.String)">
+            <summary>
+            扫描工站获取工站信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.CheckAGVProcess(System.Int64)">
+            <summary>
+            扫描工站获取工站信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.GetAGVContainer(System.String)">
+            <summary>
+            判断载具是否可以使用
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkLocationController.GetStatus">
+            <summary>
+            获取储位状态
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.WorkshopController">
+            <summary>
+            暂存区管理服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询列表接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.AddData(CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT)">
+            <summary>
+            新增
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.UpdateData(CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT)">
+            <summary>
+            更新
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.UpdateStatus(CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT)">
+            <summary>
+            更新状态
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.GetEndDeposit(System.Int64)">
+            <summary>
+            查询终点暂存区
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.AddEndDeposit(System.Collections.Generic.List{CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT_END})">
+            <summary>
+            新增终点暂存区
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.DeleteEndDeposit(System.Collections.Generic.List{CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT_END})">
+            <summary>
+            删除终点暂存区
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.GetEndDepositList(System.String)">
+            <summary>
+            通过站位条码获取目标暂存区
+            </summary>
+            <param name="locationcode">站位条码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.GetLocationList(System.String)">
+            <summary>
+            通过暂存区获取站位
+            </summary>
+            <param name="depositCode">暂存区编码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.WorkshopController.GetOneDepositDetail(System.String)">
+            <summary>
+            获取一个暂存区的详情
+            </summary>
+            <param name="depositCode"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto">
+            <summary>
+            载位查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto.CLOCATION_ID">
+            <summary>
+            载位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto.CLOCATION_CODE">
+            <summary>
+            载位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto.CMO_ID">
+            <summary>
+            lotId
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto.CMO_LOT">
+            <summary>
+            lot卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto.CORDER_NO">
+            <summary>
+            订单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto.CPLAN_QTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopLocationWithCarrierStatusDto.CITEM_NO">
+            <summary>
+            产品编号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.Dto.WorkshopDepositWithCarrierStatusDto">
+            <summary>
+            暂存区查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopDepositWithCarrierStatusDto.CDEPOSIT_ID">
+            <summary>
+            暂存区ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopDepositWithCarrierStatusDto.CDEPOSIT_CODE">
+            <summary>
+            暂存区编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopDepositWithCarrierStatusDto.CDEPOSIT_NAME">
+            <summary>
+            暂存区名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.Dto.WorkshopDepositWithCarrierStatusDto.LocationList">
+            <summary>
+            载位列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.ModelsBorrow.TBL_BD_CARRIER_STATUS">
+            <summary>
+            载具状态1:1载具
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_BD_CARRIER_STATUS.CCARRIER_LOAD_STATUS">
+            <summary>
+            FULL 满载 ,EMPTY 空载,OPERATING 工作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_BD_CARRIER_STATUS.CMO_ID">
+            <summary>
+            tbl_mo
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_BD_CARRIER_STATUS.CORDER_NO">
+            <summary>
+            工单编号 冗余
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_BD_CARRIER_STATUS.CAGV_ID">
+            <summary>
+            AGV
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_BD_CARRIER_STATUS.CMCS_SITE_ID">
+            <summary>
+            点位
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE">
+            <summary>
+            载位管理，初期从MCS那边同步过来
+            后面就由activity那边来刷新
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE.CMCS_AGV_MARK">
+            <summary>
+            载位_agv_标识，地码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE.CCARRIER_MODEL_CODE">
+            <summary>
+            载具型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE.CTYPE">
+            <summary>
+            10暂存位（立库，一种暂存区的表现形式），12投料位，14收料位，98未定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE.CBELONG_TO_ID">
+            <summary>
+            所属，可以是暂存区，可以是工作单元，结合TYPE判定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE.CHIK_MAP_CODE">
+            <summary>
+            海康地图编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE.CHIK_SITE_TYPE">
+            <summary>
+            海康点位类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ModelsBorrow.TBL_SYN_MCS_SITE.CBELONG_TO_REMARK">
+            <summary>
+            所属，载位标记
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancelTaskModel.reqCode">
+            <summary>
+            请求编号，每个请求都要一个唯一编号， 同一个请求重复提交， 使用同一编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancelTaskModel.reqTime">
+            <summary>
+            请求时间戳，格式: “yyyy-MM-dd HH:mm:ss”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancelTaskModel.clientCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancelTaskModel.tokenCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancelTaskModel.forceCancel">
+            <summary>
+            取消类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancelTaskModel.matterArea">
+            <summary>
+            回库区域编号  ，forceCancel=1s时有意义，如果为空，采用货架配置的库区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancelTaskModel.taskCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancleModel.reqCode">
+            <summary>
+            请求编号，每个请求都要一个唯一编号， 同一个请求重复提交， 使用同一编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancleModel.reqTime">
+            <summary>
+            请求时间戳，格式: “yyyy-MM-dd HH:mm:ss”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancleModel.clientCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancleModel.tokenCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancleModel.taskCodes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.CancleModel.robots">
+            <summary>
+            AGV编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.reqCode">
+            <summary>
+            请求编号，每个请求都要一个唯一编号， 同一个请求重复提交， 使用同一编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.reqTime">
+            <summary>
+            请求时间戳，格式: “yyyy-MM-dd HH:mm:ss”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.clientCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.tokenCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.taskSeq">
+            <summary>
+            下一个子任务的序列
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.nextPositionCode">
+            <summary>
+            下一个位置信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.taskCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.podCode">
+            <summary>
+            货架编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.ContinueTaskModel.wbCode">
+            <summary>
+            工作位，与 RCS-2000 端配置的位置名称一致
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.reqCode">
+            <summary>
+            请求编号，每个请求都要一个唯一编号， 同一个请求重复提交， 使用同一编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.reqTime">
+            <summary>
+            请求时间戳，格式: “yyyy-MM-dd HH:mm:ss”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.interfaceName">
+            <summary>
+            gvCallback  TCP 协议必传，REST 协议不用传，传了也不影响
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.cooX">
+            <summary>
+            地码 X 坐标(mm)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.cooY">
+            <summary>
+            地码 Y 坐标(mm)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.currentPositionCode">
+            <summary>
+            当前位置编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.data">
+            <summary>
+            自定义字段，不超过 2000 个字符
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.mapCode">
+            <summary>
+            地图编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.mapDataCode">
+            <summary>
+            地码编号，唯一标识
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.method">
+            <summary>
+            方法名, 可使用任务类型做为方法名
+            由 RCS-2000 任务模板配置后并告知 上层系统
+            start : 任务开始
+            outbin : 走出储位
+            end : 任务结束
+            /// </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.podCode">
+            <summary>
+            货架编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.podDir">
+            <summary>
+            “180”,”0”,”90”,”-90” 分别对应地图的”左”,”右”,”上”,”下”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.robotCode">
+            <summary>
+            AGV 编号（同 agvCode ）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.taskCode">
+            <summary>
+            当前任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.HikModel.wbCode">
+            <summary>
+            工作位，与 RCS-2000 端配置的位置名称一致
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.Models.ModelSqlSugarExtensions">
+            <summary>
+            暂时只建议使用单表扩展
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.Models.ModelSqlSugarExtensions.CiValid``2(SqlSugar.ISugarQueryable{``0,``1})">
+            <summary>
+            需要别名也必须为 t1,t2
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.Models.ModelSqlSugarExtensions.CiValid``3(SqlSugar.ISugarQueryable{``0,``1,``2})">
+            <summary>
+            需要别名也必须为 t1,t2,t3
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <typeparam name="T3"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.Models.ModelSqlSugarExtensions.CiValid``4(SqlSugar.ISugarQueryable{``0,``1,``2,``3})">
+            <summary>
+            需要别名也必须为 t1,t2,t3,t4
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <typeparam name="T3"></typeparam>
+            <typeparam name="T4"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.AGV.Models.ModelSqlSugarExtensions.CiValid``5(SqlSugar.ISugarQueryable{``0,``1,``2,``3,``4})">
+            <summary>
+            需要别名也必须为 t1,t2,t3,t4,t5
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <typeparam name="T3"></typeparam>
+            <typeparam name="T4"></typeparam>
+            <typeparam name="T5"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.Models.TBL_BD_WC_WORKSHOP_DEPOSIT">
+            <summary>
+            不要使用这张表 NOT USE, 没有功能维护数据到该表，使用TBL_BD_WORKSHOP_DEPOSIT.CWORK_CENTER_CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.reqCode">
+            <summary>
+            请求编号，每个请求都要一个唯一编号， 同一个请求重复提交， 使用同一编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.reqTime">
+            <summary>
+            请求时间戳，格式: “yyyy-MM-dd HH:mm:ss”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.clientCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.tokenCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.interfaceName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.taskTyp">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.wbCode">
+            <summary>
+            工作位，与 RCS-2000 端配置的位置名称一致
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.positionCodePath">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.podCode">
+            <summary>
+            货架编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.podDir">
+            <summary>
+            “180”,”0”,”90”,”-90” 分别对应地图的”左”,”右”,”上”,”下”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.priority">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.agvCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.taskCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.SendHikModel.data">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.StateModel1.reqCode">
+            <summary>
+            请求编号，每个请求都要一个唯一编号， 同一个请求重复提交， 使用同一编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.StateModel1.reqTime">
+            <summary>
+            请求时间戳，格式: “yyyy-MM-dd HH:mm:ss”
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.StateModel1.clientCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.StateModel1.tokenCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.StateModel1.positionCode">
+            <summary>
+            位置编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.StateModel1.indBind">
+            <summary>
+            "1"：绑定， "0"：解绑
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WC.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            是否叶子节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WC.CSU_ID">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT">
+            <summary>
+            暂存区管理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_CODE">
+            <summary>
+            暂存区编码[mzbm]直接使用MCS/WCS系统的暂存区编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_NAME">
+            <summary>
+            暂存区名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CPROCESS_ID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CWORK_CENTER_CID">
+            <summary>
+            工作中心[mzbm]工位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_USE">
+            <summary>
+            用途
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_CAPACITY">
+            <summary>
+            容量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_UNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CWORKSHOP">
+            <summary>
+            车间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CAREA">
+            <summary>
+            区域
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CPRIORITY">
+            <summary>
+            优先级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_CODESTART">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_NAME1">
+            <summary>
+            暂存区名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_DESC1">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT_END">
+            <summary>
+            终点暂存区
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT_END.CDEPOSIT_ID">
+            <summary>
+            暂存区ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_DEPOSIT_END.CDEPOSIT_END_ID">
+            <summary>
+            终点暂存区ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION">
+            <summary>
+            载位/储位管理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CDEPOSIT_ID">
+            <summary>
+            暂存区ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CDEPOSIT_CODE">
+            <summary>
+            暂存区编号[mzbm-new]
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_CODE">
+            <summary>
+            储位编码[mzbm]直接使用MCS/WCS系统的载位编号 = MCS_SITE_CODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_NAME">
+            <summary>
+            储位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_CAPACITY">
+            <summary>
+            容量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_UNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CPOSITION">
+            <summary>
+            AGV位置编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_TYPE">
+            <summary>
+            储位类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK">
+            <summary>
+            AGV任务
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK.CCONTAINER_ID">
+            <summary>
+            载具ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.AGV.TBL_EAP_AGV_TASK.CTASK_TEMPLATE_NO">
+            <summary>
+            模板编号
+            潜伏跨电梯搬运：DT01
+            潜伏空车跨电梯：DT06
+            潜叉跨电梯叉取：DT03
+            潜叉空车跨电梯：DT04
+            三楼潜伏搬运：DT07
+            三楼潜伏空车：DT08
+            三楼潜叉叉取：DT09
+            三楼潜叉空车：DT10
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.AGV.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,705 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.NP.Template</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.GetParamDatas(System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取参数数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.AddParams(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_MI_PARAM})">
+            <summary>
+            新增参数
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.UpdateParams(CI.Server.Plugins.NP.Template.TBL_MI_PARAM)">
+            <summary>
+            更新参数
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.DeleteParams(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_MI_PARAM})">
+            <summary>
+            删除参数
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.GetScriptDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取脚本数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.AddScripts(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_MI_SCRIPT})">
+            <summary>
+            新增脚本
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.UpdateScript(CI.Server.Plugins.NP.Template.TBL_MI_SCRIPT)">
+            <summary>
+            更新脚本
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.DeleteScripts(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_MI_SCRIPT})">
+            <summary>
+            删除脚本
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.GetLinksByScript(System.Int64)">
+            <summary>
+            获取脚本的关联数据
+            </summary>
+            <param name="scriptId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.AddLinks(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_MI_PARAM_SCRIPT_LINK})">
+            <summary>
+            新增脚本和参数关联
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.ParameterController.DeleteLinks(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_MI_PARAM_SCRIPT_LINK})">
+            <summary>
+            删除关联
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.Import(CI.Server.Plugins.NP.Template.IMPORT_OBJ)">
+            <summary>
+            模板导入
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.TemplateChange(CI.Server.Plugins.NP.Template.IMPORT_OBJ)">
+            <summary>
+            模板版本升级
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.CancelTemplateChange(System.Int64)">
+            <summary>
+            撤销变更申请 
+            </summary>
+            <param name="changecid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.GetChangeLog(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取模板升级记录
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.GetItemByMainCid(System.Int64)">
+            <summary>
+            获取模板升级记录-项目信息
+            </summary>
+            <param name="cid">主表CID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.GetAuditData(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            模板审核列表:只获取待审核状态数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_CHANGE})">
+            <summary>
+            模板审核
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.SendMsg(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_MSG_USER},System.String,System.String)">
+            <summary>
+            发送消息推送
+            </summary>
+            <param name="users"></param>
+            <param name="title"></param>
+            <param name="content"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.DelTemplateById(System.Int64)">
+            <summary>
+            删除模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.DownloadFile(System.String)">
+            <summary>
+            Excel文件下载
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.GetIpqcTemp(System.String,System.Int32)">
+            <summary>
+            IPQC模板
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateController.UpdateState(System.Int64,System.String)">
+            <summary>
+            更新模板状态
+            </summary>
+            <param name="id"></param>
+            <param name="state"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateTypeController.GetTemplateByUserId">
+            <summary>
+            通过用户ID获取模板类型
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateTypeController.GetUserById(System.Int64)">
+            <summary>
+            通过模板类型ID获取用户
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateTypeController.DelUserById(System.Int64,System.String)">
+            <summary>
+            移除用户（cid=0移除全部）
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.TemplateTypeController.Save(System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_TYPE_PERMISSION})">
+            <summary>
+            保存模板类型关联用户
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Enums.Enum_ItemChangeMode">
+            <summary>
+            项目变更模式
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.NP.Template.Enums.Enum_ItemChangeMode.Same">
+            <summary>
+            未变动
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.NP.Template.Enums.Enum_ItemChangeMode.Change">
+            <summary>
+            修改
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.NP.Template.Enums.Enum_ItemChangeMode.Add">
+            <summary>
+            新增
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.NP.Template.Enums.Enum_ItemChangeMode.Remove">
+            <summary>
+            删除
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.TBL_MSG_USER">
+            <summary>
+            消息推送用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_MSG_USER.CACCOUNT">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_MSG_USER.CUSER_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_MSG_USER.CUSER_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE.CTEMP_CONTROL_CODE">
+            <summary>
+            文件管控编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_CHANGE.CDEPARTMENT">
+            <summary>
+            部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_CHANGE.CTEMP_CONTROL_CODE">
+            <summary>
+            文件管控编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_CHANGE_ITEM.CSAMPLING_ID">
+            <summary>
+            IQC  抽样基准
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_CHANGE_ITEM.CSAMPLING_ID_EDIT">
+            <summary>
+            IQC  抽样基准
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM.CSAMPLING_ID">
+            <summary>
+            IQC  抽样基准
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM">
+            <summary>
+            TBL_QM_FQA_INSPECT_RECORD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINSPECTION_RECORD_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_NAME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_DESC">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSEQ">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CTEMPLATE_ITEM_TAG">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_VALUE_TYPE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CUNIT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MAX_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MAX_ALLOW">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MIN_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSTANDARD_MIN_ALLOW">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CALARM_MAX_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CALARM_MIN_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINPUT_VALUE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CRESULT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CREMARK">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINSEPCT_WAY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CINSPECTION_TOOL_CID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CSAMPLE_QTY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.UPPER_TOLERANCE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.LOWER_TOLERANCE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_FQA_INSPECT_RECORD_ITEM.CIS_PHYSICS_LAB">
+            <summary>
+            是否送物理实验室
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK">
+            <summary>
+            IQC模板关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK.CITEM_TYPE_ID">
+            <summary>
+            物料类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK.CIS_CHANGE">
+            <summary>
+            是否变更
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM">
+            <summary>
+            IQC模板关联项目表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CTEMPLATE_LINK_ID">
+            <summary>
+            关联ID TBL_QM_IQC_TEMPLATE_LINK
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CTEMPLATE_ID">
+            <summary>
+            模版id  TBL_NP_TEMPLATE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            模版项目CODE  TBL_NP_TEMPLATE_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CIS_CHECK_RESULT">
+            <summary>
+            是否效验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CINSPECTION_TOOL_ID">
+            <summary>
+            检验工具id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSAMPLING_ID">
+            <summary>
+            抽样基准id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MIN_ALLOW">
+            <summary>
+            是否包含标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MAX_ALLOW">
+            <summary>
+            是否包含标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MIN_VALUE">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MAX_VALUE">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CALARM_MIN_VALUE">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CALARM_MAX_VALUE">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK.CTEMPLATE_ID">
+            <summary>
+            模版id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK.CITEM_ID">
+            <summary>
+            产品id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK.CIS_CHANGE">
+            <summary>
+            是否变更
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CTEMPLATE_LINK_ID">
+            <summary>
+            关联ID TBL_QM_IPQA_TEMPLATE_LINK
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CTEMPLATE_ID">
+            <summary>
+            模版id  TBL_NP_TEMPLATE  
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            模版项目CODE  TBL_NP_TEMPLATE_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CIS_CHECK_RESULT">
+            <summary>
+            是否效验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CSTANDARD_MIN_ALLOW">
+            <summary>
+            是否包含标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CSTANDARD_MAX_ALLOW">
+            <summary>
+            是否包含标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CSTANDARD_MIN_VALUE">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CSTANDARD_MAX_VALUE">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CALARM_MIN_VALUE">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CALARM_MAX_VALUE">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK_ITEM.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Utils.CISqlFuncExternal">
+            <summary>
+            sql 扩展方法
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.CISqlFuncExternal.Create_InArrayString">
+            <summary>
+            创建 IN 值
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.CISqlFuncExternal.Create_NotInArrayString">
+            <summary>
+            创建Not In 值
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.SqlFuncExt.InArrayString``1(``0,System.String)">
+            <summary>
+            集合的IN 关键字查询 （解决in 无法参数化 造成 执行计划 缓存问题）
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="member">成员名称</param>
+            <param name="arraystring">集合字符串（格式：1,2，3,4,5）</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.SqlFuncExt.NotInArrayString``1(``0,System.String)">
+            <summary>
+            集合的 NOT IN 关键字查询 （解决not in 无法参数化 造成 执行计划 缓存问题）
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="member">成员名称</param>
+            <param name="arrayString">集合字符串（格式：1,2，3,4,5）</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Utils.TemplateFacade">
+            <summary>
+            模版业务类
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.TemplateFacade.TemplateItemChangeAsync(System.Int64,System.Int64,System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM})">
+            <summary>
+            模版项目变更 
+            </summary>
+            <param name="templateTypeId">模版类型</param> 
+            <param name="templateId">模版id</param>
+            <param name="beforeDatas">更新前的数据</param>
+            <param name="afterDatas">更新后的数据</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IPQATemplateItemChangeProvider">
+            <summary>
+            IPQA 模版变更
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IPQATemplateItemChangeProvider.TemplateItemChangeAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM})">
+            <summary>
+            模版变更
+            </summary>
+            <param name="templateId">模版id</param>
+            <param name="beforeDatas">更新前的数据</param>
+            <param name="afterDatas">更新后的数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IPQATemplateItemChangeProvider.ChangeAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM})">
+            <summary>
+            数据变更操作
+            </summary>
+            <param name="templateId">模版id </param>
+            <param name="templateLinkDatas">已变更数据</param>
+            <param name="beforeDatas">更新前的数据</param>
+            <param name="afterDatas">更新后的数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IPQATemplateItemChangeProvider.UnChangeAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_QM_IPQA_TEMPLATE_LINK},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM})">
+            <summary>
+            数据未变更操作
+            </summary>
+            <param name="templateId">模版id</param>
+            <param name="templateLinkDatas">未变更数据</param>
+            <param name="afterDatas">更新后的数据</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IQCTemplateItemChangeProvider">
+            <summary>
+            IQC 模版变更
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IQCTemplateItemChangeProvider.TemplateItemChangeAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM})">
+            <summary>
+            模版变更
+            </summary>
+            <param name="templateId">模版id</param>
+            <param name="beforeDatas">更新前的数据</param>
+            <param name="afterDatas">更新后的数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IQCTemplateItemChangeProvider.ChangeAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM})">
+            <summary>
+            数据变更操作
+            </summary>
+            <param name="templateId">模版id </param>
+            <param name="templateLinkDatas">已变更数据</param>
+            <param name="beforeDatas">更新前的数据</param>
+            <param name="afterDatas">更新后的数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.NP.Template.Utils.TemplateItemChangeProvider.IQCTemplateItemChangeProvider.UnChangeAsync(System.Int64,System.Collections.Generic.List{CI.Server.Plugins.NP.Template.Models.TBL_QM_IQC_TEMPLATE_LINK},System.Collections.Generic.List{CI.Server.Plugins.NP.Template.TBL_NP_TEMPLATE_ITEM})">
+            <summary>
+            数据未变更操作
+            </summary>
+            <param name="templateId">模版id</param>
+            <param name="templateLinkDatas">未变更数据</param>
+            <param name="afterDatas">更新后的数据</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

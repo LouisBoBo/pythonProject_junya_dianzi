@@ -1,0 +1,76 @@
+.container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  padding: 10px 10px 0 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  div{
+    line-height: 32px;
+  }
+}
+.box{
+  height: calc(100vh - 10px);
+  flex: 0 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.bottom {
+  display: flex;
+  flex-direction: row; //布局方向
+  justify-content:flex-end; //内容排列
+  padding: 10px 0;
+  width:calc(100% - 20px);
+  height: 60px;
+  position: absolute;
+  bottom: 0;
+
+}
+.button {
+  width:100%;
+}
+body{
+  background-color: #fff;
+  height: calc(100% - 20px);
+  height: 100%;
+}
+.title{
+  font-size: 15px;
+  font-weight: bold;
+  display: inline-block;
+  width: 80px;
+}
+.View{
+  display: flex;
+  width:100%;
+  >div{
+    width:50%
+  }
+}
+.flex{
+  display: flex;
+  align-items: center;
+  span{
+    flex: 0 0 auto;
+  }
+  div{
+    flex: 1 1 auto;
+  }
+}
+.ma_top5{
+  margin-top: 5px;
+}
+.Table{
+  flex: 1 1 auto;
+  overflow: hidden;
+
+}
+.Pagination{
+  position: "fixed";
+  bottom: "0px";
+  width: "100%";
+  height:'50px';
+}

@@ -1,0 +1,363 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.LineWarehouse</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.LineWarehouse.ImportDataController.GetList(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取线边仓数据列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.LineWarehouse.ImportDataController.GetProcessList(System.String,System.Int32)">
+            <summary>
+            获取工序列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.LineWarehouse.ImportDataController.GetMaterialInfo(System.String,System.Int32)">
+            <summary>
+            获取物料信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.LineWarehouse.ImportDataController.AddLineItem(CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA)">
+            <summary>
+            新增线边仓数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.LineWarehouse.ImportDataController.UpdateLineItem(CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA)">
+            <summary>
+            更新线边仓数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.LineWarehouse.ImportDataController.DeleteLineItem(System.Int64)">
+            <summary>
+            删除线边仓数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.LineWarehouse.ImportDataController.ImportExcel(CI.Server.Plugins.LineWarehouse.FILE_MODEL)">
+            <summary>
+            导入Excel数据
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM">
+            <summary>
+            TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM.CUSTOMER_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM.CIS_IQC">
+            <summary>
+            是否IQC检验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM.CCUSTOMER_MATER_NO">
+            <summary>
+            客户料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM.CCUSTOMER_MATER_NAME">
+            <summary>
+            客户型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_ITEM.CITEM_WEIGHT">
+            <summary>
+            产品重量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_NO">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_DESC">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CIS_COUNT">
+            <summary>
+            是否过数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPARENT">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CID_PATH">
+            <summary>
+            ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CIS_ERP">
+            <summary>
+            是否同步ERP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_CONTROL_TYPE">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_SHORT_CODE">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_TYPE_ID">
+            <summary>
+            工序类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPARENT_PROCESS_ID">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_PATH">
+            <summary>
+            工序路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CPROCESS_SEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_BD_PROCESS.CIS_OUT">
+            <summary>
+            是否委外工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CID">
+            <summary>
+            唯一标识
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CDATETIME_CREATED">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CDATETIME_MODIFIED">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CUSER_MODIFIED">
+            <summary>
+            更新用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CSTATE">
+            <summary>
+            可用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CFACTORY">
+            <summary>
+            工厂编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CPROCESS_CODE">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CMATERIAL_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CMATERIAL_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CMATERIAL_SPECIFICATIONS">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CDEMAND">
+            <summary>
+            1.5天需求量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CBALANCE_QTY">
+            <summary>
+            结存数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CINVENTORY_PERSON">
+            <summary>
+            盘点人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CINVENTORY_DATE">
+            <summary>
+            盘点时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CIMPORT_PERSON">
+            <summary>
+            导入人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.LineWarehouse.TBL_WMS_LINE_DATA.CIMPORT_DATE">
+            <summary>
+            导入时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.LineWarehouse.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

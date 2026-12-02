@@ -1,0 +1,2059 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.TPM.PointInspection</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.AutoExportData.GetExportTask">
+            <summary>
+             取导出任务列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.ExcelHelper.ExportDataToExcel(CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo,System.Data.DataTable,System.String,System.String,System.String)">
+            <summary>
+            根据模板生成Excel文件
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.ExcelHelper.ImportFromExcel(System.String)">
+            <summary>
+            由Excel导入DataTable
+            </summary>
+            <param name="excelFilePath">Excel文件路径，为物理路径。</param>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.ExcelHelper.ReadDataFromExcel(System.IO.Stream,System.Boolean)">
+            <summary>
+            由Excel导入DataSet，如果有多个工作表，则导入多个DataTable
+            </summary>       
+            <param name="excelFileStream"></param>
+            <param name="isCompatible"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.ExcelHelper.GetDataTableFromSheet(NPOI.SS.UserModel.ISheet)">
+            <summary>
+            从工作表中生成DataTable
+            </summary>
+            <param name="sheet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.ExcelHelper.CheckDataRowIsEmpty(System.Data.DataRow)">
+            <summary>
+            检测是不是空行，第11列为空，表示空行
+            </summary>
+            <param name="dataRow"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.ShowKind">
+            <summary>
+            1:按通用模板导出 2：手动配置模板导出。两者区别是月频率点检项目的显示方式：前者显示本次点检时间，下次点检时间
+            后者不做特殊处理，跟每天执行点检的频率一样
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.GetProductionInspectReport(System.String,System.Int32,System.Int64)">
+            <summary>
+            获取生产部点检保养数据
+            </summary>
+            <param name="templateNo">模板</param>
+            <param name="yyyy">年</param>
+            <param name="deviceId">设备ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.GetLastInspectionData(System.String,System.Int64,System.String,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            获取最近一次点检
+            </summary>
+            <param name="templateNo"></param>
+            <param name="deviceId"></param>
+            <param name="itemName"></param>
+            <param name="sDate"></param>
+            <param name="eDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.BuildProductionDataTable(System.Data.DataTable,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.String)">
+            <summary>
+            构建生产部设备点检月保养报表
+            </summary>
+            <param name="dt"></param>
+            <param name="groupItem"></param>
+            <param name="dataList"></param>
+            <param name="yyyy">年</param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.MakeDataIntoTableByShift(System.Data.DataTable,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.DateTime,System.DateTime,System.Boolean,System.Int32)">
+            <summary>
+            1天2次或1天1次的频率生成数据
+            </summary>
+            <param name="dt"></param>
+            <param name="groupItem"></param>
+            <param name="dataList"></param>
+            <param name="sDate"></param>
+            <param name="eDate"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.MakeDataIntoTableMoonTurningDay(System.Data.DataTable,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.DateTime,System.DateTime,System.Boolean,System.Int32)">
+            <summary>
+            1次N天的频率生成数据
+            </summary>
+            <param name="dt"></param>
+            <param name="groupItem"></param>
+            <param name="dataList"></param>
+            <param name="sDate"></param>
+            <param name="eDate"></param>
+            <param name="addEmployee"></param>
+            <param name="itemIndex">间隔天数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.MakeDataIntoTableByTimes(System.Data.DataTable,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.DateTime,System.DateTime,System.Int32)">
+            <summary>
+            1天多次（超过2次）的频率生成数据
+            </summary>
+            <param name="dt"></param>
+            <param name="groupItem"></param>
+            <param name="dataList"></param>
+            <param name="sDate"></param>
+            <param name="eDate"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.BuildDataIntoTableByTimes(System.Data.DataTable,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.Boolean,System.String)">
+            <summary>
+            构建生成点检月保养的数据表
+            </summary>
+            <param name="dt">新的DataTable</param>
+            <param name="groupItem">分组的数据</param>
+            <param name="dataList"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.MakeDataIntoTableByMonths(System.Data.DataTable,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.String,System.Int64,System.String,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            按多月一次的频率生成数据
+            </summary>
+            <param name="dt"></param>
+            <param name="groupItem"></param>
+            <param name="dataList"></param>
+            <param name="templateNo"></param>
+            <param name="deviceId"></param>
+            <param name="itemName"></param>
+            <param name="itemIndex"></param>
+            <param name="sDate">开始时间</param>
+            <param name="eDate">结束时间</param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.BuildNewDataRow(System.Data.DataTable,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.Int32,System.String)">
+            <summary>
+            构建新的DataTable数据DataRow（数据行）
+            </summary>
+            <param name="dt"></param>
+            <param name="groupItem"></param>
+            <param name="spanRowCount"></param>
+            <param name="itemTag"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.CreateEmployeeDataRow(System.Data.DataTable,System.String,System.String)">
+            <summary>
+            点检导出的操作人、确认人、品质部签名列数据
+            </summary>
+            <param name="dt"></param>
+            <param name="itemName"></param>
+            <param name="shiftNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.CreateBaseDataRow(System.Data.DataTable,System.String,System.String,CI.Server.Plugins.TPM.PointInspection.InpectItemDto,System.String)">
+            <summary>
+            设备月保养点检导出的操作人、确认人、品质部签名列等数据
+            </summary>
+            <param name="dt"></param>
+            <param name="itemName"></param>
+            <param name="shiftNo"></param>
+            <param name="dto"></param>
+            <param name="yyyy"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.GetProductionDataByDate(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.Int32)">
+            <summary>
+            判断和获取每个月的点检结果值
+            </summary>
+            <param name="dataList">分组的数据集</param>
+            <param name="month">月</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.GetProductionEmployeeDataByDate(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.InpectItemDto},System.Int32)">
+            <summary>
+            判断和获取每个月的点检人、操作人
+            </summary>
+            <param name="dataList">分组的数据集</param>
+            <param name="month">月</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.CreateDataTable">
+             <summary>
+            
+             </summary>
+             <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.FormatInspectReport.CreateDataTableByMonth">
+            <summary>
+            设备点检月保养导出表结构
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.GetIsCompatible(System.String)">
+            <summary>
+            判断是否为兼容模式
+            </summary>
+            <param name="filePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.CreateWorkbook(System.Boolean)">
+            <summary>
+            创建工作薄
+            </summary>
+            <param name="isCompatible"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.CreateWorkbook(System.Boolean,System.IO.Stream)">
+            <summary>
+            创建工作薄(依据文件流)
+            </summary>
+            <param name="isCompatible"></param>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.GetCellStyle(NPOI.SS.UserModel.IWorkbook)">
+            <summary>
+            创建表格头单元格
+            </summary>
+            <param name="sheet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.GetDataTableFromSheet(NPOI.SS.UserModel.ISheet,System.Int32,System.Int32,System.Int32,System.Int32@)">
+            <summary>
+            从工作表中生成DataTable
+            </summary>
+            <param name="sheet"></param>
+            <param name="headerRowIndex">表头行索引</param>
+            <param name="startRowIndex">开始行索引</param>
+            <param name="notNullColumnIndex">不为空列索引</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ExportToExcel(System.Data.DataSet,System.String)">
+            <summary>
+            由DataSet导出Excel
+            </summary>
+            <param name="sourceTable">要导出数据的DataTable</param>
+            <returns>Excel工作表</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ExportToExcel(System.Data.DataTable,System.String,System.String)">
+            <summary>
+            由DataTable导出Excel
+            </summary>
+            <param name="sourceTable">要导出数据的DataTable</param>
+            <returns>Excel工作表</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ExportToExcel``1(System.Collections.Generic.List{``0},System.Collections.Generic.IList{System.Collections.Generic.KeyValuePair{System.String,System.String}},System.String,System.String)">
+            <summary>
+            由List导出Excel
+            </summary>
+            <typeparam name="T">类型</typeparam>
+            <param name="data">在导出的List</param>
+            <param name="sheetName">sheet名称</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ImportFromExcel(System.IO.Stream,System.String,System.Boolean,System.Int32,System.Int32,System.Int32,System.Int32@)">
+            <summary>
+            由Excel导入DataTable
+            </summary>
+            <param name="excelFileStream">Excel文件流</param>
+            <param name="sheetName">Excel工作表名称</param>       
+            <param name="isCompatible">是否为兼容模式</param>
+            <param name="headerRowIndex">表头行索引</param>
+            <param name="startDataRowIndex">开始行索引</param>
+            <param name="notNullColumnIndex">不为空列索引</param>
+            <returns>DataTable</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ImportFromExcel(System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32@)">
+            <summary>
+            由Excel导入DataTable
+            </summary>
+            <param name="excelFilePath">Excel文件路径，为物理路径。</param>
+            <param name="sheetName">Excel工作表名称</param>
+            <param name="headerRowIndex">表头行索引</param>
+            <param name="startDataRowIndex">开始行索引</param>
+            <param name="notNullColumnIndex">不为空列索引</param>
+            <returns>DataTable</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ImportFromExcel(System.IO.Stream,System.Boolean,System.Int32,System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32}@)">
+            <summary>
+            由Excel导入DataSet，如果有多个工作表，则导入多个DataTable
+            </summary>       
+            <param name="excelFileStream"></param>
+            <param name="isCompatible"></param>
+            <param name="sheetCount"></param>
+            <param name="headerRowIndexList">每个sheet表头行索引</param>
+            <param name="startRowIndexList">每个sheet开始行索引</param>
+            <param name="notNullColumnIndexList">判定每个sheet不为空行的列索引</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ImportFromExcel(System.String,System.Int32,System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32}@)">
+            <summary>
+            由Excel导入DataSet，如果有多个工作表，则导入多个DataTable
+            </summary>
+            <param name="excelFilePath">Excel文件路径，为物理路径。</param>
+            <param name="headerRowIndexList">每个sheet表头行索引</param>
+            <param name="startRowIndexList">每个sheet开始行索引</param>
+            <param name="notNullColumnIndexList">判定每个sheet不为空行的列索引</param>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ConvertColumnIndexToColumnName(System.Int32)">
+            <summary>
+            将Excel的列索引转换为列名，列索引从0开始，列名从A开始。如第0列为A，第1列为B...
+            </summary>
+            <param name="index">列索引</param>
+            <returns>列名，如第0列为A，第1列为B...</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ConvertDate(System.Object)">
+            <summary>
+            转化日期
+            </summary>
+            <param name="date">日期</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.NPOIExcelHelper.ConvertDecimal(System.Object)">
+            <summary>
+            转化数字
+            </summary>
+            <param name="d">数字字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Bll.WcToEqmToTem.WcToEqmToTemQuery">
+            <summary>
+            车间To设备To模板三表关联汇总查询
+            </summary>
+            <returns>根据车间分组汇总设备和模板总数</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Bll.WcToEqmToTem.EqmByWcNoQuery(System.String,System.String)">
+            <summary>
+            根据车间编号查询存在点检模板的设备信息
+            </summary>
+            <param name="wcNo">车间编号</param>
+            <param name="temNo">模板编号</param>
+            <returns>设备信息</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Bll.WcToEqmToTem.TemByWcNoQuery(System.String,System.String)">
+            <summary>
+            根据车间编号查询存在设备的点检模板信息
+            </summary>
+            <param name="wcNo">车间编号</param>
+            <param name="eqmNo">设备编号</param>
+            <returns>点检模板信息</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Bll.WcToEqmToTem.InspectionDatasQuery(CI.Server.Plugins.TPM.PointInspection.InspectionReportController.InspectionDatasFilter)">
+            <summary>
+            查询该设备该模板该时间内的点检记录
+            </summary>
+            <param name="obj">过滤条件</param>
+            <returns>点检记录</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Bll.WcToEqmToTem.InspectionDatasProductQuery(CI.Server.Plugins.TPM.PointInspection.InspectionReportController.InspectionDatasFilter)">
+            <summary>
+            查询该设备该模板该时间内的点检记录
+            </summary>
+            <param name="obj">过滤条件</param>
+            <returns>点检记录</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Bll.WcToEqmToTem.InspectionDetailDatasQuery(CI.Server.Plugins.TPM.PointInspection.InspectionReportController.InspectionDetailDatasFilter)">
+            <summary>
+            获取点检记录详细信息
+            </summary>
+            <param name="obj">过滤条件</param>
+            <returns>点检记录详细信息</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Bll.WcToEqmToTem.InspectionDetailDatasQueryByDateRange(CI.Server.Plugins.TPM.PointInspection.InspectionReportController.InspectionDetailDatasFilter)">
+            <summary>
+            获取点检记录详细信息
+            </summary>
+            <param name="obj">过滤条件</param>
+            <returns>点检记录详细信息</returns>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GETWCTASKINFO_RST.CTASKS">
+            <summary>
+            待执行任务列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GetWcTaskInfo(CI.Server.Plugins.TPM.PointInspection.GETWCTASKINFO)">
+            <summary>
+            获取工作中心待执行任务信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GETTASKITEMS.CWC_NO">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GETTASKITEMS.CEMPOLYEE_NO">
+            <summary>
+            员工编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GETTASKITEMS.CHIDS">
+            <summary>
+            任务的CID列表  ps:一开始是任务CID，但是app前端js的数值类型的最大范围是到900开头的，2的53次方，超过这个，ID会溢出会修改掉，任务标号和ID是一样的，所以前端传过来的是CTASK_NO的值，同样可以当CID使用
+            </summary>
+            
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GetTaskItems(CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GETTASKITEMS)">
+            <summary>
+            根据任务ID获取任务详细
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GETWCTEMPFREQ_RST.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GetWcTempFreq(CI.Server.Plugins.TPM.PointInspection.GETWCTASKINFO)">
+            <summary>
+            获取工作中心点检模板包含频次信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GetWcTempItems(CI.Server.Plugins.TPM.PointInspection.GETWCTASKINFO)">
+            <summary>
+            获取工作中心点检模板信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+            
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.InspectionCommit(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.WC_TEMP_IFO_RESPONSE})">
+            <summary>
+            点检提交接口
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.AddupInspectionRecord(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.WC_TEMP_IFO_RESPONSE})">
+            <summary>
+            补录点检记录
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.SaveInspectRecord(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.WC_TEMP_IFO_RESPONSE},System.Int32,SqlSugar.SqlSugarClient)">
+            <summary>
+            保存点检记录
+            </summary>
+            <param name="obj"></param>
+            <param name="mode">1：正常点检 2：补录</param>
+            <param name="NDB"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionAppController.GetAlreadyTasks(CI.Server.Plugins.TPM.PointInspection.GETWCTASKINFO)">
+            <summary>
+            抽检
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Controllers.InspectionCheckController.GetWCDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            设备表查询
+            </summary>
+            <param name="condition">设备编号/设备名称</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Controllers.InspectionCheckController.GetPmWcData(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            设备点检日期查询
+            </summary>
+            <param name="wcId">设备表CID</param>
+            <param name="year">年</param>
+            <param name="month">月</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Controllers.InspectionCheckController.SetWcData(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.Models.PM_WC_DATA})">
+            <summary>
+            设备点检日期新增
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.Controllers.InspectionCheckController.UpdWcData(CI.Server.Plugins.TPM.PointInspection.Models.PM_WC_DATA)">
+            <summary>
+            设备点检日期单个更新
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionExportController.BatchExportData(CI.Server.Plugins.TPM.PointInspection.ExportDataRequstDto)">
+            <summary>
+            批量导出数据
+            </summary>
+            <param name="dto">参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionExportController.SingleExportData(CI.Server.Plugins.TPM.PointInspection.ExportDataRequstDto)">
+            <summary>
+            单个任务导出数据
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionExportController.GetExportTask">
+            <summary>
+             取导出任务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionExportController.CheckExportTaskIsFinished(System.DateTime)">
+            <summary>
+            检测导出任务是否完成
+            </summary>
+            <param name="exportDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionExportController.ExportFinished(CI.Server.Plugins.TPM.PointInspection.ExportFinishedDto)">
+            <summary>
+            导出任务完成
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionExportController.SendNoticeMsg(CI.Server.Plugins.TPM.PointInspection.ExportFinishedDto)">
+            <summary>
+            发送消息通知
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetLog(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.INSPEC_GETLOG)">
+            <summary>
+            点检任务查询
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetUnExecutedTasks(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.String,System.Int32)">
+            <summary>
+            设备点检超时异常维护
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="parentWcNo"></param>
+            <param name="count"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.StopDevice(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.SUBMIT_REMARK)">
+            <summary>
+             设备停线，所有待检任务做停线处理
+            </summary>
+            <param name="item"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.StartDevice(CI.Server.Plugins.TPM.PointInspection.DTO.DeviceLineStartDTO)">
+            <summary>
+             设备开线
+            </summary>
+            <param name="item"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetNoCheckTaskLog(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            生产确认查询
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="TempName"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="Classes">班次：0全部，1第一班</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.InspectionCheck(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.CHEKCK_OBJ)">
+            <summary>
+            点检确认
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.InspectionCheck_Process(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.CHEKCK_OBJ)">
+            <summary>
+            工艺点检确认完成
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetNoCheckTaskLog_Process(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            工艺点检确认查询
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="TempName"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetNoIpqcCheckTaskLogByShiftA(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String,System.String)">
+            <summary>
+            获取白班待品质确认列表
+            </summary>		
+            <param name="Result"></param>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="TempName"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="Classes"></param>
+            <param name="UserName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetNoIpqcCheckTaskLogByShiftB(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            获取晚班待品质确认列表
+            </summary>		
+            <param name="Result"></param>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="TempName"></param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="Classes"></param>
+            <param name="UserName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.IpqcInspectionCheck(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.CHEKCK_OBJ)">
+            <summary>
+            提交IPQC点检确认接口
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetLogIpqc(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.INSPEC_GETLOG)">
+            <summary>
+            查询点检任务（只针对骏亚电子）
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetunfinishedList(System.DateTime,System.DateTime,System.Int32)">
+            <summary>
+            获取待点检的任务
+            </summary>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="taskStatus"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetAlreadyInspectionLog(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.INSPEC_GETLOG)">
+            <summary>
+            抽检历史记录
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetAlreadyInspectionLogDtl(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GETLOGDINFO)">
+            <summary>
+            抽检历史记录详情
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetExportDatas(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.INSPEC_GETLOG)">
+            <summary>
+            设备点检任务查询导出
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetExportDatas2(CI.Server.Plugins.TPM.PointInspection.InspectionLogController.INSPEC_GETLOG)">
+            <summary>
+            设备点检任务查询导出
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetTaskGroupList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取任务维护列表
+            </summary>
+            <param name="parentWcNo">车间</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetMaintDetails(System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取维护明细
+            </summary>
+            <param name="wcId"></param>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetExecutedTaskList(System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取任务维护明细列表
+            </summary>
+            <param name="wcId">车间ID</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="condition">关键字查询</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetUnExecutedReport(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.String,System.Int32)">
+            <summary>
+            异常维护报表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetWaitingTasks(System.String,System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            获取待检任务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.SubmitWaitingRemark(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.SUBMIT_WAITING_REMARK})">
+            <summary>
+            提交待检备注
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetTemplateByWc(System.String,System.String)">
+            <summary>
+            获取设备点检模板
+            </summary>
+            <param name="parentWcNo">车间编码</param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetRes_Inspection_Record(System.String,System.Int64,System.String)">
+            <summary>
+            点检记录报表查询
+            </summary>
+            <param name="tempid"></param>
+            <param name="deviceid"></param>
+            <param name="month"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetInspectionDataInMonth(System.String,System.String,System.Int64,System.String)">
+            <summary>
+            获取每月的的点检数据
+            </summary>
+            <param name="templateNo"></param>
+            <param name="yyyymm"></param>
+            <param name="deviceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.ExportDataToExcel(System.String,System.String,System.Int64,System.String)">
+            <summary>
+            设备点检一览表Excel导出
+            </summary>
+            <param name="templateNo"></param>
+            <param name="yyyymm"></param>
+            <param name="deviceId"></param>
+            <param name="shiftNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.ExportProductionDataToExcel(System.String,System.String,System.Int64,System.String)">
+            <summary>
+            生产部点检保养一览表Excel导出
+            </summary>
+            <param name="templateNo"></param>
+            <param name="yyyy"></param>
+            <param name="deviceId"></param>
+            <param name="shiftNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetTemp(System.String,System.Int32)">
+            <summary>
+            获取模板
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetSelectedWc(System.Int64)">
+            <summary>
+            根据模板获取设备
+            </summary>
+            <param name="tempId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetErrorWcItem(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            获取不合格点检项目
+            </summary>
+            <param name="tempId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.StatInpectionTastDoRate(System.DateTime)">
+            <summary>
+            统计设备点检任务执行比率TBL_EAM_PM_INSPECTION_D
+            </summary>
+            <param name="date"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.EditInfo(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDTO})">
+            <summary>
+            检验项修改方法
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionLogController.GetEditInfoByCid(System.Int64)">
+            <summary>
+            获取修改的数据
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.Import(CI.Server.Plugins.TPM.PointInspection.IMPORT_OBJ)">
+            <summary>
+            导入模板项目到审核列表中
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.BeginTempVersionChange(System.Nullable{System.Int64})">
+            <summary>
+            开始操作模板版本变更，获取模板及项目信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.SaveTempVersionChangeAsync(CI.Server.Plugins.TPM.PointInspection.TEMP_VERSION_CHANGE_RESPONSE)">
+            <summary>
+            保存模板变更信息，不提交审核
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.CommitAuditTempVersionChangeAsync(CI.Server.Plugins.TPM.PointInspection.TEMP_VERSION_CHANGE_RESPONSE)">
+            <summary>
+            将模板变更信息提交审核
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetChangingTemp">
+            <summary>
+            获取进行中的变更记录信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetTempChangeList(System.String)">
+            <summary>
+            获取指定模板的变更记录
+            </summary>
+            <param name="TempNo">模板编号</param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetTempChangeDetailsList(System.Int64)">
+            <summary>
+            获取指定模板的变更记录详情
+            </summary>
+            <param name="CTEMP_ID">变更模板ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetWaitAuditTemp">
+            <summary>
+            获取待审核模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetGYWaitAuditTemp">
+            <summary>
+            获取工艺待审核模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetAuditTempDtl(System.Int64)">
+            <summary>
+            获取变更记录模板详细
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.TempVersionChangeAuditOK(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H})">
+            <summary>
+            模板变更审核通过
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.TempVersionChangeAuditNG(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H})">
+            <summary>
+            模板变更审核驳回
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.SendMsg(System.Collections.Generic.List{CI.Server.Plugins.TPM.PointInspection.TBL_MSG_USER},System.String,System.String)">
+            <summary>
+            发送消息推送
+            </summary>
+            <param name="users"></param>
+            <param name="title"></param>
+            <param name="content"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.DelTempVersionChange(CI.Server.Plugins.TPM.PointInspection.InspectionManageController.TEMPID_OBJ)">
+            <summary>
+            撤销模板变更记录
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.TempVersionChange(CI.Server.Plugins.TPM.PointInspection.TEMP_VERSION_CHANGE_RESPONSE,SqlSugar.SqlSugarClient)">
+            <summary>
+            审核通过执行转换逻辑
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GETALLTEMP_OBJ.CNEED_PZ_CONFIRM">
+            <summary>
+            品质确认 1：需要 0：不需要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GETALLTEMP_OBJ.CTYPE">
+            <summary>
+            0设备点检，1生产部点检，默认0
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetAllTemp(CI.Server.Plugins.TPM.PointInspection.PageObj)">
+            <summary>
+            获取所有模板
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetAllWc(CI.Server.Plugins.TPM.PointInspection.PageObj)">
+            <summary>
+            获取所有工作中心
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.UpdateTempWc(CI.Server.Plugins.TPM.PointInspection.UPDATE_TEMP_WC)">
+            <summary>
+            批量绑定模板设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetWcByTempId(CI.Server.Plugins.TPM.PointInspection.PageObj1)">
+            <summary>
+            更具模板获取工作中心的数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.UnBindingTempWc(CI.Server.Plugins.TPM.PointInspection.UPDATE_TEMP_WC)">
+            <summary>
+            批量解绑模板设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetNotSelectedWc(System.Int64,System.String)">
+            <summary>
+            未选设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.GetSelectedWc(System.Int64,System.String)">
+            <summary>
+            已选设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.SaveTempWc(CI.Server.Plugins.TPM.PointInspection.UPDATE_TEMP_WC)">
+            <summary>
+            模板绑定设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.AddTempWc(CI.Server.Plugins.TPM.PointInspection.UPDATE_TEMP_WC)">
+            <summary>
+            添加模板绑定设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.DeleteTempWc(CI.Server.Plugins.TPM.PointInspection.UPDATE_TEMP_WC)">
+            <summary>
+            删除模板绑定设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.DeleteTemp(System.Int64)">
+            <summary>
+            模板删除
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionManageController.UpdateWcState(CI.Server.Plugins.TPM.PointInspection.TBL_BD_WC)">
+            <summary>
+            修改工作中心表状态禁止生成点检任务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetWcLowerDatas(System.String)">
+            <summary>
+            根据工作中心编码获取下级工作中心数据
+            </summary>
+            <param name="wcNo">工作中心编码</param>
+            <returns>下级工作中心合集</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetWcByUserId(System.String)">
+            <summary>
+            根据用户id过滤工作中心
+            </summary>
+            <param name="userId">用户id</param>
+            <returns>工作中心合集</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetWcToEqmToTem">
+            <summary>
+            车间设备模板关联报表查询
+            </summary>
+            <returns>关联数据汇总</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetEqmByWcNo(System.String,System.String)">
+            <summary>
+            根据车间编码获取设备信息
+            </summary>
+            <returns>设备信息集</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetTemByWcNo(System.String,System.String)">
+            <summary>
+            根据车间编码获取配置模板
+            </summary>
+            <returns>模板信息集</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.PostInspectionDatas(CI.Server.Plugins.TPM.PointInspection.InspectionReportController.InspectionDatasFilter)">
+            <summary>
+            获取该设备该模板该时间内的点检记录
+            </summary>
+            <returns>点检记录</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.PostInspectionProductDatas(CI.Server.Plugins.TPM.PointInspection.InspectionReportController.InspectionDatasFilter)">
+            <summary>
+            获取该设备该模板该时间内的点检记录
+            </summary>
+            <returns>点检记录</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.ExecCountInspTaskPro(System.DateTime,System.DateTime)">
+            <summary>
+            执行统计车间完成点检任务存储过程
+            </summary>
+            <param name="startTime">开始日期</param>
+            <param name="endTime">结束日期</param>
+            <returns>统计信息</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.PostInspectionDetailDatas(CI.Server.Plugins.TPM.PointInspection.InspectionReportController.InspectionDetailDatasFilter)">
+            <summary>
+            获取点检记录详细信息
+            </summary>
+            <returns>点检记录</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.PostDetailDatas(CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO)">
+            <summary>
+            获取点检记录详细信息（分白晚班的生产确认、品质确认信息）
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetEQUIPMENT_CHECK_REPORT(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            设备点检统计报表(New)
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="Condition"></param>
+            <param name="DateType"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetPRODUCTION_EQUIPMENT_CHECK_REPORT(System.String,System.String,System.String,System.String)">
+            <summary>
+            生产部设备保养点检统计报表
+            </summary>
+            <param name="ProcessName">车间编码</param>
+            <param name="WcName"></param>
+            <param name="Condition"></param>
+            <param name="StartTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetEQUIPMENT_CHECK_REPORT_HY(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            设备点检统计报表(New)
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="Condition"></param>
+            <param name="DateType"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetEQUIPMENT_CHECK_REPORT_Details(System.Int64,System.String,System.String)">
+            <summary>
+            点检记录报表产看明细
+            </summary>
+            <param name="deviceid"></param>
+            <param name="month"></param>
+            <param name="CSHIFT_NO"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetEQUIPMENT_CHECK_REPORTAllCount(System.String)">
+            <summary>
+            计算总的NG数、OK数、待检数
+            </summary>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetWorkShop(System.String)">
+            <summary>
+            获取车间信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetMachineDataByWc(System.Int64,System.String)">
+            <summary>
+            通过车间获取设备
+            </summary>
+            <param name="workShopId">车间ID</param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionReportController.GetTemplateByWorkshop(System.Int64,System.String)">
+            <summary>
+            通过设备获取模板
+            </summary>
+            <param name="wcId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionTaskController.GetChangeLog(System.Int64)">
+            <summary>
+            根据任务ID获取更改时间日志
+            </summary>
+            <param name="taskId">任务ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.InspectionTaskController.GetWorkUserList">
+            <summary>
+            设备点检信息推送获取所有车间的主管账号
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.CheckDTO.status">
+            <summary>
+            1通过，2不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO.wcNo">
+            <summary>
+            车间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO.time">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO.classes">
+            <summary>
+            0：白班，1：晚班
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO.types">
+            <summary>
+            0：全部，1：生产确认，:2：品质确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO.inspectionType">
+            <summary>
+            点检情况，0：全部，1：已点检，2：未点检
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO.productionType">
+            <summary>
+            0：全部，1：已确认，2：未确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.InspectionDataDTO.pzType">
+            <summary>
+            0：全部，1：需要确认，2：已确认，3：未确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.ProjectDTO.Project">
+            <summary>
+            维修主计划
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.DTO.ProjectDTO.ProjectDetails">
+            <summary>
+            计划详情
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CWORKSHOP_NO">
+            <summary>
+            车间编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CWORKSHOP_NAME">
+            <summary>
+            车间名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CWC_NO">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CWC_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CTEMP_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CTEMP_NO">
+            <summary>
+            模板编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CTEMP_NAME">
+            <summary>
+            模板名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CREPORT_SHOW_KIND">
+            <summary>
+            报表输出方式，1：通用报表 2：自定义报表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CNAME">
+            <summary>
+            pdf导出模板名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportTaskDto.CTYPE">
+            <summary>
+            0:设备点检，1:月度保养
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportDataRequstDto.ExportDate">
+            <summary>
+             导出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportDataRequstDto.SaveBasePath">
+            <summary>
+            文件保存路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportDataRequstDto.NoticeUserName">
+            <summary>
+            通知消息接收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportDataRequstDto.ExportTask">
+            <summary>
+            要导出的任务。单个任务导出，该字段不能为空
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportFinishedDto.ExportDate">
+            <summary>
+             导出日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportFinishedDto.Title">
+            <summary>
+            发送标题
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportFinishedDto.NoticeUserName">
+            <summary>
+            通知消息接收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ExportFinishedDto.Msg">
+            <summary>
+            消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CWC_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CWC_NO">
+            <summary>
+             设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CLINE_NO">
+            <summary>
+             线别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.WORK_SHOP">
+            <summary>
+            所属工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CDATETIME_CREATED">
+            <summary>
+             任务开始时间,对应到点检表的CTASK_STAND_TIME_S
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CITEM_FREQ">
+            <summary>
+            频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CGY_CHECK_USER">
+            <summary>
+            工艺确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CINSTANCE_ID">
+            <summary>
+            文件管控编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CNEED_PZ_CONFIRM">
+            <summary>
+            品质确认 1：需要 0：不需要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CNEED_GY_CONFIRM">
+            <summary>
+            工艺确认 1：需要 0：不需要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CTEMP_VERSION">
+            <summary>
+            模板文控编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CREMARK">
+            <summary>
+             备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CTASK_STATUS">
+            <summary>
+            0:未执行 1：已执行 2：超时未执行 3：不执行
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.CITEM_TAG">
+            <summary>
+            标签分组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.InpectItemDto.MONTHS">
+            <summary>
+            月份
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo">
+            <summary>
+            报表非表格内的参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo.TemplateName">
+            <summary>
+            模板
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo.TemplateNo">
+            <summary>
+            模板编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo.ProcessName">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo.DeviceNo">
+            <summary>
+            线别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo.DeviceName">
+            <summary>
+            设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.ReportBaseInfo.YYYYMM">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.GETWCTASKINFO.CWC_NO">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.GETWCTASKINFO.CEMPOLYEE_NO">
+            <summary>
+            员工编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.GETWCTASKINFO.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF">
+            <summary>
+            TBL_BD_FUNC_FOUR_CONF
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CORG_ID">
+            <summary>
+            关联部门ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CFLOOR">
+            <summary>
+            楼层（1/2）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CDIRECTOR_NO">
+            <summary>
+            主管ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CDIRECTOR_NAME">
+            <summary>
+            主管
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CENGINEER_GY_NO">
+            <summary>
+            工艺工程师ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CENGINEER_GY_NAME">
+            <summary>
+            工艺工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CENGINEER_PZ_NO">
+            <summary>
+            品质工程师ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CENGINEER_PZ_NAME">
+            <summary>
+            品质工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CENGINEER_WH_NO">
+            <summary>
+            维护工程师ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.CENGINEER_WH_NAME">
+            <summary>
+            维护工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_BD_FUNC_FOUR_CONF.WORKSHOP_NAME">
+            <summary>
+            车间名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA">
+            <summary>
+            保养区域表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA.CAREA_NAME">
+            <summary>
+            区域名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA.CAREA_CODE">
+            <summary>
+            区域编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA.count">
+            <summary>
+            设备数量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE">
+            <summary>
+            保养区域设备表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CDEVICE_CODE">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CDEVICE_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CMAINTENANCE_PERSON">
+            <summary>
+            保养人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CMAINTENANCE_TIME">
+            <summary>
+            保养时间（小时）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CMAINTENANCE_FREQUENCY">
+            <summary>
+            保养频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CMAINTENANCE_START_TIME">
+            <summary>
+            保养开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CMAINTENANCE_TYPE">
+            <summary>
+            保养类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_DEVICE.CAREA_CID">
+            <summary>
+            所属区域CID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS">
+            <summary>
+            保养计划详情表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS.CDEVICE_CID">
+            <summary>
+            设备CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS.CMAINTENANCE_TIME">
+            <summary>
+            保养时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS.CPROJECT_AREA_CID">
+            <summary>
+            计划区域
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS.CPROJECT_CID">
+            <summary>
+            所属计划表CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS.CDAY">
+            <summary>
+            计划具体天
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS.CMONTH">
+            <summary>
+            计划月份
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_DETAILS.CREAMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT">
+            <summary>
+            TBL_EAM_AREA_MAINTENANCE_PROJECT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPROJECT_NAME">
+            <summary>
+            计划名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPROJECT_MONTH">
+            <summary>
+            计划年月
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPROJECT_PERSON">
+            <summary>
+            计划人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPROJECT_AREA_CID">
+            <summary>
+            计划区域
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CASSET_MANAGER_NAME">
+            <summary>
+            设备经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CASSET_MANAGER_TIME">
+            <summary>
+            设备经理审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CASSET_MANAGER_STATUS">
+            <summary>
+            设备经理审核状态：0未审核，1审核通过，2审核不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPRODUCT_DEPARTMENT">
+            <summary>
+            生产部
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPRODUCT_DEPARTMENT_TIME">
+            <summary>
+            生产部会签时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CENGINEERING_DEPARTMENT">
+            <summary>
+            工艺部
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CENGINEERING_DEPARTMENT_TIME">
+            <summary>
+            工艺部会签时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPLANNING_DEPARTMENT">
+            <summary>
+            计划部
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CPLANNING_DEPARTMENT_TIME">
+            <summary>
+            计划部会签时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CTOTAL_CHECK">
+            <summary>
+            最终审核：0未审核，1审核通过，2审核不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CMANAGER_NAME">
+            <summary>
+            最终审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_AREA_MAINTENANCE_PROJECT.CMANAGER_CHECK_TIME">
+            <summary>
+            总经理审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_PM_WC_DATE.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_PM_WC_DATE.CYEAR">
+            <summary>
+            年
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_PM_WC_DATE.CMONTH">
+            <summary>
+            月
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_PM_WC_DATE.CDATE">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_PM_WC_DATE.CSHIFT">
+            <summary>
+            班次（白班夜班）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_PM_WC_DATE.CSTART_DATE">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_EAM_PM_WC_DATE.CEND_DATE">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT">
+            <summary>
+            设备点检统计报表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CPROCESS_NO">
+            <summary>
+            工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CPASS">
+            <summary>
+            合格率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CNO_PASS">
+            <summary>
+            不合格率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CACTUAL_NUM">
+            <summary>
+            实际次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CREQUIRED_NUM">
+            <summary>
+            要求次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CEQUIPMENT_NUM">
+            <summary>
+            设备数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CPASS_RATE">
+            <summary>
+            合格率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CEXECUTION_RATE">
+            <summary>
+            执行率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.Models.TBL_TPM_STATISTICS_REPORT.CDATE">
+            <summary>
+            点检时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_BD_TASK_LOG.CKIND">
+            <summary>
+            01:设备点检
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CTASK_NO">
+            <summary>
+            任务编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CTASK_TYPE">
+            <summary>
+            任务类型（自动任务、手动任务、主动任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CTASK_TAG">
+            <summary>
+            任务标签（用于区分任务属于哪一个频次的第几次任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CTASK_STATUS">
+            <summary>
+            任务状态任务状态（0待执行,1已执行,2超时,3不执行,4补录）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CNEED_PZ_CONFIRM">
+            <summary>
+            品质确认 1：需要 0：不需要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CREPORT_SHOW_KIND">
+            <summary>
+            报表输出方式，1：通用报表 2：自定义报表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CCHECK_USER">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CCHECK_TIME">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CNO_PM_TIME">
+            <summary>
+            不执行操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CNO_PM_USER_NAME">
+            <summary>
+            不执行操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CUP_CHECK_TIME">
+            <summary>
+            上次点检时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CNEXT_CHECK_TIME">
+            <summary>
+            下次点检时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CGY_CHECK_USER">
+            <summary>
+            工检确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CGY_CHECK_TIME">
+            <summary>
+            工检确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CGY_CHECK_REMARK">
+            <summary>
+            工检备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H.CGY_CHECK_STATUS">
+            <summary>
+            工检状态
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H_CHECK">
+            <summary>
+            点检确认表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H_CHECK.CTASK_ID">
+            <summary>
+            任务ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H_CHECK.CIPQC_CHECK_STATUS">
+            <summary>
+            确认状态（0待确认，1通过，2需复检）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_INSPECTION_H_CHECK.CIPQC_CHECK_REMARK">
+            <summary>
+            确认备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE.CNEED_PZ_CONFIRM">
+            <summary>
+            品质确认 1：需要 0：不需要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE.CREPORT_SHOW_KIND">
+            <summary>
+            报表输出方式，1：通用报表 2：自定义报表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE.CTYPE">
+            <summary>
+            0设备点检，1生产部点检，默认0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE.CNEED_GY_CONFIRM">
+            <summary>
+            工艺确认 0：不需要，1：需要，默认0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE.CNEED_MAINTENANCE">
+            <summary>
+            保养表： 0：不是，1：是，默认0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE_ITEMS.CINPUT_TYPE">
+            <summary>
+            输入类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMPLATE_ITEMS.CIS_CHECK_RESULT">
+            <summary>
+            是否检查结果
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H">
+            <summary>
+            模板变更记录表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H.CNEED_PZ_CONFIRM">
+            <summary>
+            品质确认 1：需要 0：不需要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H.CTYPE">
+            <summary>
+            0设备点检，1生产部点检，默认0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H.CNEED_GY_CONFIRM">
+            <summary>
+            工艺确认 0：不需要，1：需要，默认0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_EAM_PM_TEMP_CHANGE_H.CNEED_MAINTENANCE">
+            <summary>
+            保养表： 0：不是，1：是，默认0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CSERVER_SERIAL">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CDEVICE_ID">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CDEVICE_SERIAL">
+            <summary>
+            原子描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CDEVICE_NAME">
+            <summary>
+            原子描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CTAG_NAME">
+            <summary>
+            参数集
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CTAG_ID">
+            <summary>
+            测点ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CDATETIME_MODIFIED">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CDT">
+            <summary>
+            服务器时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CVALUE_TYPE">
+            <summary>
+            值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAP_CURRENT_DATA.CVALUE">
+            <summary>
+            值
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.TBL_MSG_USER">
+            <summary>
+            消息推送用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_MSG_USER.CACCOUNT">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_MSG_USER.CUSER_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.TBL_MSG_USER.CUSER_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CTASK_NO">
+            <summary>
+            任务编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CTASK_TYPE">
+            <summary>
+            任务类型（自动任务、手动任务、主动任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CTASK_TAG">
+            <summary>
+            任务标签（用于区分任务属于哪一个频次的第几次任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CTASK_STATUS">
+            <summary>
+            任务状态（0待执行,1已执行,2已关闭(未执行)）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CNEED_PZ_CONFIRM">
+            <summary>
+            品质确认 1：需要 0：不需要
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CREPORT_SHOW_KIND">
+            <summary>
+            报表输出方式，1：通用报表 2：自定义报表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CCHECK_USER">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CCHECK_TIME">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CNO_PM_TIME">
+            <summary>
+            不执行操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CNO_PM_USER_NAME">
+            <summary>
+            不执行操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.VM_EAM_PM_INSPECTION_H.CTEMPLATE_TYPE">
+            <summary>
+            模板类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.TPM.PointInspection.WC_TEMP.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.TPM.PointInspection.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.TPM.PointInspection.ToolController.GetCodeByRule(System.String)">
+            <summary>
+            通过编码规则获取编码，异常则返回GUID
+            </summary>
+        </member>
+    </members>
+</doc>

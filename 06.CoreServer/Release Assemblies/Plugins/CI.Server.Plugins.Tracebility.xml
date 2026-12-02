@@ -1,0 +1,215 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.Tracebility</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.Tracebility.TracebilityController">
+            <summary>
+            测试服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Tracebility.TracebilityController.GetTracebilityDatas(System.Int32,System.String,System.String)">
+            <summary>
+            获取追溯信息
+            </summary>
+            <param name="type"></param>
+            <param name="parentBatchNo"></param>
+            <param name="batchNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Tracebility.TracebilityController.GetParentBatchNo(System.String,System.String,System.String,System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Int32,System.Int32)">
+            <summary>
+            母卷查询接口
+            </summary>
+            <param name="factory"></param>
+            <param name="workshop"></param>
+            <param name="line"></param>
+            <param name="em"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Tracebility.TracebilityController.GetBatchNo(System.String,System.String,System.String,System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Int32,System.Int32)">
+            <summary>
+            小卷查询接口
+            </summary>
+            <param name="factory"></param>
+            <param name="workshop"></param>
+            <param name="line"></param>
+            <param name="em"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION">
+            <summary>
+            成品检验数据据表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CDATE">
+            <summary>
+            生产日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CFACTORY_CODE">
+            <summary>
+            工厂编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CFACTORY_NAME">
+            <summary>
+            工厂名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CWORKSHOP_CODE">
+            <summary>
+            车间编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CWORKSHOP_NAME">
+            <summary>
+            车间名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CLINE_CODE">
+            <summary>
+            产线编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CLINE_NAME">
+            <summary>
+            产线名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CITEM_TYPE_CODE">
+            <summary>
+            物料类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CITEM_TYPE_NAME">
+            <summary>
+            物料类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CBATCH_NO">
+            <summary>
+            生产批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CORIGINAL_WEIGHT">
+            <summary>
+            母卷重量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CFINISHED_WEIGHT">
+            <summary>
+            小卷重量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CPASS_RATE">
+            <summary>
+            合格率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CIS_VALIDITY">
+            <summary>
+            是否有效(Y/N)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CIS_REWORK">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CFINISH_TIME">
+            <summary>
+            结单时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CPARENT_BATCH_NO">
+            <summary>
+            母卷号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.COPERATION_CODE">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.COPERATION_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CEM_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CEM_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CSTART_TIME">
+            <summary>
+            小卷开卷时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CEND_TIME">
+            <summary>
+            小卷下卷时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.COPERATER_CODE">
+            <summary>
+            操作人code
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.COPERATER_NAME">
+            <summary>
+            操作人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CCATL_ITEM_CODE">
+            <summary>
+            宁德时代物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CITEM_SPECS">
+            <summary>
+            物料规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CQUANTITY">
+            <summary>
+            米数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.Tracebility.TBL_IFS_FINISH_PRODUCT_INSPECTION.CITEM_WEIGHT">
+            <summary>
+            卷重
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Test.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

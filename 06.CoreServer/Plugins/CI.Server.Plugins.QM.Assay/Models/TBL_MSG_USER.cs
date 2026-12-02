@@ -1,0 +1,25 @@
+﻿using CI.Server.Infrastructure;
+using SqlSugar;
+
+namespace CI.Server.Plugins.QM.Assay
+{
+    /// <summary>
+    /// 消息推送用户
+    /// </summary>
+    [SugarTable("TBL_MSG_USER")]
+    public class TBL_MSG_USER : ModelBase
+    {
+        /// <summary>
+        /// 账号
+        /// </summary>
+        public string CACCOUNT { get; set; }
+        /// <summary>
+        /// 姓名
+        /// </summary>
+        public string CUSER_NAME { get; set; }
+        /// <summary>
+        /// 类型
+        /// </summary>
+        public string CUSER_TYPE { get; set; }
+    }
+}

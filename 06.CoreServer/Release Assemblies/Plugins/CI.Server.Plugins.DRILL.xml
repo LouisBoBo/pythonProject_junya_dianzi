@@ -1,0 +1,1091 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.DRILL</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.GetWcInfo(System.String)">
+            <summary>
+            通过设备编码获取数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.GetMoInfo(System.String,System.String)">
+            <summary>
+            通过流程卡号获取数据
+            </summary>
+            <param name="factory"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.GetWcList(System.String,System.Int32)">
+            <summary>
+            设备弹窗
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.GetDrillBitUse(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.Nullable{System.Int64},System.Nullable{System.Int64},System.Int32@)">
+            <summary>
+            钻咀领用记录
+            </summary>
+            <param name="condition"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="EnterpriseCode"></param>
+            <param name="OrgCode"></param>
+            <param name="totalCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.SaveDrillBitUse(CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE)">
+            <summary>
+            钻咀领用记录提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.GetDrillBitRecovery(System.String,System.DateTime,System.DateTime,System.Nullable{System.Int64},System.Nullable{System.Int64})">
+            <summary>
+            钻咀回收领用记录表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.GetDrillBitDtl(System.Int64)">
+            <summary>
+            获取异常详细数据
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.UpdateDrillBit(CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE)">
+            <summary>
+            修改钻咀领用记录表
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.ApplyRecoveryDrillBit(CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE)">
+            <summary>
+            申请回收
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DRILL.DrillBitController.RecoveryDrillBit(CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE)">
+            <summary>
+            回收确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_BD_ITEM">
+            <summary>
+            TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_ITEM.CUSTOMER_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_ITEM.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_ITEM.CIS_IQC">
+            <summary>
+            是否IQC检验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_ITEM.CCUSTOMER_MATER_NO">
+            <summary>
+            客户料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_ITEM.CCUSTOMER_MATER_NAME">
+            <summary>
+            客户型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_ITEM.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_ITEM.CITEM_WEIGHT">
+            <summary>
+            产品重量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_BD_PROCESS">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_NO">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_DESC">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CIS_COUNT">
+            <summary>
+            是否过数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPARENT">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CID_PATH">
+            <summary>
+            ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CIS_ERP">
+            <summary>
+            是否同步ERP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_CONTROL_TYPE">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_SHORT_CODE">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_TYPE_ID">
+            <summary>
+            工序类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPARENT_PROCESS_ID">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_PATH">
+            <summary>
+            工序路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CPROCESS_SEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_BD_PROCESS.CIS_OUT">
+            <summary>
+            是否委外工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY">
+            <summary>
+            钻咀配送主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CPRODUCT_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CDELIVERY_USER">
+            <summary>
+            配送人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CDELIVERY_TIME">
+            <summary>
+            配送时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CRECYCLE_USER">
+            <summary>
+            回收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CRECYCLE_TIME">
+            <summary>
+            回收时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY.CSTATUS">
+            <summary>
+            1未回收、2回收
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL">
+            <summary>
+            钻咀配方明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL.CDRILL_TYPE">
+            <summary>
+            钻孔类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL.CTOOL_NO">
+            <summary>
+            刀序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL.CTOOL_KIND">
+            <summary>
+            钻孔类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL.CTOOL_SIZE">
+            <summary>
+            刀径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL.CTOOL_TYPE">
+            <summary>
+            钻咀类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL.CGRINDING_TIMES">
+            <summary>
+            研磨次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_DELIVERY_DETAIL.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_INVENTORY">
+            <summary>
+            钻咀库存
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_INVENTORY.CTOOL_SIZE">
+            <summary>
+            刀径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_INVENTORY.CGRINDING_TIMES">
+            <summary>
+            研磨次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_INVENTORY.CINVENTORY_QTY">
+            <summary>
+            库存数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CTYPE">
+            <summary>
+            1领用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CSTATUS">
+            <summary>
+            //1正常、2异常
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CAXLES_QTY">
+            <summary>
+            开机趟数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CAXLES_COUNT">
+            <summary>
+            轴数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CIS_BROAD_CAST">
+            <summary>
+            申请是否播报：Y/N
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CIS_CONFIRM">
+            <summary>
+            是否确认：Y/N
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CCONFIRM_USER">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CCONFIRM_TIME">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CIS_BROAD_CAST_CONFIRM">
+            <summary>
+            确认播报：Y/N
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CPLAN_QTY">
+            <summary>
+            总PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CLAMINATION">
+            <summary>
+            叠板数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CIS_RECOVERY">
+            <summary>
+            回收状态：0申请回收、1回收确认、2回收完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CAPPLY_RECOVERY_USER">
+            <summary>
+            申请回收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CAPPLY_RECOVERY_TIME">
+            <summary>
+            申请回收时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CRECOVERY_USER">
+            <summary>
+            回收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CRECOVERY_TIME">
+            <summary>
+            回收时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CIS_RETURN">
+            <summary>
+            是否回退：Y/N
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CRETURN_USER">
+            <summary>
+            回退人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CRETURN_TIME">
+            <summary>
+            回退时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CDRILL_BIT_STATUS">
+            <summary>
+            1已申请、2已回收、3已回退
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CIS_BROAD_CAST_RECOVERY">
+            <summary>
+            回收是否播报
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE.CIS_BROAD_CAST_RETURN">
+            <summary>
+            回退是否播报
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE_DTL.CDRILL_BIT_DIAMETER">
+            <summary>
+            直径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE_DTL.CGRIND_NUMBER">
+            <summary>
+            研磨次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE_DTL.CDRILL_BIT_TYPE">
+            <summary>
+            钻咀类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE_DTL.CQTY">
+            <summary>
+            总用量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_DRILL_BIT_USE_DTL.CAXLES_QTY">
+            <summary>
+            单轴用量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_MI_DRILL">
+            <summary>
+            TBL_MI_DRILL
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_MO">
+            <summary>
+            TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.PLAN_CSCRAP_QTY_PCS">
+            <summary>
+            待报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.PLAN_CSCRAP_QTY_PNL">
+            <summary>
+            待报废PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.PLAN_CSCRAP_QTY_SET">
+            <summary>
+            待报废SET数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.BatchControlNo">
+            <summary>
+            批量管控号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CCUT_TYPE">
+            <summary>
+            切割类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            来源单号：配料单或生产批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CMO_LOT">
+            <summary>
+            流程卡号或LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CSEQ">
+            <summary>
+            批次顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CSTATUS">
+            <summary>
+            工单状态：来源数据字典SFC_MO_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型：10正常拆卡、11返工拆卡,14 FA拆卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CPLAN_QTY_PCS">
+            <summary>
+            计划PCS数=报废数+完工数+在线数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CCOMPLETED_QTY_PNL">
+            <summary>
+            完工入库PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CSCRAP_QTY_PCS">
+            <summary>
+            报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工入库数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID：ERP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CCUST_ORDER">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CEND_CUSTOMER">
+            <summary>
+            终端客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CUST_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CFLOW_CARD_SN">
+            <summary>
+            二维码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CGL_TASK_NO">
+            <summary>
+            补料的TaskNo
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CRECOVER_NO">
+            <summary>
+            回收单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CRECOVE_STATUS">
+            <summary>
+            1外协申请发起、2撤销外协申请、3外发操作、4撤销外协、5外协回收、6外协确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_MO.CLAMINATION">
+            <summary>
+            叠板数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CIS_PRINT">
+            <summary>
+            是否打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SFC_WIP.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.VW_ERP_DrillLife.Life">
+            <summary>
+            寿命
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.VW_ERP_ENG_DrillInfo.PnlDrillQty_A">
+            <summary>
+            钻咀总数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DRILL.VW_ERP_ENG_DrillInfo.Life">
+            <summary>
+            寿命
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.VW_ERP_FLOWCARD">
+            <summary>
+            VW_ERP_FLOWCARD
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DRILL.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.ToolNo">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.ToolSize">
+            <summary>
+            钻咀直径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.GrindingTimes">
+            <summary>
+            研磨类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.CQTY">
+            <summary>
+            总用量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.CAXLES_QTY">
+            <summary>
+            单轴用量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.CUNIT_QTY">
+            <summary>
+            单刀用量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.PnlDrillQty_A">
+            <summary>
+            钻咀总数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ENGDrillInfoGrindingDTO.Life">
+            <summary>
+            寿命
+            </summary>
+        </member>
+    </members>
+</doc>

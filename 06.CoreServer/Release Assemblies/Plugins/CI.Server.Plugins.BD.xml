@@ -1,0 +1,1607 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.BD</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.BD.AssemblyController.GetAssemblyByGroup(System.String,System.String)">
+            <summary>
+            通过分组获取原子
+            </summary>
+            <param name="groupNo"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.EquipmentController.#ctor(CI.Server.Infrastructure.IUnitOfWork,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            构造方法
+            </summary>
+            <param name="unitOfWork">工作单元</param>
+            <param name="httpContext">上下文访问</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.EquipmentController.GetList(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取设备列表
+            </summary>
+            <param name="id">工作中心ID</param>
+            <param name="condition">查询关键字</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页行数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.EquipmentController.GetWcList(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取工作中心列表
+            </summary>
+            <param name="condition">查询关键字</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页行数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.EquipmentController.WcBindEquipment(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK})">
+            <summary>
+            工作中心和设备绑定
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.EquipmentController.GetLinks(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            查询工作中心和设备绑定数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.EquipmentController.DeleteLink(CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK)">
+            <summary>
+            删除工作中心和设备绑定
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController">
+            <summary>
+            条码生成服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取条码规则列表
+            </summary>
+            <param name="condition">关键字</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.Add(CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE)">
+            <summary>
+            添加条码规则
+            </summary>
+            <param name="model">条码规则</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.Update(CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE)">
+            <summary>
+            修改条码规则
+            </summary>
+            <param name="model">条码规则</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.GetLotBarcode(System.String,System.String,System.Int64,System.Int32)">
+            <summary>
+            获取LOT条码
+            </summary>
+            <param name="LotNO">批次编号</param>
+            <param name="ItemId">产品ID</param>
+            <param name="RuleType">映射类型</param>
+            <param name="Qty">个数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.GetBarcode(System.String,System.Int64)">
+            <summary>
+            获取条码
+            </summary>
+            <param name="ItemId">产品ID</param>
+            <param name="RuleType">映射类型</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.GetCodeNotMax(System.String,System.Int64,System.Int32)">
+            <summary>
+            获取条码
+            </summary>
+            <param name="ItemId">产品ID</param>
+            <param name="RuleType">映射类型</param>
+            <param name="Qty">个数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.GetCode(System.String,System.Int64,System.Int32,System.String)">
+            <summary>
+            获取条码
+            </summary>
+            <param name="ItemId">产品ID</param>
+            <param name="RuleType">映射类型</param>
+            <param name="Qty">个数</param>
+            <param name="para">参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.BuildCode(System.String,System.Int64,System.Int32,System.String)">
+            <summary>
+            获取条码
+            </summary>
+            <param name="ItemId">产品ID</param>
+            <param name="RuleType">映射类型</param>
+            <param name="Qty">个数</param>
+            <param name="para">参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.GetCodeByRuleNO(System.String,System.Int32)">
+            <summary>
+            根据规则编号获取编码
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.ItemRuleGeneratorController.GetCodeByRuleID(System.Int64,System.Collections.Generic.Dictionary{System.String,System.String},System.Int32,System.Boolean)">
+            <summary>
+            通用条码生成规则
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Controller.SupplierController">
+            <summary>
+            供应商
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.#ctor(CI.Server.Infrastructure.IUnitOfWork,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            构造方法
+            </summary>
+            <param name="unitOfWork">工作单元</param>
+            <param name="httpContext">上下文访问</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            列表查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.GetFactoryList(System.String,System.Int32,System.Int32)">
+            <summary>
+            web端使用
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.FactoryBindSupplier(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_SUPPLIER_FACTORY_LINK})">
+            <summary>
+            供应商和工厂绑定
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.GetLinks(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            查询供应商和工厂的绑定数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.DeleteSupplierLink(CI.Server.Plugins.BD.Models.TBL_BD_SUPPLIER_FACTORY_LINK)">
+            <summary>
+            删除供应商和工厂的关联
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.AddSupplier(CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO)">
+            <summary>
+            新增供应商
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.EditSupplier(CI.Server.Plugins.BD.Dto.Supplier.EditSupplierDTO)">
+            <summary>
+            修改供应商
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SupplierController.DeleteSupplier(System.Int64)">
+            <summary>
+            删除供应商
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Controller.SystemInitController">
+            <summary>
+            系统初始化配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SystemInitController.Import(System.Collections.Generic.List{CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SystemInitController.Export(CI.Server.Plugins.BD.ExportRequestParameter)">
+            <summary>
+            导出数据
+            </summary>
+            <param name="model">请求参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SystemInitController.PushData(CI.Server.Plugins.BD.ExportRequestParameter)">
+            <summary>
+            同步数据
+            </summary>
+            <param name="model">请求参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SystemInitController.GetDictionaryIds(CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT)">
+            <summary>
+            获取指定节点下的所有字典
+            </summary>
+            <param name="dict">当前选择的字典</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SystemInitController.GetDictionaryIds(System.Collections.Generic.List{CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT},CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT)">
+            <summary>
+            递归获取指定节点下的所有字典
+            </summary>
+            <param name="list">当前节点列表</param>
+            <param name="dict">当前选择的字典</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.SystemInitController.GetDictList(System.Collections.Generic.List{CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT})">
+            <summary>
+            递归获取所有字典
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Controller.TemplateFileController">
+            <summary>
+            模版文件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.TemplateFileController.#ctor(CI.Server.Infrastructure.IUnitOfWork,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Configuration.IConfiguration,Microsoft.Extensions.Logging.ILoggerFactory,CI.Server.Infrastructure.Domain.IServices.Storage.IStorageService)">
+            <summary>
+            初始化
+            </summary>  
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.TemplateFileController.GetList(System.String,System.Int32,System.Int32)">
+            <summary>
+            模版文件列表
+            </summary>
+            <param name="templateFileName">模版文件名称</param>
+            <param name="pageIndex">页数</param>
+            <param name="pageSize">条数</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.TemplateFileController.Upload(CI.Server.Plugins.BD.Dto.TemplateFile.UploadRequest)">
+            <summary>
+            上传模版文件
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.TemplateFileController.Download(CI.Server.Plugins.BD.Dto.TemplateFile.DownloadRequest)">
+            <summary>
+            下载模版文件
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.TemplateFileController.Delete(CI.Server.Plugins.BD.Dto.TemplateFile.DeleteRequest)">
+            <summary>
+            删除模版文件
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Controller.UserController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.UserController.#ctor(CI.Server.Infrastructure.IUnitOfWork,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            构造方法
+            </summary>
+            <param name="unitOfWork">工作单元</param>
+            <param name="httpContext">上下文访问</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.UserController.GetUserList(System.String)">
+            <summary>
+            用户列表
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.#ctor(CI.Server.Infrastructure.IUnitOfWork,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            构造方法
+            </summary>
+            <param name="unitOfWork">工作单元</param>
+            <param name="httpContext">上下文访问</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.FindWcByNo(System.String)">
+            <summary>
+            查找工作中心信息 By 工作中心编号
+            </summary>
+            <param name="wcNo">工作中心编号</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.GetWcList(System.String)">
+            <summary>
+            获取工作中心信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.Query(CI.Server.Plugins.BD.Dto.WCQueryConditionDto)">
+            <summary>
+            根据条件查询列表数据
+            </summary>
+            <param name="conditon">条件</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.Search(System.String)">
+            <summary>
+            工作中心条件查询接口，返回左边根节点数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.Add(CI.Server.Plugins.BD.Models.TBL_BD_WC)">
+            <summary>
+            添加
+            </summary>
+            <param name="model">模型</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.Update(CI.Server.Plugins.BD.Models.TBL_BD_WC)">
+            <summary>
+            修改
+            </summary>
+            <param name="model">模型</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.Delete(CI.Server.Plugins.BD.Models.TBL_BD_WC)">
+            <summary>
+            删除
+            </summary>
+            <param name="model">模型</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.Change(System.Int64,System.Int64,System.Int32)">
+            <summary>
+            更改位置
+            </summary>
+            <param name="rid">RID</param>
+            <param name="cid">CID</param>
+            <param name="type">类型，10：向下移动</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.ChangeState(System.Int64,System.String)">
+            <summary>
+            更改状态
+            </summary>
+            <param name="cid">CID</param>
+            <param name="state">状态，A：可用，D：禁用</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.EditHandleAsync(CI.Server.Infrastructure.FunctionResult,CI.Server.Plugins.BD.Models.TBL_BD_WC,System.Boolean)">
+            <summary>
+            异步编辑处理
+            </summary>
+            <param name="result">结果数据</param>
+            <param name="model">模型</param>
+            <param name="isAdd">是否添加</param>
+            <returns>任务，数据为父节点</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.DeleteWcAndProcessLink(CI.Server.Plugins.BD.Models.TBL_BD_WC_PROCESS_LINK)">
+            <summary>
+            删除工作中心和工序关联
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.GetWcPushPersonLink(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取消息推送部门和人员关联信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.GetWcDatas">
+            <summary>
+            获取类型为工作中心的WC表的数据，在这里对应梅州博敏的车间（或者说生产部门）
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.GetWorkShopList(System.String,System.Int32)">
+            <summary>
+            获取类型为车间的WC表的数据，在这里对应梅州博敏的车间（或者说生产部门）
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.AddWcPushPersionLink(CI.Server.Plugins.BD.TBL_BD_WC_PUSH_LINK)">
+            <summary>
+            新增消息推送部门和人员关联信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.UpdateWcPushPersionLink(CI.Server.Plugins.BD.TBL_BD_WC_PUSH_LINK)">
+            <summary>
+            更新消息推送部门和人员关联信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.DeleteWcPushPersionLink(CI.Server.Plugins.BD.TBL_BD_WC_PUSH_LINK)">
+            <summary>
+            删除消息推送部门和人员关联信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.UpdateWc(CI.Server.Plugins.BD.Models.TBL_BD_WC)">
+            <summary>
+            更新工作中心
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.WcBindProcess(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_WC_PROCESS_LINK})">
+            <summary>
+            工作中心和工序绑定
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.GetLinks(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查询工作中心绑定工序数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.Import(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_WC})">
+            <summary>
+            工作中心导入
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.GetUsers(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            弹窗获取用户信息（过滤掉已经关联的用户）
+            </summary>
+            <param name="wcId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.GetUserByWc(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            根据工作中心获取关联用户
+            </summary>
+            <param name="wcId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.AddWcUserLinks(System.Collections.Generic.List{CI.Server.Plugins.BD.TBL_BD_WC_USER_LINK})">
+            <summary>
+            新增工作中心用户关联数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.DeleteWcUserLink(CI.Server.Plugins.BD.TBL_BD_WC_USER_LINK)">
+            <summary>
+            删除工作中心用户关联数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.ChangeSeq(CI.Server.Infrastructure.Helpers.SortParams)">
+            <summary>
+            更新拖拽节点
+            </summary>
+            <param name="sortParams">排序参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.QueryJYDZ(CI.Server.Plugins.BD.Dto.WCQueryConditionDto)">
+            <summary>
+            根据条件查询列表数据
+            </summary>
+            <param name="conditon">条件</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WCController.SearchJYDZ(System.String)">
+            <summary>
+            工作中心条件查询接口，返回左边根节点数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WorkCalendarController.#ctor(CI.Server.Infrastructure.IUnitOfWork,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            构造方法
+            </summary>
+            <param name="unitOfWork">工作单元</param>
+            <param name="httpContext">上下文访问</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WorkCalendarController.Years">
+            <summary>
+            查询年度
+            </summary>
+            <returns>返回结果</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Controller.WorkCalendarController.GetMonthsByYear(System.Int32)">
+            <summary>
+            根据年份查询月份列表
+            </summary>
+            <param name="year">年份</param>
+            <returns>返回结果</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.LabelController.GetAllLabel(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取标签分组数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.LabelController.AddLabel(CI.Server.Plugins.BD.TBL_BD_TEMPLATE_GROUP)">
+            <summary>
+            添加标签数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.LabelController.UpdateLabel(CI.Server.Plugins.BD.TBL_BD_TEMPLATE_GROUP)">
+            <summary>
+            修改标签数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.LabelController.GetTemplateName(System.String,System.Int32)">
+            <summary>
+            标签分组名称下拉框
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagController.GetAllTag(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取变量信息数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagController.AddTag(CI.Server.Plugins.BD.TBL_BD_TAG)">
+            <summary>
+            添加变量信息数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagController.UpdateTag(CI.Server.Plugins.BD.TBL_BD_TAG)">
+            <summary>
+            修改变量信息数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagController.DeleteTag(CI.Server.Plugins.BD.TBL_BD_TAG)">
+            <summary>
+            删除变量信息数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagGroupController.GetAllTagGroup(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取变量分组数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagGroupController.AddTagGroup(CI.Server.Plugins.BD.TBL_BD_TAG_GROUP)">
+            <summary>
+            添加变量分组数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagGroupController.UpdateTagGroup(CI.Server.Plugins.BD.TBL_BD_TAG_GROUP)">
+            <summary>
+            修改变量分组数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagGroupController.DeleteTagGroup(CI.Server.Plugins.BD.TBL_BD_TAG_GROUP)">
+            <summary>
+            删除变量分组数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TagGroupController.GetTagName(System.String,System.Int32)">
+            <summary>
+            分组名称下拉框
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.TemplateController">
+            <summary>
+            基础数据_模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.GetAllTemplate(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取模板数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.GetTemplateGroup">
+            <summary>
+            获取标签模板分组
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.AddTemplate(CI.Server.Plugins.BD.TBL_BD_TEMPLATE)">
+            <summary>
+            添加模板数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.UpdateTemplate(CI.Server.Plugins.BD.TBL_BD_TEMPLATE)">
+            <summary>
+            修改模板数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.DeleteTemplate(CI.Server.Plugins.BD.TBL_BD_TEMPLATE)">
+            <summary>
+            删除模板数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.UploadFile(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传标签文件
+            </summary>
+            <param name="formFile"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.GetFunctionById(System.Int64)">
+            <summary>
+            获取标签模板配置数据
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.AddTemplateFunction(System.Collections.Generic.List{CI.Server.Plugins.BD.TBL_BD_TEMPLATE_FUNCTION})">
+            <summary>
+            标签模板配置
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.DeleteTemplateFunction(CI.Server.Plugins.BD.TBL_BD_TEMPLATE_FUNCTION)">
+            <summary>
+            删除模板配置
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.GetFunction(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询所有的函数
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.GetTemplateByCode(System.String)">
+            <summary>
+            根据编码获取标签模板
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.TemplateController.GetAllFunction(System.Int32,System.String)">
+            <summary>
+            获取所有函数
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Dto.CodeBuild.ExecFunction(CI.Server.Plugins.BD.Dto.RuleSegmentDto,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            动态执行方法
+            </summary>
+            <param name="item">函数配置</param>
+            <param name="dic">执行参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Dto.CodeBuild.DATE(System.Nullable{System.DateTime},System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)">
+            <summary>
+            日期函数
+            </summary>
+            <param name="date">日期(如果为空时使用当前时间)</param>
+            <param name="format">日期格式化</param>
+            <param name="startIndex">截取字符串的开始位置</param>
+            <param name="length">截取字符串的长度</param>
+            <param name="charset">字符集(为空时不处理)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Dto.CodeBuild.YEAR2CHARSET(System.Int32,System.String)">
+            <summary>
+            年份转字符集函数
+            </summary>
+            <param name="startYear">起始年份</param>
+            <param name="charset">字符集</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Dto.CodeBuild.SUBSTR(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32})">
+            <summary>
+            字符串截取
+            </summary>
+            <param name="value">字符串内容</param>
+            <param name="startIndex">截取字符串的开始位置</param>
+            <param name="length">截取字符串的长度</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Dto.CodeBuild.SUBSTR2CHARSET(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)">
+            <summary>
+            字符串截取后转字符集
+            </summary>
+            <param name="value">字符串内容</param>
+            <param name="startIndex">截取字符串的开始位置</param>
+            <param name="length">截取字符串的长度</param>
+            <param name="charset">字符集(为空时不处理)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Dto.CodeBuild.SUBSTR2STRING(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)">
+            <summary>
+            字符串截取数字
+            </summary>
+            <param name="value">字符串内容</param>
+            <param name="startIndex">截取字符串的开始位置</param>
+            <param name="length">截取字符串的长度</param>
+            <param name="outLength">输出长度(为空时不处理)</param>
+            <param name="fillChar">填充字符(为空时不处理)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CSUPPLIER_NO">
+            <summary>
+            供应商编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CSUPPLIER_SHORT_NO">
+            <summary>
+            供应商编号简写
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CSUPPLIER_SHORT">
+            <summary>
+            供应商名称简写
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CADDRESS">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CPHONE">
+            <summary>
+            联系电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CUSER">
+            <summary>
+            负责人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CEMAIL">
+            <summary>
+            邮件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.Supplier.AddSupplierDTO.CSUPPLIER_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Dto.TemplateFile.DeleteRequest">
+            <summary>
+            模版删除请求参
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.TemplateFile.DeleteRequest.Id">
+            <summary>
+            主键id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.TemplateFile.DeleteRequest.TemplateFilePath">
+            <summary>
+            模版文件路径
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Dto.TemplateFile.DownloadRequest">
+            <summary>
+            文件下载 请求参
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.TemplateFile.DownloadRequest.TemplateFilePath">
+            <summary>
+            模版文件路径
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Dto.TemplateFile.UploadRequest">
+            <summary>
+            上传文件请求参
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.TemplateFile.UploadRequest.TemplateFileName">
+            <summary>
+            模版文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.TemplateFile.UploadRequest.TemplateFileContent">
+            <summary>
+            模版文件内容
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Dto.WCQueryConditionDto">
+            <summary>
+            工作中心查询条件Dto
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.WCQueryConditionDto.ParentID">
+            <summary>
+            父ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.WCQueryConditionDto.Condition">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Dto.WorkCalendarMonthDto">
+            <summary>
+            工厂日志月份Dto
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.WorkCalendarMonthDto.MONTH">
+            <summary>
+            月份
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.WorkCalendarMonthDto.START_DAY">
+            <summary>
+            开始日
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Dto.WorkCalendarMonthDto.END_DAY">
+            <summary>
+            结束日
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.ExportRequestParameter.TypeId">
+            <summary>
+            类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.ExportRequestParameter.TypeCode">
+            <summary>
+            类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.ExportRequestParameter.Ids">
+            <summary>
+            ID列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE.CITEM_ID">
+            <summary>
+            产品/客户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE.CITEM_TYPE">
+            <summary>
+            产品/客户类型(0:客户,1:终端客户,2:产品)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE.CITEM_RULE_TYPE">
+            <summary>
+            规则类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE.CRULE_ID">
+            <summary>
+            规则ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE.CREMARK">
+            <summary>
+            规则描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.TBL_BD_PROCESS">
+            <summary>
+            工序表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.TBL_BD_FUNCTION">
+            <summary>
+            编码规则函数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_FUNCTION.CFUNCTION_NAME">
+            <summary>
+            函数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_FUNCTION.CFUNCTION_TYPE">
+            <summary>
+            函数类型(0:内置变量,1:系统变量,2:自定义变量)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_FUNCTION.CFUNCTION_DEFINITION">
+            <summary>
+            函数定义
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_FUNCTION.CFUNCTION_PARAMETER">
+            <summary>
+            函数参数定义和格式说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_FUNCTION.CSEQUENCE">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_FUNCTION.CFUNCTION_DESC">
+            <summary>
+            函数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_DETAIL.CDEFAULT_VALUE">
+            <summary>
+            默认值(测试值,用于测试预览,不要用于业务编码的生成)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_DETAIL.CNOT_MAXVALUE">
+            <summary>
+            是否禁止保存最大值(默认N)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CRULE_NO">
+            <summary>
+            规则编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CRULE_NAME">
+            <summary>
+            规则名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CRULE_GROUP_ID">
+            <summary>
+            规则分组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CSEQ">
+            <summary>
+            优先级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CEXPRESSION">
+            <summary>
+            规则表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CMIN_LENGHT">
+            <summary>
+            最小长度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CMAX_LENGTH">
+            <summary>
+            最大长度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CDATETIME_START">
+            <summary>
+            有效开始日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CDATETIME_END">
+            <summary>
+            有效结束日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_RULE_VALIDATE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.TBL_BD_TEMPLATE_FILE">
+            <summary>
+            模版文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_TEMPLATE_FILE.CTEMPLATE_FILE_NAME">
+            <summary>
+            模版文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_TEMPLATE_FILE.CTEMPLATE_FILE_PATH">
+            <summary>
+            模版文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_TEMPLATE_FILE.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.TBL_BD_WC">
+            <summary>
+            工作中心实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CWC_NO">
+            <summary>
+            编号，唯一
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CWC_NAME">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CWC_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CWC_TYPE">
+            <summary>
+            类别，取于数据字典编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CWC_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CMAP_ID">
+            <summary>
+            映射ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CPARENT">
+            <summary>
+            父ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CPARENT_WC_NO">
+            <summary>
+            父级编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CNAME_PATH">
+            <summary>
+            工作中心名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CIS_SCHEDULE">
+            <summary>
+            排产中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CIS_STATS">
+            <summary>
+            是否统计
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CWC_ROUTE_TAG">
+            <summary>
+            工站工艺两路线标志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            是否叶子节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.Parent">
+            <summary>
+            父工作中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC.Children">
+            <summary>
+            子工作中心列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Models.TBL_BD_WC.ComTree(System.Collections.Generic.ICollection{CI.Server.Plugins.BD.Models.TBL_BD_WC})">
+            <summary>
+            组合树
+            </summary>
+            <param name="coll">收藏</param>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Models.TBL_BD_WC.ComChildrenTree(System.Collections.Generic.ICollection{CI.Server.Plugins.BD.Models.TBL_BD_WC},System.Int64)">
+            <summary>
+            组合子树
+            </summary>
+            <param name="coll">收藏</param>
+            <param name="parent">父ID</param>
+            <returns>子工作中心列表</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Models.TBL_BD_WC.ComParentTree(System.Collections.Generic.ICollection{CI.Server.Plugins.BD.Models.TBL_BD_WC},CI.Server.Plugins.BD.Models.TBL_BD_WC)">
+            <summary>
+            组合父树
+            </summary>
+            <param name="coll">收藏</param>
+            <param name="parent">父工作中心</param>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK">
+            <summary>
+            工作中心设备绑定关系表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CWC_ID">
+            <summary>
+            工作中心ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CEQUIPMENT_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CWC_NO">
+            <summary>
+            工作中心编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CWC_NAME">
+            <summary>
+            工作中心名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CEQUIPMENT_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CEQUIPMENT_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WC_EQUIPMENT_LINK.CTYPE_NAME">
+            <summary>
+            设备类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.TBL_BD_WORK_CALENDAR">
+            <summary>
+            工厂日历
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WORK_CALENDAR.CCALENDAR_DAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WORK_CALENDAR.CIS_WORKING_DAY">
+            <summary>
+            类型，0：休息日，1：工作日
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WORK_CALENDAR.CWORK_TIME">
+            <summary>
+            工作日长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.TBL_BD_WORK_CALENDAR.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.VM_ALL_USER">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Models.VW_MI_PROCESS_GENERAL_INFO">
+            <summary>
+            MI参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.VW_MI_PROCESS_GENERAL_INFO.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.VW_MI_PROCESS_GENERAL_INFO.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.VW_MI_PROCESS_GENERAL_INFO.CPARAM_NO">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Models.VW_MI_PROCESS_GENERAL_INFO.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.TBL_EAM_EQUIPMENT">
+            <summary>
+            设备信息表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.TBL_EAM_EQUIPMENT_TYPE">
+            <summary>
+            设备类型表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT">
+            <summary>
+            系统初始化配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.TBL_SYS_SYSTEM_INIT.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetLikeData(System.String,System.Int32)">
+            <summary>
+            模糊搜索产品编码获取数据
+            </summary>
+            <param name="itemNo"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetProcessLinks">
+            <summary>
+            获取产品检验关联工序
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetTemplateLink">
+            <summary>
+            获取产品检验关联模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetTemplateItemLink(System.String)">
+            <summary>
+            获取产品检验关联模板项目
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetItemInspection(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品检验标准数据
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="processNo">工序编号</param>
+            <param name="templateCode">模板编号</param>
+            <param name="templateItemNo">模板项目编号</param>
+            <param name="customer">客户编号</param>
+            <param name="start">分页</param>
+            <param name="length">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetCustom(System.String)">
+            <summary>
+            客户编号下拉框
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.AddItemInspection(CI.Server.Plugins.BD.TBL_BD_ITEM_INSPECTION_STANDARD)">
+            <summary>
+            添加检验标准
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.AddItemInspectionList(System.Collections.Generic.List{CI.Server.Plugins.BD.TBL_BD_ITEM_INSPECTION_STANDARD})">
+            <summary>
+            添加检验标准（导入）
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.UpdateItemInspection(CI.Server.Plugins.BD.TBL_BD_ITEM_INSPECTION_STANDARD)">
+            <summary>
+            更新检验标准
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.DeleteItemInspection(CI.Server.Plugins.BD.TBL_BD_ITEM_INSPECTION_STANDARD)">
+            <summary>
+            删除检验标准
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetTempDatas(System.String,System.Int32)">
+            <summary>
+            获取所有模板数据
+            </summary>
+            <param name="temp"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetItemByTempID(System.Int64)">
+            <summary>
+            根据模板ID获取项目
+            </summary>
+            <param name="tempId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ItemController.GetItemData(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.MIController.GetMIProcessFlow(System.String)">
+            <summary>
+            获取产品MI工艺流程
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.MIController.GetMIProcessGeneral(System.String,System.String)">
+            <summary>
+            获取产品MI工艺流程参数
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.MIController.GetMIPressingStruct(System.String)">
+            <summary>
+            获取产品MI叠构信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.MIController.GetMIDetail(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            产品MI详细信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.SaveProcessWc(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_WC_PROCESS_LINK})">
+            <summary>
+            保存工序和工作中心关联关系
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.GetWcByProcessId(System.Int64)">
+            <summary>
+            通过工序ID获取工作中心
+            </summary>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.DelWcByProcessId(System.Int64,System.Int64)">
+            <summary>
+            移除工序关联的工作中心
+            </summary>
+            <param name="processId"></param>
+            <param name="wcId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.ImportWcProcess(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_WC_PROCESS_LINK})">
+            <summary>
+            导入工作中心和工序关联关系
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.Import(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_PROCESS})">
+            <summary>
+            工序导入接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.GetUsers(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            弹窗获取用户信息（过滤掉已经关联的用户）
+            </summary>
+            <param name="processId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.GetUserByProcess(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            根据工序获取关联用户
+            </summary>
+            <param name="processId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.AddProcessUserLinks(System.Collections.Generic.List{CI.Server.Plugins.BD.TBL_BD_PROCESS_USER_LINK})">
+            <summary>
+            新增工序用户关联数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.DeleteProcessUserLink(CI.Server.Plugins.BD.TBL_BD_PROCESS_USER_LINK)">
+            <summary>
+            删除工序用户关联数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.ProcessController.ChangeSeq(CI.Server.Infrastructure.Helpers.SortParams)">
+            <summary>
+            更新拖拽节点
+            </summary>
+            <param name="sortParams">排序参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RouteController.BulidTree(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_PROCESS})">
+            <summary>
+            双层循环
+            </summary>
+            <param name="treeNodes"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleController.GetRuleType">
+            <summary>
+            规则类型
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            产品表查询
+            </summary>
+            <param name="condition">CITEM_NO</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleController.GetRuleItem(System.Int64,System.String)">
+            <summary>
+            获取编码规则关联产品
+            </summary>
+            <param name="ruleId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleController.AddRuleItem(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE})">
+            <summary>
+            新增规则关联产品
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleController.DeleteRuleItem(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_BD_ITEM_RULE})">
+            <summary>
+            删除规则关联产品
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleController.SyncRuleItem(System.Collections.Generic.List{CI.Server.Plugins.BD.Models.TBL_SFC_PACKAGE_LABEL_LINK})">
+            <summary>
+            同步编码规则产品
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleController.Preview(CI.Server.Plugins.BD.Models.TBL_BD_RULE)">
+            <summary>
+            预览编码规则结果
+            </summary>
+            <param name="model">规则参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleGeneratorController.GetCodeByRuleID(CI.Server.Plugins.BD.Auto_Rule_Model)">
+            <summary>
+            通用条码生成规则
+            </summary>
+            <param name="ruleID"></param>
+            <param name="dicParam"></param>
+            <param name="qty"></param>
+            <param name="isUpdate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleGeneratorController.BuildCode(CI.Server.Plugins.BD.Auto_Rule_Model)">
+            <summary>
+            通用条码生成规则
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.RuleGeneratorController.UpdateMaxSequence(CI.Server.Plugins.BD.Models.TBL_BD_RULE_GENERATOR)">
+            <summary>
+            更新最大序列号
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.Main.RuleGroupController">
+            <summary>
+            Web子应用
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Main.RuleValidateController">
+            <summary>
+            Web子应用
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Main.StrategyController">
+            <summary>
+            Web子应用
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,993 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.PL</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectAuditController.GetAuditData(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            审核列表:只获取待审核状态数据
+            </summary>
+            <param name="orderCode"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectAuditController.RejectedDataRollback(System.Collections.Generic.List{CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG})">
+            <summary>
+            驳回数据回退到送检重新修改
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectAuditController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG})">
+            <summary>
+            保存审核结果-检验记录审核
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectAuditController.PushAssayReviewMsg(SqlSugar.SqlSugarClient,System.Collections.Generic.List{System.Int64},CI.Server.Infrastructure.FunctionResult)">
+            <summary>
+            消息推送
+            </summary>
+            <param name="db"></param>
+            <param name="wcIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetSubmissionReceiveProcess(System.String,System.Int32)">
+            <summary>
+            送检接收：获取工序下拉框
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetSubmissionReceive(System.String,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            送检单接收
+            </summary>
+            <param name="orderNo"></param>
+            <param name="processId"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="testItem"></param>
+            <param name="cshift"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.SubmissionReceive(System.Collections.Generic.List{CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG})">
+            <summary>
+            送检接收/驳回保存
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetSubmissionProcess(System.String,System.Int32)">
+            <summary>
+            送检清单：获取工序下拉框
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetSubmission(System.Int64,System.String,System.String,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            送检清单查询APP
+            </summary>
+            <param name="processId"></param>
+            <param name="moLot"></param>
+            <param name="itemNo"></param>
+            <param name="testItemId"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetSubmissionWeb(System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            送检清单查询WEB
+            </summary>
+            <param name="processId"></param>
+            <param name="testName"></param>
+            <param name="orderNo"></param>
+            <param name="moLot"></param>
+            <param name="itemNo"></param>
+            <param name="shift"></param>
+            <param name="jctype"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetSubmissionByItemWeb(System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            送检清单查询 WEB 分项目
+            </summary>
+            <param name="processId"></param>
+            <param name="testName"></param>
+            <param name="orderNo"></param>
+            <param name="moLot"></param>
+            <param name="itemNo"></param>
+            <param name="shift"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.SaveInspectItem(CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ)">
+            <summary>
+            保存检验项目：录入值必填
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.SaveInspectItemNotMust(CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ)">
+            <summary>
+            保存检验项目：录入值非必填
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetTemplateItemById(System.Int64)">
+            <summary>
+            通过模板ID获取项目
+            </summary>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetTestItemById(System.Int64)">
+            <summary>
+            通过Id获取测试项目
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.Save(CI.Server.Plugins.QM.PL.WS_OBJ)">
+            <summary>
+            物理实验室检验保存
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.SaveImages(System.Collections.Generic.List{CI.Server.Plugins.QM.PL.TBL_QM_PL_IMAGE})">
+            <summary>
+            检验图片上传
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.GetStandardImg(System.Int64)">
+            <summary>
+            获取检验图片
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectController.DeleteStandardImg(System.Int64)">
+            <summary>
+            删除图片
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectEditController.GetEditData(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            检验记录编辑查询
+            </summary>
+            <param name="orderCode"></param>
+            <param name="testItem"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectEditController.UpdateData(CI.Server.Plugins.QM.PL.WS_OBJ)">
+            <summary>
+            WEB页面检验记录修改
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectionRecordController.GetInspectionApp(System.Int64,System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime,System.Int32@)">
+            <summary>
+            检验记录查询APP
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectionRecordController.GetInspectionRecord(System.String,System.String,System.String,System.Nullable{System.Int64},System.String,System.String,System.String,System.Int32,System.Nullable{System.Int32},System.Int32,System.Int32,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            检验记录查询WEB
+            </summary>
+            <param name="orderCode"></param>
+            <param name="testItem"></param>
+            <param name="cmoLot"></param>
+            <param name="processId"></param>
+            <param name="customerCode"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cstatus"></param>
+            <param name="cresult">检验结果：-1全部、1合格、2不合格</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectionRecordController.GetInspectItem(System.Int64)">
+            <summary>
+            检验记录项目详情
+            </summary>
+            <param name="inspectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectionRecordController.GetInspectionRecord_APP(System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            APP送检记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectionRecordController.GetProcessList(System.String)">
+            <summary>
+            获取工序下拉框数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectionRecordController.GetShiftList(System.String)">
+            <summary>
+            获取班次下拉框数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.InspectionRecordController.DeleteData(CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG)">
+            <summary>
+            删除数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetTestItemData(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            查询测试项目数据
+            </summary>
+            <param name="processId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetUserByProcess(System.Int64,System.String)">
+            <summary>
+            获取消息推送人员
+            </summary>
+            <param name="cprocessId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.DeleteTestItemData(CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM)">
+            <summary>
+            删除测试项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.SaveTestItemData(CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM)">
+            <summary>
+            保存测试项目数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.AddTestItemData(CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM)">
+            <summary>
+            新增接口
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.ImportTestItemData(System.Collections.Generic.List{CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM})">
+            <summary>
+            导入接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetTestItemByProcess(System.Int64,System.String)">
+            <summary>
+            通过工序Id获取测试项目
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetTestItemByProcessAndOrderNo(System.Int64,System.String,System.String)">
+            <summary>
+            通过工序Id和工单获取测试项目
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetTestItemByProcessAndItemNo(System.Int64,System.String,System.String)">
+            <summary>
+            通过工序Id和产品获取测试项目
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetProcess(System.String,System.Int32)">
+            <summary>
+            获取工序信息
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetTestItemProcess">
+            <summary>
+            获取测试项目工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetItemInfo(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品型号数据
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.PhysicsTestItemController.GetLinks(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            获取测试项目关联数据
+            </summary>
+            <param name="Id">测试项目ID</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.ReportController.GetInspectionItem(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Nullable{System.Int32},System.Int64,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            检验项目查询
+            </summary>
+            <param name="customerCode"></param>
+            <param name="orderCode"></param>
+            <param name="testItem"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cstatus"></param>
+            <param name="cresult">检验结果：-1全部、1合格、2不合格</param>
+            <param name="processId"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.ReportController.GetPassRate(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            检验合格率
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.ReportController.GetProcessInspection(System.Nullable{System.Int64},System.DateTime,System.DateTime)">
+            <summary>
+            工序检验统计
+            </summary>
+            <param name="processId"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.ReportController.GetTest(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int64,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            测试
+            </summary>
+            <param name="customerCode"></param>
+            <param name="orderCode"></param>
+            <param name="testItem"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="cshift"></param>
+            <param name="cstatus"></param>
+            <param name="processId"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.ReportController.GetPLInspectionRateReport(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            物理试验合格率，做成一个页面2个tab,一个是按时间，一个是按项目
+            </summary>
+            <param name="project">time project</param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetProcessList(System.String)">
+            <summary>
+            获取工序信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetTestProcessList(System.String)">
+            <summary>
+            获取 测试项目工序信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.FindStaffInfo(System.String)">
+            <summary>
+            查询员工信息
+            </summary>
+            <param name="staffNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.FindStaffNo(System.String)">
+            <summary>
+            查询员工工号
+            </summary>
+            <param name="staffname"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetProcessByNo(System.String)">
+            <summary>
+            通过工序编码获取数据
+            </summary>
+            <param name="processNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetWcListByProcess(System.Int64,System.String)">
+            <summary>
+            通过工序ID获取设备
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetMoByProcess(System.Nullable{System.Int64},System.String)">
+            <summary>
+            通过工序对应的工单
+            </summary>
+            <param name="procesdId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetInfoByNo(System.String)">
+            <summary>
+            扫描工单获取数据
+            </summary>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetItemInfo(System.String)">
+            <summary>
+            获取产品数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.Save(CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG)">
+            <summary>
+            送检提交
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.SaveList(CI.Server.Plugins.QM.PL.WS_OBJ)">
+            <summary>
+            送检提交：工单
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.SaveList1(CI.Server.Plugins.QM.PL.WS_OBJ)">
+            <summary>
+            送检提交：产品
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.SaveList2(CI.Server.Plugins.QM.PL.WS_OBJ)">
+            <summary>
+            送检提交：其他新增
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.Update(CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG)">
+            <summary>
+            送检提交更新
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.SubmitInspectController.GetSubmitInspect(System.Int64,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            获取送检提交数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.TemplateLinkController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取物理实验室模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.TemplateLinkController.GetItemById(System.Int64)">
+            <summary>
+            通过模板ID获取关联工序
+            </summary>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.TemplateLinkController.DelItemById(System.Int64,System.Int64)">
+            <summary>
+            移除关联工序（cid=0移除全部）
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.TemplateLinkController.GetProcessList(System.String)">
+            <summary>
+            获取工序信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.TemplateLinkController.Save(System.Collections.Generic.List{CI.Server.Plugins.QM.PL.TBL_QM_TEMPLATE_LINK})">
+            <summary>
+            保存模板关联工序
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.TemplateLinkController.GetTemplateItem(System.Int64)">
+            <summary>
+            根据模板获取项目
+            </summary>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.TemplateLinkController.ImportPhysicsTemplate(System.Collections.Generic.List{CI.Server.Plugins.QM.PL.TBL_QM_TEMPLATE_LINK})">
+            <summary>
+            导入物理实验室模板关联信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ.CID">
+            <summary>
+            qm_pl_log主表id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ.CLOG_ITEM_ID">
+            <summary>
+            qm_pl_log_item 子表id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ.CSCRAP_QTY">
+            <summary>
+            报废数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ.CSTAFF_NO">
+            <summary>
+            员工工号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ.CINPUT_VALUE">
+            <summary>
+            录入值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ.CRESULT">
+            <summary>
+            结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CTEMP_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CTEMP_ITEM_ID">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CTEMPLATE_ITEM_CODE">
+            <summary>
+            项目编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CSTANDARD">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CMAX_STANDARD">
+            <summary>
+            最大值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CMIN_STANDARD">
+            <summary>
+            最小值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CMAX_WARN">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CMIN_WARN">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CREAL_MAX_STANDARD">
+            <summary>
+            实际最大值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CREAL_MIN_STANDARD">
+            <summary>
+            实际最小值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CINSPECTION_TYPE">
+            <summary>
+            检验类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CCOMPARE_SYMBOL">
+            <summary>
+            比较符
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_BD_ITEM_INSPECTION_STANDARD.CTYPE">
+            <summary>
+            1按上下限；2比较符
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.TBL_BD_PROCESS_USER_LINK">
+            <summary>
+            TBL_BD_PROCESS_USER_LINK
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.TBL_MI_PROCESS_FLOW">
+            <summary>
+            MI工艺流程信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD">
+            <summary>
+            TBL_QM_CP_INSPECT_RECORD
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD.CTEMPLATE_VERSION">
+            <summary>
+            模版版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD.CPL_STATUS">
+            <summary>
+            物理实验室检验状态
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD_ITEM">
+            <summary>
+            TBL_QM_CP_INSPECT_RECORD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD_ITEM.CINPUT_COUNT">
+            <summary>
+            结果值数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD_ITEM.CINPUT_TYPE">
+            <summary>
+            输入框类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD_ITEM.CLIST_SOURCE">
+            <summary>
+            数据项来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD_ITEM.CLIST_SOURCE_TYPE">
+            <summary>
+            数据项来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD_ITEM.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_CP_INSPECT_RECORD_ITEM.CIS_CHECK_RESULT">
+            <summary>
+            是否效验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_QM_INSPECTION_RECORD_ITEM.CIS_PHYSICS_LAB">
+            <summary>
+            是否送物理实验室
+            </summary>        
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH">
+            <summary>
+            TBL_UD_EMOBILE_PUSH
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CCLASS">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CUSER_CODE">
+            <summary>
+            用户账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CUSER_NAME">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CLOT_NO">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CMSG">
+            <summary>
+            推送消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CIS_PUSH">
+            <summary>
+            是否推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CNEED_LOCK">
+            <summary>
+            (备用字段)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CTYPE_CODE">
+            <summary>
+            类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CTYPE_NAME">
+            <summary>
+            类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CLINK_ID">
+            <summary>
+            链接ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CPUSH_USERS">
+            <summary>
+            推送用户，多个用户使用英文分号分开
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.Models.TBL_UD_EMOBILE_PUSH.CSOURCE_NAME">
+            <summary>
+            数据来源名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CSUBMIT_USER">
+            <summary>
+            送检人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CCHECK_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CRESULT">
+            <summary>
+            未送检 0 合格 1 不合格 2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CSTATUS">
+            <summary>
+            0待接收、1已接收待检验、2已检待审核，3审核通过、4审核驳回，30 接收驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CIS_LAB">
+            <summary>
+            是否送检 Y：IPQC送检过来的， N 物理实验室自己提交的,  A :成品检验送检过来的
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CTEMP_DESC">
+            <summary>
+            模板描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CFACE">
+            <summary>
+            面次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG.CPOINT">
+            <summary>
+            切片点位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG_ITEM.CTOLERANCE">
+            <summary>
+            公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG_ITEM.CRESULT">
+            <summary>
+            检验结果：1合格、2不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG_ITEM.CSUBMIT_REQUEST">
+            <summary>
+            送检要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG_ITEM.CINPUT_VALUE_COUNT">
+            <summary>
+            录入框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG_ITEM.CTEXTBOX_QTY">
+            <summary>
+            文本框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_LOG_ITEM.CSCRAP_QTY">
+            <summary>
+            报废数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM.CITEM_NAME">
+             <summary>
+            项目名称
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM.CTEXTBOX_QTY">
+            <summary>
+            文本框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM.CFREQ_ID">
+            <summary>
+            频率ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM.CPUSH_USER">
+            <summary>
+            推送人员 多个用；隔开
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM_LINK">
+            <summary>
+            测试项目关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM_LINK.CUPPER_LIMIT">
+            <summary>
+            上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM_LINK.CLOWER_LIMIT">
+            <summary>
+            下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM_LINK.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.PL.TBL_QM_PL_TEST_ITEM_LINK.CTOLERANCE">
+            <summary>
+            公差
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.Utils.CPInspectHandler">
+            <summary>
+            回写 成品检验 项目 处理程序  服务间的事件 处理后面可以换成 MQ
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.Utils.CPInspectHandler.CPInspectNotifyAsync(System.String,System.String,CI.Server.Plugins.QM.PL.INSPECT_ITEM_OBJ)">
+            <summary>
+            
+            </summary>
+            <param name="inspectCode"></param>
+            <param name="templateItemCode"></param>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.PL.Utils.CPResultHandler">
+            <summary>
+            回写 成品检验 结果 处理程序  服务间的事件 处理后面可以换成 MQ
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.PL.Utils.CPResultHandler.CPInspectNotifyAsync(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            回写通知
+            </summary>
+            <param name="inspectCode"></param>
+            <param name="result"></param>
+            <param name="isokAudit"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

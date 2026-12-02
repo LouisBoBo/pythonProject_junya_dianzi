@@ -1,0 +1,993 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.APS.PreScheduling</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.Controllers.ReportController">
+            <summary>
+            报表控制器
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Controllers.ReportController.GetPIDatas(System.String,System.String)">
+            <summary>
+            获取订单PI值
+            </summary>
+            <param name="soNo">销售订单</param>
+            <param name="itemNo">料号</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Controllers.ReportController.GetPILot(CI.Server.Plugins.APS.PreScheduling.Controllers.ReportModel)">
+            <summary>
+            获取LOT数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.Controllers.TaskController">
+            <summary>
+            产品类型设置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Controllers.TaskController.RunOnce">
+            <summary>
+            执行一次预排任务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Controllers.TaskController.WipSnapShot">
+            <summary>
+            创建WIP快照
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Controllers.TaskController.WipCalculate">
+            <summary>
+            WIP计算
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Controllers.TaskController.MoveStdCapDetail">
+            <summary>
+            迁移有效数据到详情
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Controllers.TaskController.AmountProcessStdCap">
+            <summary>
+            统计标准产能
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_CAPACITY_PROCESS">
+            <summary>
+            工序-产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_CAPACITY_PROCESS.CPROCESS_ID">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_CAPACITY_PROCESS.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能/时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_CAPACITY_PROCESS.CSTD_CAP_PER_MINUTE">
+            <summary>
+            标准产能/分
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_CAPACITY_PROCESS.CIS_KEY">
+            <summary>
+            关键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_CAPACITY_PROCESS.CIS_BOTTLENECK">
+            <summary>
+            瓶颈
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING">
+            <summary>
+            产品类型-产能设置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING.CPRODUCT_TYPE_ID">
+            <summary>
+            TBL_BD_ITEM_TYPE, CITEM_TYPE_NO = '10000'
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING.CSTD_CAP_EQUIVALENT">
+            <summary>
+            标准产能当量
+            将LOT对应PNL数转换成 std-pnl 数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_ITEM">
+            <summary>
+            TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_ITEM.CITEM_WEIGHT">
+            <summary>
+            产品重量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_NO">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_DESC">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CIS_COUNT">
+            <summary>
+            是否过数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPARENT">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CID_PATH">
+            <summary>
+            ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CIS_ERP">
+            <summary>
+            是否同步ERP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_CONTROL_TYPE">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_SHORT_CODE">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_TYPE_ID">
+            <summary>
+            工序类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPARENT_PROCESS_ID">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_PATH">
+            <summary>
+            工序路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_SEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PROCESS.CIS_OUT">
+            <summary>
+            是否委外工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MI_PROCESS_FLOW">
+            <summary>
+            MI工艺流程信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO">
+            <summary>
+            TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            来源单号：配料单或生产批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CMO_LOT">
+            <summary>
+            流程卡号或LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSEQ">
+            <summary>
+            批次顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSTATUS">
+            <summary>
+            工单状态：来源数据字典SFC_MO_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型：10正常拆卡、11返工拆卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CPLAN_QTY_PCS">
+            <summary>
+            计划PCS数=报废数+完工数+在线数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.BatchControlNo">
+            <summary>
+            流程管控批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSCRAP_QTY_PCS">
+            <summary>
+            报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工入库数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID：ERP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CCUST_ORDER">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CEND_CUSTOMER">
+            <summary>
+            终端客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CUST_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CSCRAP_QTY_PNL">
+            <summary>
+            报废数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_MO.CCUT_TYPE">
+            <summary>
+            切割类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL">
+            <summary>
+            TBL_SFC_SO_DETAIL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CAREA">
+            <summary>
+            下单面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CSPARE_QTY">
+            <summary>
+            备品数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CRETURN_QTY">
+            <summary>
+            已退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CORDER_NO">
+            <summary>
+            销售订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CCUSTOMER_ID">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CMARKET_DATETIME">
+            <summary>
+            市场交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CBATCH_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CPRODUCT_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CQTY">
+            <summary>
+            批次数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CPNL_QTY">
+            <summary>
+            订单数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CSET_QTY">
+            <summary>
+            订单数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CCOMPLETED_QTY">
+            <summary>
+            订单完工数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CUNIT">
+            <summary>
+            交货单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CDELIVERED_QTY">
+            <summary>
+            已出货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CSTATUS">
+            <summary>
+            订单状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CPLAN_DATETIME">
+            <summary>
+            计划交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CDELIVERY_DATETIME">
+            <summary>
+            出货日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CIS_FINISH">
+            <summary>
+            是否出货完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CORDER_NO_BATCH_NO">
+            <summary>
+            订单批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_SO_DETAIL.CTASK_NO">
+            <summary>
+            任务编号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.ModelsBorrow.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP">
+            <summary>
+            预排工序产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP.CPRE_SCH_TASK_ID">
+            <summary>
+            任务ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP.CPROCESS_ID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP.CSUPPLY_STD_CAP">
+            <summary>
+            提供 总【标准产能】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP.CIN_PRODUCTION_STD_CAP">
+            <summary>
+            在制 总【标准产能】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP.CEXPECTED_OCCUPY_STD_CAP">
+            <summary>
+            预计进入 总【标准产能】
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL">
+            <summary>
+            预排工序产能详情
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CPRE_SCH_PROCESS_CAP_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CLOT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CSALE_ORDER_ID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CPRODUCT_ID">
+            <summary>
+            ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CPRODUCT_TYPE_ID">
+            <summary>
+            ITEM_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CLOT_PNL">
+            <summary>
+            pnl 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CLOT_AREA">
+            <summary>
+            m2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CLOT_STD_CAP">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CLOT_STD_CAP_USED_HOUR">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CTYPE">
+            <summary>
+            10 在制，12 预计进入
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CLOT_PI">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CSALE_ORDER_PI">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_PROCESS_CAP_DETAIL.CPRIORIRT">
+            <summary>
+            10 正常， 12 加急
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK">
+            <summary>
+            预排任务
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK.CIS_VALID">
+            <summary>
+            有效
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK.CSDT_WIP_CAL">
+            <summary>
+            wip 计算 - 开始
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK.CEDT_WIP_CAL">
+            <summary>
+            wip 计算 - 完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK.CSDT_DETAIL_MOVE">
+            <summary>
+            详情移动 - 开始
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK.CEDT_DETAIL_MOVE">
+            <summary>
+            详情移动 - 完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK.CSDT_PROCESS_AMOUNT">
+            <summary>
+            工序求总 - 开始
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_TASK.CEDT_PROCESS_AMOUNT">
+            <summary>
+            工序求总 - 完成
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE">
+            <summary>
+            预排 WIP 计算
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CPRE_SCH_WIP_SNAPSHOOT_ID">
+            <summary>
+            预排 WIP 快照ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CLOT">
+            <summary>
+            LOT 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CLOT_DELIVERY_DATE">
+            <summary>
+            LOT 交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CSALE_ORDER_ID">
+            <summary>
+            销售订单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CSALE_ORDER_DELIVERY_DATE">
+            <summary>
+            销售订单 交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CPRODUCT_ID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CPRODUCT_TYPE_ID">
+            <summary>
+            产品类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CPROCESS_ID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CPROCESS_STD_CAP">
+            <summary>
+            工序标准产能 std_cap / minute  
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CPROCESS_SEQ">
+            <summary>
+            工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CLOT_PNL">
+            <summary>
+            pnl 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CLOT_AREA">
+            <summary>
+            m2
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CLOT_USED_STD_CAP">
+            <summary>
+            LOT 使用标准产能数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CLOT_USED_MINUTES_FOR_CURRENT">
+            <summary>
+            当前用时（分）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_CALCULATE.CLOT_USED_MINUTES_TOTAL">
+            <summary>
+            累积用时（分）
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_SNAPSHOOT">
+            <summary>
+            预排 WIP 快照
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.PreScheduling.Models.TBL_APS_PRE_SCH_WIP_SNAPSHOOT.CPRE_SCH_TASK_ID">
+            <summary>
+            预排任务
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.PreScheduling.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.PreScheduling.Utils.SpQuery.QueryData(System.Int32,System.String,SqlSugar.ISqlSugarClient)">
+            <summary>
+            通过存储过程获取数据
+            </summary>
+            <param name="type"></param>
+            <param name="orderNo"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

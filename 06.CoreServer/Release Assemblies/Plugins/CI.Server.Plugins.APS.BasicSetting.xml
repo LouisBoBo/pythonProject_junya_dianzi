@@ -1,0 +1,1416 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.APS.BasicSetting</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Controllers.ProcessCycleTimeController">
+            <summary>
+            工序周期
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProcessCycleTimeController.List(CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeListSearch)">
+            <summary>
+            列表查询
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProcessCycleTimeController.ListWithType(CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeListSearch)">
+            <summary>
+            列表查询
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProcessCycleTimeController.Save(CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto)">
+            <summary>
+            保存
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProcessCycleTimeController.DeleteByProcess(CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDelete)">
+            <summary>
+            删除
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProcessCycleTimeController.GetProcess(System.String)">
+            <summary>
+            查询工序
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeRouteController">
+            <summary>
+            产品类型途程
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeRouteController.List(CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListSearch)">
+            <summary>
+            列表查询
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeRouteController.Save(CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteAddEditDto)">
+            <summary>
+            保存
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeRouteController.Details(System.Int64)">
+            <summary>
+            详情
+            </summary>
+            <param name="ptrId">ProductTypeRouteId</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeRouteController.ProductTypeList(System.String)">
+            <summary>
+            产品类型列表
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeSettingsController">
+            <summary>
+            产品类型设置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeSettingsController.List(CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsListSearch)">
+            <summary>
+            标准产能当量列表查询
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeSettingsController.Save(CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsEditDto)">
+            <summary>
+            保存
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.ProductTypeSettingsController.SyncRoute">
+            <summary>
+            同步途程
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController">
+            <summary>
+            标准产能
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.SUTYPE_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.SUTYPE_SMART_UNIT_CLASS">
+            <summary>
+            智能单元类
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.BatchUpdateEquipments(CI.Server.Plugins.APS.BasicSetting.Dto.EquipmentStdCapBatchUpdateDto)">
+            <summary>
+            更新设备
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetEquipmentDetail(System.Int64)">
+            <summary>
+            获取设备标准产能
+            </summary>
+            <param name="wcId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.UpdateEquipment(CI.Server.Plugins.APS.BasicSetting.Dto.EquipmentStdCapUpdateDto)">
+            <summary>
+            更新设备
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetProcessStdCapDetail(System.Int64)">
+            <summary>
+            获取工序标准产能
+            </summary>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.UpdateProcessProperty(CI.Server.Plugins.APS.BasicSetting.Dto.ProcessStdCapPropertyUpdateDto)">
+            <summary>
+            更新工序
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.RefreshProcess(System.Int64)">
+            <summary>
+            刷新关联工序
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.RefreshProcess(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            刷新关联工序,批量
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.RefreshSmartUnit(System.Int64)">
+            <summary>
+            刷新关联智能单元+类
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.RefreshSmartUnit(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            刷新关联智能单元+类，批量
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.RefreshWorkCenter(System.Int64)">
+            <summary>
+            刷新关联工位
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.RefreshWorkCenter(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            刷新关联工位, 批量
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetCapProcess(System.Int64)">
+            <summary>
+            获取标准Process 
+            </summary>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetCapWc(System.Int64)">
+            <summary>
+            获取标准WC
+            </summary>
+            <param name="wcId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetCapSu(System.Int64)">
+            <summary>
+            获取标准SU
+            </summary>
+            <param name="suId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetProcessCapList(CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListSearch)">
+            <summary>
+            工序产能列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.UpdateProcessCap(CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto)">
+            <summary>
+            更新工序产能
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetWcCapList(CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListSearch)">
+            <summary>
+            工位产能列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetSuCapList(CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListSearch)">
+            <summary>
+            智能单元类列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetEquipmentCapListByProcess(System.Int64,System.String,System.Boolean)">
+            <summary>
+            工序设备列表0
+            </summary>
+            <param name="processId">工序ID</param>
+            <param name="condition">模糊查询</param>
+            <param name="isCapZero">0标准产能</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetEquipmentCapListByWc(System.Int64)">
+            <summary>
+            工位设备列表1
+            </summary>
+            <param name="wcId">工位ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Controllers.StandardCapacityController.GetEquipmentCapListBySu(System.Int64)">
+            <summary>
+            智能单元/智能单元类-设备列表2
+            </summary>
+            <param name="suId">智能单元id</param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.PageInput`1.Filter">
+            <summary>
+            查询条件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto">
+            <summary>
+            工序生产周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CID">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CPROCESS_NO">
+            <summary>
+            工序NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CTYPE">
+            <summary>
+            类型，10量产，12样品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CUSED_HOURS">
+            <summary>
+            用时（小时）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CUSED_MINUES">
+            <summary>
+            用时（分钟）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CNORMAL_RATIO">
+            <summary>
+            一般系数，急件不乘系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDto.CTIMEOUT">
+            <summary>
+            超时（H）
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeList">
+            <summary>
+            列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeList.ProcessName">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeList.TypeStr">
+            <summary>
+            类型名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeList.UsedHours">
+            <summary>
+            用时（小时）展示使用
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList">
+            <summary>
+            类型列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.ProcessCode">
+            <summary>
+            工序Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.ProcessName">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.MassCID">
+            <summary>
+            记录ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.MassType">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.MassUsedHours">
+            <summary>
+            标准用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.MassNormalUsedHours">
+            <summary>
+            常规用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.MassRemark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.SampleCID">
+            <summary>
+            主键ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.SampleType">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.SampleUsedHours">
+            <summary>
+            标准用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.SampleNormalRatio">
+            <summary>
+            系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.SampleNormalUsedHours">
+            <summary>
+            常规用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.SampleRemark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeWithTypeList.CTIMEOUT">
+            <summary>
+            超时（H）
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeListSearch">
+            <summary>
+            列表查询
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessCycleTimeDelete">
+            <summary>
+            删除
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListSearch">
+            <summary>
+            列表查询
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteAddEditDto">
+            <summary>
+            途程新增
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteAddEditDto.CID">
+            <summary>
+            PKId
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteAddEditDto.CPRODUCT_TYPE_ID">
+            <summary>
+            产品类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteAddEditDto.ProcessList">
+            <summary>
+            途程工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDto">
+            <summary>
+            工序，顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDto.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDto.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDto.CPROCESS_NAME">
+            <summary>
+            工序名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDto.CSEQ">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListDto">
+            <summary>
+            产品类型途程列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListDto.ProductTypeName">
+            <summary>
+            产品类型名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListDto.StdMassUsedDays">
+            <summary>
+            批量用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListDto.StdSampleUsedDays">
+            <summary>
+            样品用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListDto.ProcessAmount">
+            <summary>
+            途程数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListDto.UnValidDate">
+            <summary>
+            失效时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteListDto.UnValidUser">
+            <summary>
+            失效操作员
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteDetailDto">
+            <summary>
+            产品类型途程详情
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeRouteDetailDto.ProcessList">
+            <summary>
+            途程-工序列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDetailDto">
+            <summary>
+            工序,顺序,详情
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDetailDto.MassUsedHours">
+            <summary>
+            标准用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDetailDto.MassNormalUsedHours">
+            <summary>
+            常规用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDetailDto.SampleUsedHours">
+            <summary>
+            标准用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDetailDto.SampleNormalRatio">
+            <summary>
+            系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessSeqDetailDto.SampleNormalUsedHours">
+            <summary>
+            常规用时
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeSimpleListDto">
+            <summary>
+            产品类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProductTypeSimpleListDto.CITEM_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsList">
+            <summary>
+            列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsList.CID">
+            <summary>
+            系数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsList.CPRODUCT_TYPE_ID">
+            <summary>
+            产品类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsList.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsList.CSTD_CAP_EQUIVALENT">
+            <summary>
+            标准产能当量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsEditDto">
+            <summary>
+            编辑
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsEditDto.CPRODUCT_TYPE_ID">
+            <summary>
+            产品类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsEditDto.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSettingsEditDto.CSTD_CAP_EQUIVALENT">
+            <summary>
+            标准产能当量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.EquipmentStdCapBatchUpdateDto">
+            <summary>
+            批量设备更新
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.EquipmentStdCapUpdateDto">
+            <summary>
+            单设备更新
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessStdCapPropertyUpdateDto">
+            <summary>
+            工序标准产能属性更新
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessStdCapPropertyUpdateDto.CPROCESS_ID">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessStdCapPropertyUpdateDto.CIS_KEY">
+            <summary>
+            关键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.ProcessStdCapPropertyUpdateDto.CIS_BOTTLENECK">
+            <summary>
+            瓶颈
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListSearch">
+            <summary>
+            工序产能列表 查询
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto">
+            <summary>
+            工序产能 列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.ProcessId">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CPROCESS_NAME">
+            <summary>
+            工序名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CIS_KEY">
+            <summary>
+            关键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CIS_BOTTLENECK">
+            <summary>
+            瓶颈
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.WcAmount">
+            <summary>
+            设备数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapProcessListDto.CPRODUCT_STD_CAP_PER_HOUR">
+            <summary>
+            单料号最大产能/24时
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListSearch">
+            <summary>
+            工位产能列表 查询
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto">
+            <summary>
+            工序，工位产能列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.CID">
+            <summary>
+            TBL_APS_CAPACITY_WC
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.ProcessId">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.ProcessName">
+            <summary>
+            工序名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.CWC_ID">
+            <summary>
+            工位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.CWC_NAME">
+            <summary>
+            工位名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.CWC_NO">
+            <summary>
+            工位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapWcListDto.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListSearch">
+            <summary>
+            智能单元类，智能单元产能列表 查询
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto">
+            <summary>
+            智能单元类，智能单元产能列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.CID">
+            <summary>
+            TBL_APS_CAPACITY_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.SmartUnitClassId">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.SmartUnitClassName">
+            <summary>
+            智能单元类名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.SmartUnitClassCode">
+            <summary>
+            智能单元类编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.SmartUnitClassStdCapPerHour">
+            <summary>
+            智能单元类标准产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.CSU_ID">
+            <summary>
+            智能单元ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.CSMART_UNIT_NAME">
+            <summary>
+            智能单元名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.CSMART_UNIT_NO">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapSuListDto.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapEquipmentListDto">
+            <summary>
+            设备产能列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapEquipmentListDto.CID">
+            <summary>
+            TBL_APS_CAPACITY_WC
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapEquipmentListDto.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapEquipmentListDto.CWC_NAME">
+            <summary>
+            设备名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapEquipmentListDto.CWC_NO">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Dto.StdCapEquipmentListDto.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Enums.ProcessCycleTimeTypeEnum">
+            <summary>
+            生产周期类型
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.BasicSetting.Enums.ProcessCycleTimeTypeEnum.MassProducting">
+            <summary>
+            量产
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.BasicSetting.Enums.ProcessCycleTimeTypeEnum.Sample">
+            <summary>
+            样品
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NO">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_DESC">
+            <summary>
+            智能单元描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_TYPE">
+            <summary>
+            类型：1智能单元类、2智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CPARENT">
+            <summary>
+            父级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CEXPRESSION">
+            <summary>
+            权重规则
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_SMART_UNIT.CWEIGHT">
+            <summary>
+            权重
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_NO">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_DESC">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPARENT">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CID_PATH">
+            <summary>
+            ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CIS_ERP">
+            <summary>
+            是否同步ERP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_CONTROL_TYPE">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_SHORT_CODE">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_TYPE_ID">
+            <summary>
+            工序类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPARENT_PROCESS_ID">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_PATH">
+            <summary>
+            工序路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_SEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CIS_OUT">
+            <summary>
+            是否委外工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_PROCESS.CIS_COUNT">
+            <summary>
+            是否过数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_WC.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            是否叶子节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_WC.CSU_ID">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE">
+            <summary>
+            TBL_BD_ITEM_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CITEM_TYPE_NO">
+            <summary>
+            类别代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CITEM_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CITEM_TYPE_BARCODE">
+            <summary>
+            类别条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CITEM_CONTROL_TYPE">
+            <summary>
+            管控方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CPARENT_TYPE_ID">
+            <summary>
+            上级分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CITEM_TYPE_PATH">
+            <summary>
+            类别路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.ModelsBorrow.TBL_BD_ITEM_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS">
+            <summary>
+            工序-产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS.CPROCESS_ID">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能/24时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS.CSTD_CAP_PER_MINUTE">
+            <summary>
+            标准产能/分
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS.CIS_KEY">
+            <summary>
+            关键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS.CIS_BOTTLENECK">
+            <summary>
+            瓶颈
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_PROCESS.CPRODUCT_STD_CAP_PER_HOUR">
+            <summary>
+            单料号最大产能/24时
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_SMART_UNIT">
+            <summary>
+            智能单元-类-产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_SMART_UNIT.CSU_ID">
+            <summary>
+            TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_SMART_UNIT.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能/时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_SMART_UNIT.CSTD_CAP_PER_MINUTE">
+            <summary>
+            标准产能/分
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_WC">
+            <summary>
+            工位-产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_WC.CWC_ID">
+            <summary>
+            TBL_BD_WC
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_WC.CSTD_CAP_PER_HOUR">
+            <summary>
+            标准产能/时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_CAPACITY_WC.CSTD_CAP_PER_MINUTE">
+            <summary>
+            标准产能/分
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME">
+            <summary>
+            工序周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME.CTYPE">
+            <summary>
+            类型，10量产，12样品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME.CUSED_MINUES">
+            <summary>
+            用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME.CNORMAL_RATIO">
+            <summary>
+            一般系数，急件不乘系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME.CTIMEOUT">
+            <summary>
+            超时（H）
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME_LOG">
+            <summary>
+            工序周期-日志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME_LOG.CACTION_STR">
+            <summary>
+            动作str
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME_LOG.CLOG_CREATE_DATETIME">
+            <summary>
+            日志创建时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PROCESS_CYCLE_TIME_LOG.CLOG_CREATE_USER">
+            <summary>
+            日志创建人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING">
+            <summary>
+            产品类型-产能设置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING.CPRODUCT_TYPE_ID">
+            <summary>
+            TBL_BD_ITEM_TYPE, CITEM_TYPE_NO = '10000'
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_CAPACITY_SETTING.CSTD_CAP_EQUIVALENT">
+            <summary>
+            标准产能当量
+            将LOT对应PNL数转换成 std-pnl 数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE">
+            <summary>
+            产品类型途程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE.CPRODUCT_TYPE_ID">
+            <summary>
+            TBL_BD_ITEM_TYPE, CITEM_TYPE_NO = '10000'
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE.CIS_VALID">
+            <summary>
+            是否有效
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE_PROCESS">
+            <summary>
+            产品类型途程工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE_PROCESS.CPRODUCT_TYPE_ROUTE_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE_PROCESS.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE_PROCESS.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_APS_PRODUCT_TYPE_ROUTE_PROCESS.CSEQ">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CMO_LOT">
+            <summary>
+            工单批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CSEQ">
+            <summary>
+            工单批次中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CSTATUS">
+            <summary>
+            工单状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CWC_ID">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CITEM_ID">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Models.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.BasicSetting.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Utils.EnumberEntity.Description">
+            <summary>
+            枚举的描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Utils.EnumberEntity.Name">
+            <summary>
+            枚举名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.BasicSetting.Utils.EnumberEntity.Value">
+            <summary>
+            枚举对象的值
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Utils.EnumHelper.GetDesc(System.Enum)">
+            <summary>
+            获得描述
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Utils.EnumHelper.GetDescription(System.Enum)">
+            <summary>
+            获得描述
+            </summary>
+            <param name="value">枚举</param>
+            <returns>描述内容</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.BasicSetting.Utils.SpQuery.QueryData(System.Int32,System.String,SqlSugar.ISqlSugarClient)">
+            <summary>
+            通过存储过程获取数据
+            </summary>
+            <param name="type"></param>
+            <param name="orderNo"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

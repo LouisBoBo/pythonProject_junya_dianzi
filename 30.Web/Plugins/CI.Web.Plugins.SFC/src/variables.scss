@@ -1,0 +1,39 @@
+// 公共颜色
+/* 改变主题色变量$mainBg */
+
+
+@import './assets/style/common.scss';
+
+body {
+  //  height: 100%;
+   // margin: -8px;
+}
+
+html {
+    height: 100%;
+}
+#appSFC {
+    .el-button {
+        height: 32px; 
+    }
+    .iconbutton {
+        width: 32px;
+        height: 32px; 
+        padding: 0;
+        text-align: center;
+    }
+} 
+.vxe-toolbar {
+    // padding-right: 10px !important;
+
+}
+.searchInput {
+    width: 180px!important; 
+    margin: 0 10px;
+    height: 32px;
+    .el-input__inner {
+        height: 32px;
+        line-height: 32px;
+    }
+}
+

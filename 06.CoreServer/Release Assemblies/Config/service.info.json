@@ -1,0 +1,8 @@
+{
+  "ServiceName": "CI.Server",
+  "ServiceId": 2750521490197811,
+  "Host": "http://127.0.0.1",
+  "Port": "6683",
+  "IS_LOG_SQL": "Y",
+  "SERVICE_LOG": "N"
+}

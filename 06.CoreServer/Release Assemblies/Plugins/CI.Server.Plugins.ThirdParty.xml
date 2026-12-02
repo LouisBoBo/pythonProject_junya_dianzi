@@ -1,0 +1,1708 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.ThirdParty</name>
+    </assembly>
+    <members>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.Api.WORKORDER_ADD">
+            <summary>
+            新任务 POST
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode">
+            <summary>
+            TBL_SYS_PARAM，TBL_SYS_PARAM_TYPE
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode.DEFAULT_TYPE">
+            <summary>
+            基础类型
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode.PARAM_BASIC_URL">
+            <summary>
+            基础服务地址
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode.PARAM_FTP_URL">
+            <summary>
+            VegaFtpUrl
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode.PARAM_FTP_ACCOUNT">
+            <summary>
+            维嘉FTP用户名
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode.PARAM_FTP_PASSWORD">
+            <summary>
+            维嘉FTP密码
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode.PARAM_FTP_DRILL_PARAM_PATH">
+            <summary>
+            FTP钻孔参数路径
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Consts.VegaConsts.MesCode.PARAM_FTP_DRILL_BELT_PATH_ATTACH">
+            <summary>
+            FTP钻带路径附加
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Controllers.VegaController.SUTYPE_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Controllers.VegaController.SUTYPE_SMART_UNIT_CLASS">
+            <summary>
+            智能单元类
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.ThirdParty.Controllers.VegaController.VEGA_SMART_UNIT_CLASS">
+            <summary>
+            VEGA钻机 智能单元类编码
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ThirdParty.Controllers.VegaController.GetDrillRecipes(CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeInput)">
+            <summary>
+            获取钻机配方
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.ThirdParty.Controllers.VegaController.GetDrillRecipesManual(CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualInput)">
+            <summary>
+            获取钻机配方手动 todo!!
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.ThirdParty.Controllers.VegaController.RecordDrillWorkItems(CI.Server.Plugins.ThirdParty.Dto.Mes.RecordDrillWorkItemsInput)">
+            <summary>
+            记录钻机工作项
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.ThirdParty.Controllers.VegaController.GetDrillMesInfo(CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillMesInfoInput)">
+            <summary>
+            获取钻机MES信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.ThirdParty.Controllers.VegaController.GetBaseUrl">
+            <summary>
+            获取Vega服务主地址
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.ThirdParty.Controllers.VegaController.SendDrillTask(CI.Server.Plugins.ThirdParty.Dto.Vega.SendDrillTask)">
+            <summary>
+            下发钻机任务，由EAP收到上PIN机的首框信号后调用。
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.ActionLogBasic">
+            <summary>
+            基础
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.ActionLogNewDto">
+            <summary>
+            新增
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.ActionLogUpdateDto">
+            <summary>
+            更新
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkShopPlanLotDto">
+            <summary>
+            工作单元计划，每次只排1单，调用方考虑循环
+            动作的触发: 载具进暂存区 -> 工位 -> 智能单元类 -> 智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkShopPlanLotDto.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkShopPlanLotDto.CarrierCode">
+            <summary>
+            make sure the equal
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.LotInfoToFindWorkUnitDto">
+            <summary>
+            寻找工作单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.LotInfoToFindWorkUnitDto.Lot">
+            <summary>
+            lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.LotInfoToFindWorkUnitDto.ProductCode">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.LotInfoToFindWorkUnitDto.WorkOrderCode">
+            <summary>
+            工单编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.FindedWorkUnitDto">
+            <summary>
+            找到的工作单元
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotDto">
+            <summary>
+            智能单元+lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotDto.WorkUnitCode">
+            <summary>
+            工作单元，[智能单元]编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotDto.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotDto.CarrierCode">
+            <summary>
+            载具编码，一般情况lot 1：1 载具。但存在情况，1 lot：N 载具。 
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotMoveDto">
+            <summary>
+            lot移动，在目标Lot前
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotMoveDto.LotTarget">
+            <summary>
+            目标Lot
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotDoneOutDto">
+            <summary>
+            lot 完工/出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotDoneOutDto.IsDone">
+            <summary>
+            true = lotdone, false = lotout
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitLotResetDto">
+            <summary>
+            lot 重置
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitPlanListSearchDto">
+            <summary>
+            工作单元排单查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitPlanListSearchDto.Condition">
+            <summary>
+            条件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitPlanListSearchDto.CWC_Id">
+            <summary>
+            工位Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitPlanListSearchDto.SmartUnitClassId">
+            <summary>
+            智能单元类Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitPlanListSearchDto.SmartUnitId">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitDoneListSearchDto">
+            <summary>
+            工作单元完单查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitDoneListSearchDto.CWC_Id">
+            <summary>
+            工位Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitDoneListSearchDto.SmartUnitClassId">
+            <summary>
+            智能单元类Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.DtoBorrow.WorkUnitDoneListSearchDto.SmartUnitId">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeInput">
+            <summary>
+            获取钻机配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeInput.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeInput.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualInput">
+            <summary>
+            获取钻机配方-手动
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualInput.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualInput.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualInput.MachineCode">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.RecordDrillWorkItemsInput">
+            <summary>
+            获取钻机配方-手动
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.RecordDrillWorkItemsInput.MachineCode">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.RecordDrillWorkItemsInput.ActionType">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.RecordDrillWorkItemsInput.WorkItems">
+            <summary>
+            工作项
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.DrillWorkItemDto">
+            <summary>
+            工作项
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.DrillWorkItemDto.AxleNum">
+            <summary>
+            轴号（1 ~ 6）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.DrillWorkItemDto.AluminumSheetQrCode">
+            <summary>
+            铝片二维码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillMesInfoInput">
+            <summary>
+            获取钻机MES信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillMesInfoInput.MachineCode">
+            <summary>
+            设备编码 D6-2530-001
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput">
+            <summary>
+            钻机配方-手动
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.MachineCode">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.dia">
+            <summary>
+            配方直径表文件，钻孔参数文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.drl">
+            <summary>
+            程序文件,钻带文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.pin">
+            <summary>
+            定位文件：pin
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.FtpBasicUrl">
+            <summary>
+            FTP基础路劲
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.FtpAccount">
+            <summary>
+            FTP账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeManualOutput.FtpPassword">
+            <summary>
+            FTP密码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput">
+            <summary>
+            钻机配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.DRCS">
+            <summary>
+            钻孔-钻孔参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.DRCX">
+            <summary>
+            钻孔-钻孔程序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.DRZD">
+            <summary>
+            钻孔-钻带文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.FtpBasicUrl">
+            <summary>
+            FTP基础路劲
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.FtpAccount">
+            <summary>
+            FTP账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillRecipeOutput.FtpPassword">
+            <summary>
+            FTP密码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.RecordDrillWorkItemsOutput">
+            <summary>
+            钻机配方
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillMesInfoOutput">
+            <summary>
+            钻机MES信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillMesInfoOutput.MachineCode">
+            <summary>
+            设备编码 D6-2530-001
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillMesInfoOutput.MesMachineCode">
+            <summary>
+            MES 设备编码 MZBM-NDR-0001
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Mes.GetDrillMesInfoOutput.MesSmartUnitCode">
+            <summary>
+            MES 智能单元编码 DR_WJ_SU001
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.PageInput`1.Filter">
+            <summary>
+            查询条件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Vega.SendDrillTask">
+            <summary>
+            下发钻机任务
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput">
+            <summary>
+            工单下发，查看企微文档：【MES】维嘉对接记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.SourceCode">
+            <summary>
+            来源单据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.ItemCode">
+            <summary>
+            * 产品编号（Lot编号）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.ItemName">
+            <summary>
+            产品名称（Lot名称）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.Quantity">
+            <summary>
+            生产数量,pcs 片数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.PanelCount">
+            <summary>
+            叠板层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.RequestDate">
+            <summary>
+            需求日期（任务排产日期，做记录用的）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.WadCount">
+            <summary>
+            待排产, 叠数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.LayerNum">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.DrillCount">
+            <summary>
+            孔数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.ProductCategoryCode">
+            <summary>
+            产品大类code
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.RouteCode">
+            <summary>
+            工艺路线编号(A0001,或者其他)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.RouteName">
+            <summary>
+            工艺路线名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.PanelLength">
+            <summary>
+            板料长度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.BatchCode">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.Specification">
+            <summary>
+            规格型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.UnitOfMeasure">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.ClientName">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.ClientCode">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.DispenseMachines">
+            <summary>
+            建议机台数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.IsUrgent">
+            <summary>
+            是否加急工单 1-加急，0-正常
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.SpecGroup">
+            <summary>
+            工艺分组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.BeforeDrillFilePath">
+            <summary>
+            转换前文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.AfterDrillFilePath">
+            <summary>
+            转换后文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.BarCode">
+            <summary>
+            板料二维码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.DeviceCodes">
+            <summary>
+            * 传入的钻机的设备编号列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaWorkOrderAddInput.Panels">
+            <summary>
+            板料信息列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq">
+            <summary>
+            板料信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.PanelCode">
+            <summary>
+            板料编号 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.ItemCode">
+            <summary>
+            物料代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.BatchCode">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.BoardLocation">
+            <summary>
+            板料位置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.ProductStatus">
+            <summary>
+            产品状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.Pcs">
+            <summary>
+            单叠数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.PanelWidth">
+            <summary>
+            板宽
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Dto.Vega.VegaPanelReq.PinOffset">
+            <summary>
+            梢钉偏移量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_TMP_EAP_LOG">
+            <summary>
+            eap log
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_3RD_API_INTERACTION_LOG">
+            <summary>
+            第三方API交互的报文记录
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT">
+            <summary>
+            产品配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK">
+            <summary>
+            产品配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CR_PRODUCT_ID">
+            <summary>
+            产品配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_ID">
+            <summary>
+            参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NO">
+            <summary>
+            参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT">
+            <summary>
+            智能单位类配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK">
+            <summary>
+            智能单位类配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_ID">
+            <summary>
+            配方项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NO">
+            <summary>
+            配方项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSTANDARD_VALUE">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_ITEM">
+            <summary>
+            TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_ITEM.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_ITEM.CITEM_WEIGHT">
+            <summary>
+            产品单重
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_ITEM.CCUSTOMER_MATERIAL">
+            <summary>
+            客户料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_ITEM.CCUSTOMER_MODEL">
+            <summary>
+            客户型号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_NO">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_DESC">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPARENT">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CID_PATH">
+            <summary>
+            ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CIS_ERP">
+            <summary>
+            是否同步ERP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_CONTROL_TYPE">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_SHORT_CODE">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_TYPE_ID">
+            <summary>
+            工序类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPARENT_PROCESS_ID">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_PATH">
+            <summary>
+            工序路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CPROCESS_SEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CIS_OUT">
+            <summary>
+            是否委外工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PROCESS.CIS_COUNT">
+            <summary>
+            是否过数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NO">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_DESC">
+            <summary>
+            智能单元描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_TYPE">
+            <summary>
+            类型：1智能单元类、2智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_SMART_UNIT.CPARENT">
+            <summary>
+            父级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_SMART_UNIT.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_WC.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            是否叶子节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_WC.CSU_ID">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_BD_WC.CIS_MACHINE_CLEAR">
+            <summary>
+            是否已设备清线
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MI_PRODUCT_PARAM">
+            <summary>
+            TBL_MI_PRODUCT_PARAM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            来源单号：配料单或生产批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CMO_LOT">
+            <summary>
+            流程卡号或LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSEQ">
+            <summary>
+            批次顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSTATUS">
+            <summary>
+            工单状态：来源数据字典SFC_MO_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型：10正常拆卡、11返工拆卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CPLAN_QTY_PCS">
+            <summary>
+            计划PCS数=报废数+完工数+在线数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.BatchControlNo">
+            <summary>
+            流程管控批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSCRAP_QTY_PCS">
+            <summary>
+            报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工入库数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID：ERP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CCUST_ORDER">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CEND_CUSTOMER">
+            <summary>
+            终端客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CUST_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CSCRAP_QTY_PNL">
+            <summary>
+            报废数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_MO.CCUT_TYPE">
+            <summary>
+            切割类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC">
+            <summary>
+            工单涨缩表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CLOT_NO">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CEC_X">
+            <summary>
+            X涨缩-中值-X均值，
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CEC_Y">
+            <summary>
+            Y涨缩-中值-Y均值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CRESULT">
+            <summary>
+            结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CVERSION">
+            <summary>
+            版本：默认为1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CSTANDARD_X">
+            <summary>
+            标准X
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CSTANDARD_Y">
+            <summary>
+            标准Y
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CVERSION_TYPE">
+            <summary>
+            版本类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CCONTROL_TYPE">
+            <summary>
+            控制类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CEC_X_RATIO">
+            <summary>
+            X比例值=(X值-标准值)/标准值*10000 = 结果四舍五入
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CEC_Y_RATIO">
+            <summary>
+            Y比例值=(Y值-标准值)/标准值*10000  = 结果四舍五入
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CUP_X">
+            <summary>
+            上限 X
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CDOWN_X">
+            <summary>
+            下限 X
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CUP_Y">
+            <summary>
+            上限 Y
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CDOWN_Y">
+            <summary>
+            下限 Y
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CPRERELEASE_X">
+            <summary>
+            预放 X
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CPRERELEASE_Y">
+            <summary>
+            预放 Y
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CDEAL_WITH_USER">
+            <summary>
+            处理人 存 设备编号/人员账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_LOT_EC.CDEAL_WITH_TIME">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CIS_PRINT">
+            <summary>
+            是否打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.ModelsBorrow.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.Models.Vega.TBL_BD_DRILL_WORK_LINK_QR_CODE">
+            <summary>
+            钻机加工记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Models.Vega.TBL_BD_DRILL_WORK_LINK_QR_CODE.CDEVICE_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Models.Vega.TBL_BD_DRILL_WORK_LINK_QR_CODE.CMACHINE_CODE">
+            <summary>
+            VEGA 那边的设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Models.Vega.TBL_BD_DRILL_WORK_LINK_QR_CODE.CMACHINE_AXLE_NUM">
+            <summary>
+            钻机轴号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Models.Vega.TBL_BD_DRILL_WORK_LINK_QR_CODE.CALUMINUM_SHEET_QR_CODE">
+            <summary>
+            铝片二维码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.ThirdParty.Models.Vega.TBL_BD_DRILL_WORK_LINK_QR_CODE.CACTION_TYPE">
+            <summary>
+            动作类型：上料10，下料20，
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.ThirdParty.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.ThirdParty.Utils.SpQuery.QueryData(System.Int32,System.String,SqlSugar.ISqlSugarClient)">
+            <summary>
+            通过存储过程获取数据
+            </summary>
+            <param name="type"></param>
+            <param name="orderNo"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

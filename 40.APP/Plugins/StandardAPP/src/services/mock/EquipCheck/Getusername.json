@@ -1,0 +1,13 @@
+
+
+
+{
+   
+    "data": {
+        "CUSERNAME": "张飞",  
+        "CCLASS": "白班"
+    },
+    "Success": true,
+    "TotalRows": 0,
+    "Content": "成功获取数据"
+}

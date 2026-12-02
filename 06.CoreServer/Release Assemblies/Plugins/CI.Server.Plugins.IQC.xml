@@ -1,0 +1,2194 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.IQC</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.IQC.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.CommonController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取物料信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.CommonController.GetInspectionTool(System.String)">
+            <summary>
+            获取检验工具
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.CommonController.GetItemTypeDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取物料类型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.Controllers.InspectController">
+            <summary>
+            IQC 检验
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.GetEmpolyInfo(System.String)">
+            <summary>
+            获取员工信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.UploadFile(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传文件
+            </summary>
+            <param name="formFile"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.GetInspectItem(System.Int64,System.Int32)">
+            <summary>
+            获取IQC检验项目
+            </summary>
+            <param name="itemId">产品id</param>
+            <param name="qty">收货数量</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.Submit(CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO)">
+            <summary>
+            IQC 提交
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.GetAuditList(CI.Server.Plugins.IQC.Dtos.AuditListRequest)">
+            <summary>
+            获取IQC 列表
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.GetAuditDetails(System.Int64)">
+            <summary>
+            获取IQC 审核详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.Audit(System.Collections.Generic.List{CI.Server.Plugins.IQC.Dtos.AuditRequest})">
+            <summary>
+            IQC 记录审核
+            </summary>
+            <param name="requests"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.GetEditDetails(System.Int64)">
+            <summary>
+            获取IQC 编辑详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.Edit(CI.Server.Plugins.IQC.Dtos.EditRequest)">
+            <summary>
+            IQC 记录编辑
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.InspectController.Delete(System.Int64)">
+            <summary>
+            IQC 记录删除
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.Controllers.v2.SupplierController">
+            <summary>
+            供应商 IQC 标准设置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.v2.SupplierController.GetDetails(System.Int64)">
+            <summary>
+            详情
+            </summary>
+            <param name="supplierId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Controllers.v2.SupplierController.Save(CI.Server.Plugins.IQC.Dtos.v2.SupplierIqcDTO)">
+            <summary>
+            保存 供应商 iqc 标准设置
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.NewIqcController">
+            <summary>
+            IQC模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.GetTemplateDatas(System.DateTime,System.DateTime,System.String,System.Int32,System.Int32)">
+            <summary>
+            IQC检验查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.newGetTemplateDatas(System.String,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取彪哥的新IQC未做的
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.GetAuditDetails(System.Int64)">
+            <summary>
+            获取IQC检验详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.BackAuditDetails(System.Int64)">
+            <summary>
+            获取IQC检验退回 
+            </summary>
+            <param name="id">检验记录ID</param>
+            <returns>操作结果</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.UpdateAuditDetail(CI.Server.Plugins.IQC.IQCDTO)">
+            <summary>
+            修改IQC检验详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.UpdateAuditDetailBatch(CI.Server.Plugins.IQC.IQC_BATCH_DTO)">
+            <summary>
+            批量修改
+            OK NG数量通过CResult判断 如果是 1合格 则ok = 到货数量 ng = 0 || 不合格 ng = 到货数量 ok = 0
+            </summary>
+            <param name="modelList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.CheckAuditDetail(CI.Server.Plugins.IQC.IQCDTOS)">
+            <summary>
+            修改IQC检验详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.GetIqcDatas(System.String,System.String,System.Nullable{System.Int32},System.Int32,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            IQC检验记录查询
+            </summary>
+            <param name="condition"></param>
+            <param name="exemptType"></param>
+            <param name="type"></param>
+            <param name="status"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="start"></param>
+            <param name="end"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.ExemptInspect(System.Collections.Generic.List{CI.Server.Plugins.IQC.TBL_QM_IQC_LOG})">
+            <summary>
+            是否免检
+            </summary>
+            <param name="datas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.GetIncomingMaterialRate(System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            来料批次合格率报表
+            </summary>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.GetIncomingMaterialRateByVendorOrItemType(CI.Server.Plugins.IQC.Dtos.MaterialRateConditionDTO,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            来料批次合格率报表 通过 供应商或者来料类型
+            两种分组方式 通过供应商 或者 通过来料类型
+            </summary>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.GetIqcAuditDatas(System.String,System.String,System.Int32,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            IQC审核-查询
+            </summary>
+            <param name="condition"></param>
+            <param name="exemptType"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="start"></param>
+            <param name="end"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.NewIqcController.DeleteIqc(System.Int64)">
+            <summary>
+            IQC记录删除
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.SamplingInfolistController">
+            <summary>
+            抽样基准服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.GetSamplingInfolist(System.String)">
+            <summary>
+            获取抽样基准列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.UpdateStatus(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST)">
+            <summary>
+            更新抽样基准状态
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.UpdateSamplingInfolist(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST)">
+            <summary>
+            更新抽样基准
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.AddSamplingInfolist(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST)">
+            <summary>
+            新增抽样基准
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.GetSamplingNumcode(System.Int64)">
+            <summary>
+            获取样本量字码
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.GetSamplingProject(System.Int64)">
+            <summary>
+            获取抽样方案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.AddSamplingNumcode(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE)">
+            <summary>
+            新增样本量字码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.UpdateSamplingNumcode(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE)">
+            <summary>
+            更新样本量字码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.DeleteSamplingNumcode(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE)">
+            <summary>
+            删除样本量字码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.AddSamplingProject(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT)">
+            <summary>
+            新增抽样方案
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.UpdateSamplingProject(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT)">
+            <summary>
+            更新抽样方案
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.DeleteSamplingProject(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT)">
+            <summary>
+            删除抽样方案
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.SamplingInfolistController.DeleteSamplingInfolist(CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST)">
+            <summary>
+            删除抽样信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TemplateController">
+            <summary>
+            IQC模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.GetTemplateDatas(System.String)">
+            <summary>
+            获取检验模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取所有模板数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.Import(CI.Server.Plugins.IQC.IMPORT_OBJ)">
+            <summary>
+            模板导入
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.DelTemplateById(System.Int64)">
+            <summary>
+            模板删除
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.GetItemByMainCid(System.Int64)">
+            <summary>
+            获取模板升级记录-项目信息
+            </summary>
+            <param name="cid">主表CID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.GetFrequency(System.String)">
+            <summary>
+            获取频率
+            </summary>
+            <param name="cid">主表CID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.TemplateChange(CI.Server.Plugins.IQC.IMPORT_OBJ)">
+            <summary>
+            模板版本升级
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.GetTemplateItemById(System.Int64)">
+            <summary>
+            通过模板ID获取模板项目
+            </summary>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateController.GetTemplateItemByItemId(System.Int64,System.Int64)">
+            <summary>
+            获取模版项目 by 模版id 和产品id 
+            </summary>
+            <param name="templateId"></param>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TemplateLinkController">
+            <summary>
+            模板关联
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.GetTemplateItemType(System.Int64,System.String)">
+            <summary>
+            获取模板关联的物料类型
+            </summary>
+            <param name="templateId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.GetTemplateItem(System.Int64,System.String)">
+            <summary>
+            获取模板关联的物料
+            </summary>
+            <param name="templateId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.AddItemType(System.Collections.Generic.List{CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK})">
+            <summary>
+            新增物料类型
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.AddItem(System.Collections.Generic.List{CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK})">
+            <summary>
+            新增物料
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.DeleteItemType(System.Collections.Generic.List{CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK})">
+            <summary>
+            删除物料类型
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.DeleteItem(System.Collections.Generic.List{CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK})">
+            <summary>
+            删除物料
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.GetItemVerifies(System.Int64)">
+            <summary>
+            获取项目检验值
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.TemplateLinkController.Verifies(CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesRequest)">
+            <summary>
+            检验值
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.TemplateId">
+            <summary>
+            模版id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.ItemNo">
+            <summary>
+            产品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.ReceivingNo">
+            <summary>
+            送货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.Status">
+            <summary>
+            状态 0待提交,1待审核,2已通过,3已驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.StartDate">
+            <summary>
+            开始日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.EndDate">
+            <summary>
+            结束日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.PageIndex">
+            <summary>
+            页数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditListRequest.PageSize">
+            <summary>
+            条数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditRequest.Id">
+            <summary>
+            主键id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditRequest.Status">
+            <summary>
+            状态 2：通过；3：驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.AuditRequest.Remarks">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.EditRequest.Id">
+            <summary>
+            主表主键id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.EditRequest.ResultStatus">
+            <summary>
+            检验结果状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.EditRequest.Result">
+            <summary>
+            检验结果 0：不合格； 1：合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.IncomingMaterialRateDTO.CVENDOR_SHORT_NAME">
+            <summary>
+            供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.IncomingMaterialRateDTO.COK_COUNT">
+            <summary>
+            合格批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.IncomingMaterialRateDTO.CMATERIAL_COUNT">
+            <summary>
+            来料批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.IncomingMaterialRateDTO.CRate">
+            <summary>
+            合格率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.IncomingMaterialRateDTO.TargetRate">
+            <summary>
+            目标合格率 默认值 99
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.IncomingMaterialRateDTO.CITEM_TYPE_NAME">
+            <summary>
+            物料类型名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialRateConditionDTO.CGroupWay">
+            <summary>
+            分组方式 通过供应商或者物料类型
+            默认供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialRateConditionDTO.CVENDOR_SHORT_NAME">
+            <summary>
+            供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialRateConditionDTO.CITEM_TYPE_NAME">
+            <summary>
+            物料类型名
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO">
+            <summary>
+            返回 物料信息通过供应商或者物料类型分组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO.CMATERIAL_COUNT">
+            <summary>
+            来料批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO.COK_COUNT">
+            <summary>
+            合格批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO.TargetRate">
+            <summary>
+            目标合格率 默认值 99
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO.CRate">
+            <summary>
+            合格率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO.CVENDOR_SHORT_NAME">
+            <summary>
+            供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO.CITEM_TYPE_NAME">
+            <summary>
+            物料类型名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.MaterialInfoByVendorOrMaterialTypeDTO.CIncomingMaterialDTO">
+            <summary>
+            供应商名/物料类型 分组列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.UserName">
+            <summary>
+            员工账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.TemplateId">
+            <summary>
+            模版id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.ItemId">
+            <summary>
+            产品id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.ResultStatus">
+            <summary>
+            检验结果状态 true / false
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.Result">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.Remarks">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.ReceivingDtlId">
+            <summary>
+            送货单子表 id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.InspectionQty">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectSubmitDTO.Items">
+            <summary>
+            检验项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.Seq">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.TemplateItemId">
+            <summary>
+            模版项目id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.TemplateItemCode">
+            <summary>
+            模版项目编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.TemplateItemName">
+            <summary>
+            模版项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.TemplateItemDesc">
+            <summary>
+            模版项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.TemplateItemTag">
+            <summary>
+            模版项目标签
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.StandardValueType">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.StandardValue">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.Unit">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.InputCount">
+            <summary>
+            结果值数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.InputType">
+            <summary>
+            输入框类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.ListSource">
+            <summary>
+            List 数据源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.ListSourceType">
+            <summary>
+            list 数据源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.InputValue">
+            <summary>
+            输入值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.Result">
+            <summary>
+            结果 0：不合格； 1：合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.IsMust">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.IsCheckResult">
+            <summary>
+            是否效验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.ToolId">
+            <summary>
+            检验工具id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.InspectionToolName">
+            <summary>
+            检验工具名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.SamplingId">
+            <summary>
+            检验基准id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.SamplingName">
+            <summary>
+            检验基准名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.SamplingQty">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.StandardMinAllow">
+            <summary>
+            是否包含标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.StandardMaxAllow">
+            <summary>
+            是否包含标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.StandardMinValue">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.StandardMaxValue">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.AlarmMinValue">
+            <summary>
+            警告值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.InspectItemDTO.AlarmMaxValue">
+            <summary>
+            警告值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesRequest.TemplatelinkId">
+            <summary>
+            模版关联id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesRequest.TemplateId">
+            <summary>
+            模版id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesRequest.TemplateLinkVerifies">
+            <summary>
+            检验项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.TemplateItemId">
+            <summary>
+            模版项目id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.IsMust">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.IsCheckResult">
+            <summary>
+            是否效验结构
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.InspectionToolId">
+            <summary>
+            检验工具id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.SamplingId">
+            <summary>
+            抽样基准id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.StandradValue">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.StandradMinAllow">
+            <summary>
+            是否包含标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.StandradMaxAllow">
+            <summary>
+            是否包含标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.StandradMinValue">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.StandradMaxValue">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.AlarmMinValue">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.TemplateLinkVerifiesDTO.AlarmMaxValue">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.v2.SupplierIqcDTO.CSUPPLIER_ID">
+            <summary>
+            供应商id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.v2.SupplierIqcDTO.CINSPECT_TYPE">
+            <summary>
+            检验类型  【1:加严-2:正常-3:加宽】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.v2.SupplierIqcDTO.CSTANDARD_QTY">
+            <summary>
+            标准次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Dtos.v2.SupplierIqcDTO.CFAULT_QTY">
+            <summary>
+            容错次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemResponse.CTEMPLATE_ID">
+            <summary>
+            模版id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemResponse.CTEMPLATE_NAME">
+            <summary>
+            模版名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CID">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CTEMPLATE_ITEM_CODE">
+            <summary>
+            模版项目编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CTEMPLATE_ITEM_NAME">
+            <summary>
+            模版项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CTEMPLATE_ITEM_DESC">
+            <summary>
+            模版项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CTEMPLATE_ITEM_TAG">
+            <summary>
+            模版项目标识
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSTANDARD_VALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CINPUT_TYPE">
+            <summary>
+            输入框类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CINPUT_COUNT">
+            <summary>
+            输入框类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CLIST_SOURCE">
+            <summary>
+            数据原
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CLIST_SOURCE_TYPE">
+            <summary>
+            数据源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CIS_CHECK_RESULT">
+            <summary>
+            是否检验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CTOOL_ID">
+            <summary>
+            工具id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CINSPECTION_TOOL_NAME">
+            <summary>
+            工具名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSAMPLING_ID">
+            <summary>
+            抽样id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSAMPLING_NAME">
+            <summary>
+            抽样名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSAMPLING_QTY">
+            <summary>
+            抽样数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSTANDARD_MIN_VALUE">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSTANDARD_MAX_VALUE">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSTANDARD_MIN_ALLOW">
+            <summary>
+            是否包含标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CSTANDARD_MAX_ALLOW">
+            <summary>
+            是否包含标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CALARM_MIN_VALUE">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.InspectItemDatasDTO.CALARM_MAX_VALUE">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_QM_IQC_LOG_ITEM.CSAMPLING_QTY">
+            <summary>
+            抽样数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_QM_IQC_LOG_ITEM.CSTATUS">
+            <summary>
+            状态：1正常，2禁用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CBILL_TYPE">
+            <summary>
+            单据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CPURCHASE_TYPE">
+            <summary>
+            采购类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CRECEIVING_NO">
+            <summary>
+            收货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CRECEIVING_DATE">
+            <summary>
+            收获日期
+            </summary> 
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CRECEIVING_USER">
+            <summary>
+            收货人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CRECEIVING_DEPT">
+            <summary>
+            收货部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CBUSINESS_TYPE">
+            <summary>
+            业务类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CRECEIVING_ID">
+            <summary>
+            收货单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CSEQ">
+            <summary>
+            收货单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CITEM_CODE">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CBATCH_CODE">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CPO_SEQ">
+            <summary>
+            采购订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CPO_QTY">
+            <summary>
+            采购数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CPO_DETAIL_ID">
+            <summary>
+            采购单明细ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CPO_DELIVERY_ID">
+            <summary>
+            采购单交付ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CDELIVER_QTY">
+            <summary>
+            供应商送货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CRECEIVING_QTY">
+            <summary>
+            收货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CGOOD_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CNG_QTY">
+            <summary>
+            不合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CRETURN_QTY">
+            <summary>
+            退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CINSOTCK_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CINSPECT_DATETIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CINSPECT_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CINSPECT_RESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CINSTOCK_DATETIME">
+            <summary>
+            入库时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CSOURCE_TYPE">
+            <summary>
+            来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CSOURCE_NO">
+            <summary>
+            来源单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CSO">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CEMERGENCY_LEVEL">
+            <summary>
+            来料检验紧急程度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CWAREHOUSE_ID">
+            <summary>
+            仓库ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.TBL_SRM_RECEIVING_DTL.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_RULE">
+            <summary>
+            TBL_IQC_AQL_RULE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_RULE.CSAMPLE_CODE">
+            <summary>
+            样本代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_RULE.CQTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_RULE.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_RULE.CRULE">
+            <summary>
+            检验规则
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_RULE.CINSPECT_TYPE">
+            <summary>
+            检验类型【1:加严-2:正常-3:加宽】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_RULE.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_STANDARD">
+            <summary>
+            TBL_IQC_AQL_STANDARD
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_STANDARD.CRANGE_MIN_QTY">
+            <summary>
+            范围最小数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_STANDARD.CRANGE_MAX_QTY">
+            <summary>
+            范围最大数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_STANDARD.CCHECK_LEVEL">
+            <summary>
+            检验级别【1:一级-2:二级-3:三级】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_STANDARD.CSAMPLE_CODE">
+            <summary>
+            样本代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_STANDARD.CINSPECT_TYPE">
+            <summary>
+            检验类型【1:加严-2:正常-3:加宽】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_AQL_STANDARD.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER">
+            <summary>
+            TBL_IQC_SUPPLIER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER.CSUPPLIER_ID">
+            <summary>
+            供应商id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER.CINSPECT_TYPE">
+            <summary>
+            检验类型【1:加严-2:正常-3:加宽】
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER.CSTANDARD_QTY">
+            <summary>
+            标准次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER.CFAULT_QTY">
+            <summary>
+            容错次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER.CUN_QTY">
+            <summary>
+            当前不合格次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER.CQTY">
+            <summary>
+            当前等级合格次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.Models.v2.TBL_IQC_SUPPLIER.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.IQCDTOS.CJUDGMENT_USER">
+            <summary>
+            判定人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.IQCDTOS.CJUDGMENT_TIME">
+            <summary>
+            判定时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_3RD_API_INTERACTION_LOG">
+            <summary>
+            接口日志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_3RD_API_INTERACTION_LOG.CAPI_URL">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_3RD_API_INTERACTION_LOG.CREQUEST_MESSAGE">
+            <summary>
+            请求报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_3RD_API_INTERACTION_LOG.CRESPONSE_MESSAGE">
+            <summary>
+            响应报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_3RD_API_INTERACTION_LOG.CPLUGIN_NAME">
+            <summary>
+            插件名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_3RD_API_INTERACTION_LOG.CCONTROLLER_NAME">
+            <summary>
+            controller名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_NP_TEMPLATE_CHANGE_ITEM.CITEM_FREQ_PERIOD_REMARK">
+            <summary>
+            频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_NP_TEMPLATE_CHANGE_ITEM.CSAMPLING_ID">
+            <summary>
+            抽样基准ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_NP_TEMPLATE_CHANGE_ITEM.CSAMPLING_ID_EDIT">
+            <summary>
+            抽样基准ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_NP_TEMPLATE_ITEM.CSAMPLING_ID">
+            <summary>
+            抽样基准ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_INSPECTION_TOOL">
+            <summary>
+            检验工具
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_INSPECTION_TOOL.CINSPECTION_TOOL_CODE">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_INSPECTION_TOOL.CINSPECTION_TOOL_NAME">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_INSPECTION_TOOL.CINSPECTION_TOOL_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_INSPECTION_TOOL.CINSPECTION_TOOL_SPEC">
+            <summary>
+            规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_INSPECTION_TOOL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_IQC_FREQUENCY">
+            <summary>
+            TBL_QM_IQC_FREQUENCY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_FREQUENCY.CCOUNT_UNIT">
+            <summary>
+            次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_FREQUENCY.CFREQ_UNIT">
+            <summary>
+            频率单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_FREQUENCY.CFREQ_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT">
+            <summary>
+            IQC检验主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CINSPECT_CODE">
+            <summary>
+            检验单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CPO">
+            <summary>
+            采购单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CRECEIVING_NO">
+            <summary>
+            收货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CRECEIVING_DTL_ID">
+            <summary>
+            收货单子表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CRECEIVING_DATE">
+            <summary>
+            来料日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CLOT_NO">
+            <summary>
+            批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CINSPECT_RESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CINSPECT_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CINSPECT_DATE">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CINSPECT_QTY">
+            <summary>
+            检验单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.COK_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CINSTORAGE_QTY">
+            <summary>
+            入库数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CCHECK_STATUS">
+            <summary>
+            审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CCHECK_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CCHECK_USER_NAME">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CCHECK_REMARK">
+            <summary>
+            审核备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CURGENT_LEVEL">
+            <summary>
+            紧急级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CHANDLE_USER">
+            <summary>
+            处理人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CHANDLE_DATE">
+            <summary>
+            处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CHANDLE_RESULT">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CSOURCE_TYPE">
+            <summary>
+            数据来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL">
+            <summary>
+            IQC检验明细表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CINSPECT_ID">
+            <summary>
+            检验单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CTEMPLATE_ITEM_ID">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CTEMPLATE_ITEM_CODE">
+            <summary>
+            项目编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CTEMPLATE_ITEM_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CTEMPLATE_ITEM_DESC">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSTANDARD_VALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSTANDARD_VALUE">
+            <summary>
+            标准值/检验要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CTEMPLATE_ITEM_TAG">
+            <summary>
+            项目分组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSTANDARD_MAX_VALUE">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSTANDARD_MAX_ALLOW">
+            <summary>
+            是否包括上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSTANDARD_MIN_VALUE">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSTANDARD_MIN_ALLOW">
+            <summary>
+            是否包括下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CALARM_MAX_VALUE">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CALARM_MIN_VALUE">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CINPUT_VALUE">
+            <summary>
+            录入值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CRESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CINSPECTION_TOOL_ID">
+            <summary>
+            检验工具
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_INSPECT_DTL.CSAMPLE_QTY">
+            <summary>
+            抽样数量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG">
+            <summary>
+            TBL_QM_IQC_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CTEMPLATE_ID">
+            <summary>
+            模版id  TBL_NP_TEMPLATE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CRECEIVING_DTL_ID">
+            <summary>
+            送货单子表id TBL_SRM_RECEIVING_DTL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CITEM_ID">
+            <summary>
+            物料id  TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CINSPECTION_QTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CRESULT">
+            <summary>
+            检验结果  1:合格；0：不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CAUDIT_USER">
+            <summary>
+            审核用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CAUDIT_REMARK">
+            <summary>
+            审核备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CAUDIT_STATUS">
+            <summary>
+            状态 0待检验,1待审核,2已通过,3已驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.COK_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CNG_QTY">
+            <summary>
+            不合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CJUDGMENT_RESULT">
+            <summary>
+            判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CJUDGMENT_USER">
+            <summary>
+            判定人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CJUDGMENT_TIME">
+            <summary>
+            判定时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CITEM_NO">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CVENDOR_ID">
+            <summary>
+            供应商编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CVENDOR_SHORT_NAME">
+            <summary>
+            供应商简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CVENDOR_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CQTY_RECEIVED">
+            <summary>
+            到货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CQTY_ACCEPTED">
+            <summary>
+            接收数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CQTY_ACC_NOW">
+            <summary>
+            库存数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CPURCH_PRICE">
+            <summary>
+            采购单价
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CTAXL">
+            <summary>
+            税率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CINSTOCK_ID">
+            <summary>
+            到货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CCURRENCY">
+            <summary>
+            币种
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CWH_CODE">
+            <summary>
+            仓库代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CWH_NAME">
+            <summary>
+            仓库名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CCOMPANY_NAME">
+            <summary>
+            公司名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CFACTORY">
+            <summary>
+            厂别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CPURCH_NO">
+            <summary>
+            请购单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CPO_NO">
+            <summary>
+            采购单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CINSPECTION_USER">
+            <summary>
+            检验处理人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CINSPECTION_TIME">
+            <summary>
+            检验处理时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CINSPECTION_DESC">
+            <summary>
+            检验处理描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CDEL_NO">
+            <summary>
+            送货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CPRODUCT_DATE">
+            <summary>
+            生产日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CEXPIRATION_DATE">
+            <summary>
+            保质期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CVENDOR_DEL_BATCH">
+            <summary>
+            供应商批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CACC_UNITS">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CIS_EXEMPT">
+            <summary>
+            是否免检
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CMATER_MODEL">
+            <summary>
+            物料型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CIS_STRICT">
+            <summary>
+            是否加严
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_LOG.CMAER_THICK">
+            <summary>
+            厚度
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK">
+            <summary>
+            IQC模板关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK.CITEM_TYPE_ID">
+            <summary>
+            物料类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK.CIS_CHANGE">
+            <summary>
+            是否变更
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM">
+            <summary>
+            IQC模板关联项目表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CTEMPLATE_LINK_ID">
+            <summary>
+            关联ID TBL_QM_IQC_TEMPLATE_LINK
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CTEMPLATE_ID">
+            <summary>
+            模版id  TBL_NP_TEMPLATE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            模版项目CODE  TBL_NP_TEMPLATE_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CIS_CHECK_RESULT">
+            <summary>
+            是否效验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CINSPECTION_TOOL_ID">
+            <summary>
+            检验工具id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSAMPLING_ID">
+            <summary>
+            抽样基准id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MIN_ALLOW">
+            <summary>
+            是否包含标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MAX_ALLOW">
+            <summary>
+            是否包含标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MIN_VALUE">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CSTANDARD_MAX_VALUE">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CALARM_MIN_VALUE">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CALARM_MAX_VALUE">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_IQC_TEMPLATE_LINK_ITEM.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST">
+            <summary>
+            抽样基准
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST.CSTANDARD_CODE">
+            <summary>
+            标准编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST.CSTANDARD_NAME">
+            <summary>
+            标准名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_INFOLIST.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE">
+            <summary>
+            样本量字码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE.CSAMPLING_ID">
+            <summary>
+            抽样基准ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE.CSTARTNUM">
+            <summary>
+            批量开始
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE.CENDNUM">
+            <summary>
+            批量结束
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE.CTEST_LEVEL">
+            <summary>
+            检验水平
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_NUMCODE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT">
+            <summary>
+            抽样方案
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT.CSAMPLING_ID">
+            <summary>
+            抽样基准ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT.CSAMPLE_SIZE">
+            <summary>
+            样本大小
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT.CSAMPLE_CODE">
+            <summary>
+            样本大小字码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT.CREJECT_LEVEL">
+            <summary>
+            拒收质量水平
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.IQC.TBL_QM_SAMPLING_PROJECT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.IQC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Utils.DynamicExpression.ExecExpressions(System.String)">
+            <summary>
+            执行表达式
+            </summary>
+            <param name="expression">表达式</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Utils.DynamicExpression.ExecExpressions``1(System.String,``0,System.String)">
+            <summary>
+            执行表达式
+            </summary>
+            <typeparam name="T">源数据类型</typeparam>
+            <param name="expression">表达式</param>
+            <param name="datas">源数据</param>
+            <param name="alias">别名</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Utils.DynamicExpression.ExecExpressions``2(System.String,``0,System.String,``1,System.String)">
+            <summary>
+            执行表达式
+            </summary>
+            <typeparam name="T1">源数据类型1</typeparam>
+            <typeparam name="T2">源数据类型2</typeparam>
+            <param name="expression">表达式</param>
+            <param name="datas1">源数据1</param>
+            <param name="alias1">别名1</param>
+            <param name="datas2">源数据2</param>
+            <param name="alias2">别名2</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Utils.InspectFacade.GetSamplingSizeAsync(System.Int64,System.Int32)">
+            <summary>
+            获取抽检数量
+            </summary>
+            <param name="samplingId"></param>
+            <param name="qty"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.IQC.Utils.InspectFacade.Verifies(System.Int32,System.String,CI.Server.Plugins.IQC.Dtos.InspectItemDTO)">
+            <summary>
+            检验
+            </summary>
+            <param name="inputType"></param>
+            <param name="inputValue"></param>
+            <param name="linkItemInfo"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

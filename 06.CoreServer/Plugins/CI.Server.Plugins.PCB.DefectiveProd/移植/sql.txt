@@ -1,0 +1,13 @@
+﻿Create view VM_USER_INFO
+as 
+select c.cid,c.cuser_name,c.cdisplay_name,
+d.corg_id,e.corg_no,e.corg_name from  tbl_sys_user c 
+join tbl_sys_user_org_map d on c.cid=d.cuser_id
+join tbl_sys_organization e on e.cid=d.corg_id
+
+create view VM_ROLE_EMP as
+select c.cid,c.cuser_name,c.cdisplay_name,a.crole_code,a.crole_name,
+d.corg_id,e.corg_no,e.corg_name from TBL_SYS_ROLE a join tbl_sys_user_role_map b on a.cid=b.crole_id
+join tbl_sys_user c on b.cuser_id=c.cid
+join tbl_sys_user_org_map d on c.cid=d.cuser_id
+join tbl_sys_organization e on e.cid=d.corg_id

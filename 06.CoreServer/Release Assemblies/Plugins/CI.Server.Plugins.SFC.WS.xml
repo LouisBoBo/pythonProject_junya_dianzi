@@ -1,0 +1,1444 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.SFC.WS</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountCheckController.GetTemplateInfo(System.String,System.String)">
+            <summary>
+            通过工序获取模板数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountCheckController.GetTemplateCheck(System.String)">
+            <summary>
+            通过工序获取管控模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountCheckController.GetProcessInfo(System.String)">
+            <summary>
+            工序信息：只查询过数工序
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountCheckController.GetCountControl(System.Int64)">
+            <summary>
+            通过工序ID获取原子
+            </summary>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountCheckController.SaveCountControl(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_CONTROL})">
+            <summary>
+            保存数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountCheckController.DeleteCountControl(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_CONTROL})">
+            <summary>
+            删除数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.GetProcessDatas(System.String)">
+            <summary>
+            工序下拉框
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.GetWipDatas(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            生产过数：获取WIP在制数据
+            </summary>
+            <param name="processNo"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.GetWithdrawDatas(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            生产过数撤回查询
+            </summary>
+            <param name="processNo"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.GetMoInfo(System.String,System.String,System.String)">
+            <summary>
+            扫描工单获取数据
+            </summary>
+            <param name="processNo"></param>
+            <param name="orderNo"></param>
+            <param name="isFinish">接收N、完工Y</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.AddCount(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG})">
+            <summary>
+            过数提交
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.SacnMoCount(System.String,System.String,System.String)">
+            <summary>
+            扫描工单过数
+            </summary>
+            <param name="processNo"></param>
+            <param name="orderNo"></param>
+            <param name="isFinish">接收N、完工Y</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.QtyCount(System.String,System.String,System.Int32)">
+            <summary>
+            FQC工序：部分转出
+            </summary>
+            <param name="processNo"></param>
+            <param name="orderNo"></param>
+            <param name="qty"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.SaveBatchReceive(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.VW_SFC_WIP})">
+            <summary>
+            批量接收
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.GetBatchReceive(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            批量接收查询
+            </summary>
+            <param name="processNo"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.WithdrawMoCount(CI.Server.Plugins.SFC.WS.VW_SFC_WIP)">
+            <summary>
+            过数撤回
+            </summary>
+            <param name="datas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.BatchTransfer(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.VW_SFC_WIP})">
+            <summary>
+            批量转出
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.CountController.BatchReceive(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.VW_SFC_WIP})">
+            <summary>
+            批量接收
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ImportDataController.GetAllTemplate(System.String)">
+            <summary>
+            获取所有模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ImportDataController.Save(CI.Server.Plugins.SFC.WS.FILE_MODEL)">
+            <summary>
+            生产记录数据导入
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWsLog(System.Int64,System.Int64,System.String,System.String,System.String,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            APP生产记录查询报表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWsLogJYDZ(System.Int64,System.Int64,System.String,System.String,System.String,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            APP生产记录查询报表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWsLog_web(System.Int64,System.Int64,System.Int64,System.String,System.String,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            web生产记录查询
+            </summary>
+            <param name="parentWcNo"></param>
+            <param name="templateId"></param>
+            <param name="itemNo"></param>
+            <param name="moNo"></param>
+            <param name="cmoLot"></param>
+            <param name="wcNo"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetEditData(System.Int64,System.Int64,System.Int64,System.String,System.String,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            生产记录修改查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWsLogItem(System.Int64)">
+            <summary>
+            生产记录项目
+            </summary>
+            <param name="wsId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetTemplateReport(System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            生产记录统计报表
+            </summary>
+            <param name="processId"></param>
+            <param name="templateName"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetTemplateReportDtl(System.Int64,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            生产记录统计报表详情
+            </summary>
+            <param name="processId"></param>
+            <param name="templateId"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWsLogAll(System.String,System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            生产记录报表 - 行转列
+            </summary>
+            <param name="parentWcNo"></param>
+            <param name="templateId"></param>
+            <param name="cmoLot"></param>
+            <param name="itemNo"></param>
+            <param name="wcNo"></param>
+            <param name="customerCode"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWsWc(System.String,System.Int32)">
+            <summary>
+            车间下拉框
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetMachineDataByWc(System.String,System.String)">
+            <summary>
+            通过车间获取设备
+            </summary>
+            <param name="wcNo"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWcTemplate(System.String,System.Int32)">
+            <summary>
+            通过车间联动模板
+            </summary>
+            <param name="parentWcNo"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWcEquipment(System.String)">
+            <summary>
+            通过车间联动设备
+            </summary>
+            <param name="parentWcNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetTemplateByWc(System.Int64,System.String)">
+            <summary>
+            通过车间联动模板
+            </summary>
+            <param name="parentWcId"></param>
+            <param name="contition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetDataByWc(System.Int64,System.String)">
+            <summary>
+            通过车间联动设备
+            </summary>
+            <param name="parentWcId"></param>
+            <param name="contition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetSheetTotal(System.String,System.DateTime,System.DateTime,System.Int32)">
+            <summary>
+            钢片点数统计
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetPITotal(System.String,System.DateTime,System.DateTime,System.Int32)">
+            <summary>
+            PI点数统计
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetEquipmentDatas(System.String,System.Int32)">
+            <summary>
+            只获取类型为设备的工作中心
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWSLogInfo(System.String,System.String)">
+            <summary>
+            设备点检统计主表
+            </summary>
+            <param name="condition"></param>
+            <param name="CSHIFT"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWsLog_webJYDZ(System.Int64,System.Int64,System.Int64,System.String,System.String,System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            web生产记录查询
+            </summary>
+            <param name="parentWcNo"></param>
+            <param name="templateId"></param>
+            <param name="itemNo"></param>
+            <param name="moNo"></param>
+            <param name="cmoLot"></param>
+            <param name="wcNo"></param>
+            <param name="Cust_Code"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWSLogMain(System.String,System.String,System.DateTime,System.DateTime)">
+            <summary>
+            主表
+            </summary>
+            <param name="condition"></param>
+            <param name="CSHIFT"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ReportController.GetWSLogDtl(System.Int64,System.Int64,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            明细
+            </summary>
+            <param name="CWC_ID"></param>
+            <param name="CPROCESS_ID"></param>
+            <param name="CSHIFT"></param>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateConfigController.GetProcessDatas">
+            <summary>
+            获取工序数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateConfigController.GetIpqcCheckFreq(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateConfigController.AddIpqcCheckFreq(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_IPQC_CHECK_FREQ)">
+            <summary>
+            提交IPQC验证频率
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateConfigController.DeleteIpqcCheckFreq(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_IPQC_CHECK_FREQ)">
+            <summary>
+            删除数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetItemById(System.Int64)">
+            <summary>
+            通过模板ID获取关联设备
+            </summary>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.DelItemById(System.Int64,System.Int64)">
+            <summary>
+            移除关联设备（cid=0移除全部）
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetWcList(System.String)">
+            <summary>
+            获取工作中心信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.Save(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_LINK})">
+            <summary>
+            保存模板关联设备
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetProcessByWc(System.String)">
+            <summary>
+            通过设备编码获取工序
+            </summary>
+            <param name="wcNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetTemplateByWc(System.String)">
+            <summary>
+            通过设备编码，获取工序和模板
+            </summary>
+            <param name="wcNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetTemplateByWcWithoutTemplate(System.String)">
+            <summary>
+             不需要报工模板
+            </summary>
+            <param name="wcNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetMoByWc(System.String,System.String)">
+            <summary>
+            通过设备获取工序对应的工单
+            </summary>
+            <param name="wcNo"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetAllWorkMo(System.String,System.String)">
+            <summary>
+            获取所有在制工单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetMoByProcessId(System.Int64,System.String,System.Nullable{System.Int64})">
+            <summary>
+            批量报工，工单弹窗获取数据
+            </summary>
+            <param name="processId"></param>
+            <param name="condition"></param>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetInfoByNo(System.String,System.String,System.Int32)">
+            <summary>
+            通过工单获取数据
+            </summary>
+            <param name="wcNo"></param>
+            <param name="orderNo"></param>
+            <param name="type">类型：1生产记录、2检验生产记录</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetInfoByNoJYDZ(System.String,System.String,System.Int32)">
+            <summary>
+            通过工单获取数据 骏亚电子
+            </summary>
+            <param name="wcNo"></param>
+            <param name="orderNo"></param>
+            <param name="type">类型：1生产记录、2检验生产记录</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetInfoByNoLNDT(System.String,System.String,System.Int32)">
+            <summary>
+            通过工单获取数据
+            </summary>
+            <param name="wcNo"></param>
+            <param name="orderNo"></param>
+            <param name="type">类型：1生产记录、2检验生产记录</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetTemplateItem(System.Int64,System.String,System.String,System.String,System.Int32,System.String,System.String)">
+            <summary>
+            根据模板获取项目
+            </summary>
+            <param name="templateId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetNoOrderTemplateItem(System.Int64,System.String,System.String,System.String)">
+            <summary>
+            无工单生产记录获取项目
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetDatasByOrderNo(System.String,System.Int64,System.Int64)">
+            <summary>
+            批量报工：通过工单获取数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetQmMachineList(System.String,System.Int32)">
+            <summary>
+            选择设备弹窗
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.CheckInfo(System.Int64,System.String,System.String,System.String,System.String)">
+            <summary>
+            生产记录顺序验证
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.ImportWsTemplate(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_LINK})">
+            <summary>
+            导入模板关联信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetNoOrderTemplateByWc(System.String)">
+            <summary>
+            无工单通过设备编码获取工序和模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetMoByWcQm(System.String,System.String)">
+            <summary>
+            检验生产记录：通过设备获取工序对应的工单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetAllWorkMoQm(System.String,System.String)">
+            <summary>
+            检验生产记录：获取所有在制工单
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetReadLotNo(System.String)">
+            <summary>
+            获取真实lot卡号
+            </summary>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateLinkController.GetOrderData(System.String,System.Int64,System.Int64)">
+            <summary>
+            PC端：生产记录录入，获取工单信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateSortController.GetTemplateInfo(System.String,System.String)">
+            <summary>
+            通过车间获取模板数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.TemplateSortController.GetTemplateSort(System.String)">
+            <summary>
+            通过车间获取模板顺序
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkCheckController.GetCheckWsLog(System.Int64,System.Int64,System.String,System.String,System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            生产记录确认查询
+            </summary>
+            <returns></returns>
+            0414增加模板、流程卡号搜索
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkCheckController.WsLogCheck(CI.Server.Plugins.SFC.WS.CHEKCK_OBJ)">
+            <summary>
+            生产记录确认
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.Save(CI.Server.Plugins.SFC.WS.WS_OBJ)">
+            <summary>
+            生产记录提交
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.UpdateData(CI.Server.Plugins.SFC.WS.WS_OBJ)">
+            <summary>
+            生产记录修改
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.SaveJYDZ(CI.Server.Plugins.SFC.WS.WS_OBJ)">
+            <summary>
+            生产记录提交(骏亚电子)
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.CheckHasReportWork(System.String,System.Int64,System.String,System.Decimal)">
+            <summary>
+            检测是否已报工
+            </summary>
+            <param name="lotNo"></param>
+            <param name="processId"></param>
+            <param name="unit"></param>
+            <param name="reportQty"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.SaveLNDT(CI.Server.Plugins.SFC.WS.WS_OBJ)">
+            <summary>
+            生产记录提交
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.SaveNoOrderTemplate(CI.Server.Plugins.SFC.WS.WS_OBJ)">
+            <summary>
+            无工单生产记录保存数据
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.SaveDatas(CI.Server.Plugins.SFC.WS.WS_OBJ)">
+            <summary>
+            批量报工保存数据
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.GetStandard(System.String,System.String)">
+            <summary>
+            客户标准
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.AddDatas(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG)">
+            <summary>
+            新增生产记录（重复提交）
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.WorkSubmitController.AddLog(CI.Server.Plugins.SFC.WS.WS_OBJ)">
+            <summary>
+            生产记录新增
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.COUNT_MODEL">
+            <summary>
+            过数接口MODEL
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.COUNT_RESULT">
+            <summary>
+            过数接口MODEL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_EAM_PM_INSPECTION_H.CTASK_NO">
+            <summary>
+            任务编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_EAM_PM_INSPECTION_H.CTASK_TYPE">
+            <summary>
+            任务类型（自动任务、手动任务、主动任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_EAM_PM_INSPECTION_H.CTASK_TAG">
+            <summary>
+            任务标签（用于区分任务属于哪一个频次的第几次任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_EAM_PM_INSPECTION_H.CTASK_STATUS">
+            <summary>
+            任务状态（0待执行,1已执行,2已关闭(未执行)）
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_CONTROL">
+            <summary>
+            生产过数管控
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_CONTROL.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_CONTROL.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_CONTROL.CASSEMBLY_ID">
+            <summary>
+            原子ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_CONTROL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG">
+            <summary>
+            生产过数记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CORDER_ID">
+            <summary>
+            工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CITEM_NO">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CITEM_NAME">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CITEM_SPEC">
+            <summary>
+            产品规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CPNL_QTY">
+            <summary>
+            PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CPCS_QTY">
+            <summary>
+            PCS数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CCOUNT_TYPE">
+            <summary>
+            过数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CMES_STATUS">
+            <summary>
+            MES过数状态：0失败、1成功
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CERP_STATUS">
+            <summary>
+            ERP过数状态、1成功
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_COUNT_LOG.CNEXT_PROCESS_NAME">
+            <summary>
+            下一工艺
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            在制品状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            工作中心ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG">
+            <summary>
+            TBL_SFC_WIP_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CWIP_ID">
+            <summary>
+            在制品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CWIP_NO">
+            <summary>
+            在制品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CBARCODE_CATEGORY">
+            <summary>
+            条形码类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CSCAN_BARCODE">
+            <summary>
+            条形码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CORDER_ID">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CSCHEDULE_ID">
+            <summary>
+            排产编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CITEM_ID">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CITEM_NO">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CITEM_NAME">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CITEM_SPEC">
+            <summary>
+            产品规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPRE_SCAN_DATETIME">
+            <summary>
+            前一个工序扫描时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPRE_PROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPRE_WORKSTATION_ID">
+            <summary>
+            车间编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPRE_PROCESS_ID">
+            <summary>
+            当前工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CWORKSTATION_ID">
+            <summary>
+            车间编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPROCESS_ID">
+            <summary>
+            当前工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CNEXT_PROCESS_ID">
+            <summary>
+            下一工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CDATETIME_START">
+            <summary>
+            开工时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CSPARE_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CDATETIME_END">
+            <summary>
+            完工时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CNG_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CUSER_START">
+            <summary>
+            开工人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CUSER_END">
+            <summary>
+            完工人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPART_NG_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPRODUCT_NG_QTY">
+            <summary>
+            剩余数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CSCAN_DATE">
+            <summary>
+            扫描日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CPCS_QTY">
+            <summary>
+            PCS数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CSCAN_TYPE">
+            <summary>
+            自动扫描
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CIS_NG">
+            <summary>
+            是否维修
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CHOST_NAME">
+            <summary>
+            电脑名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WIP_LOG.CQC_RESULT">
+            <summary>
+            检验是否合格
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_COUNT_AUTO">
+            <summary>
+            生产记录自动过数配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_COUNT_AUTO.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_COUNT_AUTO.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_COUNT_AUTO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_IPQC_CHECK_FREQ">
+            <summary>
+            生产记录IPQC频率验证表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG.CWORK_TYPE">
+            <summary>
+            1正常生产记录(检验生产记录)2批量生产记录3无工单生产记录4历史记录新增5FQC生产记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG.CSTATUS">
+            <summary>
+            0待审核、1已通过、2已驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_FIRST_COMMIT">
+            <summary>
+            是否一次报工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CFIRST_COMMIT_TIMESPAN">
+            <summary>
+            一次报工自动补全时间差（min）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_WIP_TEMPLATE">
+            <summary>
+            是否过数模板
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_KEYPART_MANAGE">
+            <summary>
+            是否关键物料管控
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CSE_TIMESPAN">
+            <summary>
+            开工完工最小时间间隔（min）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CNEXT_TIMESPAN">
+            <summary>
+            相同lot卡下一次开工最小时间间隔（min）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_IGNORE_ITEM">
+            <summary>
+            赋值上次记录时是否忽略产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_GET_LAST_DATA">
+            <summary>
+            是否赋值上次记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_CONTROL_NUMBER">
+            <summary>
+            是否管控数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_AUTO_GET_NUMBER">
+            <summary>
+            是否自动获取数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_LOCK_NUMBER">
+            <summary>
+            是否锁定数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_PM">
+            <summary>
+            是否校验设备点检
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_IPQC_FIRST">
+            <summary>
+            是否需要IPQC首件管控
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CIS_NO_ORDER">
+            <summary>
+            是否允许无工单生产记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.CWARNING_TIME">
+            <summary>
+            预警时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.TBL_SFC_WS_TEMPLATE_CONFIG.COVERDUE_TIME">
+            <summary>
+            超期时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CERP_ORDER_ID">
+            <summary>
+            ERP工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CPARENT_ID">
+            <summary>
+            ERP母工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CROUTE_SEQ">
+            <summary>
+            工艺流程步骤
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CZCPCS">
+            <summary>
+            转出数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CZCPNL">
+            <summary>
+            转出数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CNEXT_PROCESS_NO">
+            <summary>
+            下一个工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CNEXT_PROCESS_NAME">
+            <summary>
+            下一个工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.WS.VW_SFC_WIP.CCOUNT_TYPE">
+            <summary>
+            过数类型：转出、接收
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.WS.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.Tools.FTPHelper.#ctor(System.String,System.String,System.String,System.String)">
+            <summary>  
+            连接FTP服务器
+            </summary>  
+            <param name="FtpServerIP">FTP连接地址</param>  
+            <param name="FtpRemotePath">指定FTP连接成功后的当前目录, 如果不指定即默认为根目录</param>  
+            <param name="FtpUserID">用户名</param>  
+            <param name="FtpPassword">密码</param>  
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.Tools.FTPHelper.Download(System.String,System.String)">
+            <summary>
+            FTP文件下载
+            </summary>
+            <param name="localfilename">本地的文件名称</param>
+            <param name="ftpfileName">FTP上文件名称</param>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.Tools.FTPHelper.GetFileDirctoryList(System.Int32,System.Boolean,System.String)">
+            <summary>
+            获取FTP上文件夹/文件列表
+            </summary>
+            <param name="ListType">ListType=1代表获取文件列表，ListType=2代表获取文件夹列表，ListType=3代表获取文件和文件夹列表</param>
+            <param name="Detail">Detail=true时获文件或文件夹详细信息，Detail=false时只获取文件或文件夹名称</param>
+            <param name="Keyword">Keyword是只需list名称包含Keyword的文件或文件夹，若要list所有文件或文件夹，则该参数为空。若ListType=3，则该参数无效</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.CheckCount(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            验证过数条件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.RouteOrderCheck(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            工艺流程顺序验证
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.OrderOrderCheck(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            工单先后顺序验证
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.CycleCheck(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            周期验证
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.ScrapCheck(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            预报废验证
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.IpqcFirstCheck(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            IPQC首件
+            </summary>
+            <param name="model"></param>
+            <param name="DB"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.SfcWsCheck(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            生产记录验证
+            </summary>
+            <param name="model"></param>
+            <param name="DB"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.SaveMes(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,SqlSugar.SqlSugarClient)">
+            <summary>
+            保存MES过数记录
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.SaveErp(CI.Server.Plugins.SFC.WS.TBL_SFC_WS_LOG,System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>
+            ERP过数接口
+            </summary>
+            <param name="model"></param>
+            <param name="woId"></param>
+            <param name="routeId"></param>
+            <param name="moId"></param>
+            <param name="parentId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.ReceiveErp(System.Collections.Generic.List{CI.Server.Plugins.SFC.WS.COUNT_MODEL})">
+            <summary>
+            批量接收
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.SaveMesWithdraw(CI.Server.Plugins.SFC.WS.VW_SFC_WIP,SqlSugar.SqlSugarClient,System.String)">
+            <summary>
+            撤回MES过数记录
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.SaveErpWithdraw(System.String,System.Int32,System.Int32,SqlSugar.SqlSugarClient)">
+            <summary>
+            撤回ERP过数接口
+            </summary>
+            <param name="userName"></param>
+            <param name="woId"></param>
+            <param name="routeId"></param>
+            <param name="DB"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.WS.ProductionCount.DoPostRequest(System.String,System.String)">
+            <summary>
+            调用外部API接口
+            </summary>
+            <param name="url"></param>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

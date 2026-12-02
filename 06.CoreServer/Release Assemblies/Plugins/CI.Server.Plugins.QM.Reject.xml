@@ -1,0 +1,1211 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.Reject</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.QM.Reject.ApplyFormController">
+            <summary>
+            不合格品申请
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            不合格品申请查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormList2(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            不合格品申请查询
+            </summary>
+            <param name="condition"></param>
+            <param name="status"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormDetail(System.Int64)">
+            <summary>
+            不合格品申请单详情
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormMo(System.Int64)">
+            <summary>
+            不合格品申请单工单信息
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.DeleteApplyFormDetail(System.Int64)">
+            <summary>
+            删除不合格品申请单
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.AddApplyForm(CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM)">
+            <summary>
+            新增标准不合格品
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.AddApplyForm2(CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL)">
+            <summary>
+            新增测试孔无铜不合格品
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.UpdateApplyForm(CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM)">
+            <summary>
+            更新
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.UpdateApplyForm2(CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL)">
+            <summary>
+            更新测试孔无铜不合格品
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyForm2(System.Int64)">
+            <summary>
+            测试孔无铜不合格品详情
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormConfirm(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            责任部门确认查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormConfirm2(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            测试孔无铜不合格品审批
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.SaveApplyFormConfirm(System.Collections.Generic.List{CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM})">
+            <summary>
+            责任部门确认
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.SaveApplyFormConfirm2(System.Collections.Generic.List{CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM})">
+            <summary>
+            测试孔无铜确认
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormApproval(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            MRB会签查询
+            </summary>
+            <param name="condition"></param>
+            <param name="approval">0全部、1待品质部会签、2待工程部会签、3待生产部会签、4待工艺部会签</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.SaveApplyFormApproval(CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM)">
+            <summary>
+            MRB会签
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormMrb(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            MRB评审查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.SaveApplyFormMrb(CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM)">
+            <summary>
+            MRB评审
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormQuery(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            不合格品查询
+            </summary>
+            <param name="itemNo"></param>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetApplyFormNode(System.Int64)">
+            <summary>
+            不合格品流程
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetFile(System.Int64)">
+            <summary>
+            获取文件
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.SaveFile(CI.Server.Plugins.QM.Reject.TBL_REJECT_FILE)">
+            <summary>
+            保存图片
+            </summary>
+            <param name="item"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.UpdateFile(System.Byte[],System.String)">
+            <summary>
+            上传图片
+            </summary>
+            <param name="postData"></param>
+            <param name="FileName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetZkAuditList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            钻孔断刀不合格品处理
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.UpdateEdit(CI.Server.Plugins.QM.Reject.WS_OBJ)">
+            <summary>
+            WEB页面检验记录修改
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.AddReject(CI.Server.Plugins.QM.Reject.TBL_QM_INSPECT_RECORD)">
+            <summary>
+            新增标准不合格品
+            </summary>
+            <param name="inspectRecord"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ApplyFormController.GetWipDatas(System.String,System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            WIP在线工单
+            </summary>
+            <param name="processNo"></param>
+            <param name="itemId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.CommonController.GetItemList(System.String)">
+            <summary>
+            获取产品数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.CommonController.GetProcessList(System.String)">
+            <summary>
+            获取工序信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.CommonController.GetUserList(System.String)">
+            <summary>
+            获取用户信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.DrillKnifeController">
+            <summary>
+            钻孔断咀断刀
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.DrillKnifeController.GetDrillList(System.String,System.Int32,System.String,System.String,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Int32,System.Int32)">
+            <summary>
+            钻孔断咀断刀查询
+            </summary>
+            <param name="cnumber">趟数</param>
+            <param name="cstatus"></param>
+            <param name="citemNo"></param>
+            <param name="cmaichineCode"></param>
+            <param name="axisNumber"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.DrillKnifeController.SaveDrillList(System.Collections.Generic.List{CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE})">
+            <summary>
+            钻孔断咀断刀新增
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.DrillKnifeController.DeleteDrill(CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE)">
+            <summary>
+            钻孔断咀断刀删除
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.DrillKnifeController.UpdateDrill(CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE)">
+            <summary>
+            钻孔断咀断刀更新
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.DrillKnifeController.GetDrillApprove(System.String,System.Int32,System.String,System.String,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            钻孔断咀断刀审批查询
+            </summary>
+            <param name="cnumber">趟数</param>
+            <param name="cstatus"></param>
+            <param name="citemNo"></param>
+            <param name="cmaichineCode"></param>
+            <param name="axisNumber"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.DrillKnifeController.SaveDrillApprove(CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE)">
+            <summary>
+            钻孔断咀断刀审批
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.ReworkController">
+            <summary>
+            不合格品返工
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.GetReworkList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            不合格品返工查询：只查询“处理意见=翻工/重检”
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.GetWipDatas(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            WIP在线工单
+            </summary>
+            <param name="processNo"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.SaveRework(CI.Server.Plugins.QM.Reject.REWORK_MODEL)">
+            <summary>
+            不合格品返工
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.GetReworkQuery(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            不合格品返工查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.GetReworkDetail(System.Int64)">
+            <summary>
+            返工详情
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.GetIpqcQuery(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            IPQC返工检验查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.SaveIpqc(CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER)">
+            <summary>
+            IPQC返工检验保存
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.GetApplyFormIpqc(System.Int64)">
+            <summary>
+            不合格品申请单IPQC检验详情
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.GetReworkApprove(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            不合格品返工审批查询
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Reject.ReworkController.SaveReworkApprove(System.Collections.Generic.List{CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM})">
+            <summary>
+            不合格品返工审批
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.TemplateId">
+            <summary>
+            模版id 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.ItemNo">
+            <summary>
+            产品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.WcNo">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.Condition">
+            <summary>
+            查询条件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.Status">
+            <summary>
+            状态 0待提交,1待审核,2已通过,3已驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.StartDate">
+            <summary>
+            开始日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.EndDate">
+            <summary>
+            结束日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.PageIndex">
+            <summary>
+            页数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.AuditListRequest.PageSize">
+            <summary>
+            条数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CAPPLICANT">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CMRB_DATE">
+            <summary>
+            MRB日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CSUBMIT_QTY">
+            <summary>
+            送检数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CINSPECT_TYPE">
+            <summary>
+            检验类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CPOSITION">
+            <summary>
+            位置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CREMARK">
+            <summary>
+            要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CREJECT_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TEST_COPPER_MODEL.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CMO_LOT">
+            <summary>
+            工单批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CSEQ">
+            <summary>
+            工单批次中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CSTATUS">
+            <summary>
+            工单状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CWC_ID">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CITEM_ID">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_QM_CC_EXCEPTION">
+            <summary>
+            TBL_QM_CC_EXCEPTION
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_CC_EXCEPTION.CRECEIVE_USER">
+            <summary>
+            接收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_INSPECTION_RECORD_ITEM.CIS_PHYSICS_LAB">
+            <summary>
+            是否送物理实验室
+            </summary>        
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_INSPECT_RECORD.CSTATUS">
+            <summary>
+            0待检验、1已检验待审核、2审核通过、3审核驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_IPQA_LOG.CRESULT">
+            <summary>
+            0不合格、1合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_IPQA_LOG.CINSPECT_TIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_IPQA_LOG.CTASK_STATUS">
+            <summary>
+            0待执行,1已执行,2未执行,3不执行
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_PL_LOG.CIS_LAB">
+            <summary>
+            是否送检 Y：IPQC送检过来的， N 物理实验室自己提交的,  A :成品检验送检过来的
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_PL_LOG_ITEM.CTEXTBOX_QTY">
+            <summary>
+            文本框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_PL_LOG_ITEM.CSCRAP_QTY">
+            <summary>
+            报废数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_PL_TEST_ITEM.CTEXTBOX_QTY">
+            <summary>
+            文本框数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_QM_PL_TEST_ITEM.CFREQ_ID">
+            <summary>
+            频率ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL">
+            <summary>
+            不合格品审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL.CNODE_ID">
+            <summary>
+            节点ID：1品质部2工程部3生产部4工艺部
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL.CNODE_NAME">
+            <summary>
+            节点名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL.CAPPROVAL_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL.CAPPROVAL_DATE">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL.CAPPROVAL_OPINION">
+            <summary>
+            审批意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_APPROVAL.CAPPROVAL_RESULT">
+            <summary>
+            审批结论
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM">
+            <summary>
+            不合格品申请
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CAPPLY_NO">
+            <summary>
+            单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CCATEGORY">
+            <summary>
+            类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CDISCOVERY_PROCESS">
+            <summary>
+            发现工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CAPPLY_TYPE">
+            <summary>
+            不合格品类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CAPPLICANT">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CMRB_DATE">
+            <summary>
+            MRB日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CDEFECTS">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CREQUESTS">
+            <summary>
+            要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CACTUAL">
+            <summary>
+            实际
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CCONFIRM_USER">
+            <summary>
+            部门确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CCONFIRM_DATE">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CCONFIRM_DESC">
+            <summary>
+            确认描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CIS_CPAR">
+            <summary>
+            是否CPAR发放
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CCPAR_NO">
+            <summary>
+            CPAR编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CIS_NA">
+            <summary>
+            是否N/A
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.COPINION">
+            <summary>
+            处理意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CAPPROVAL_TIME">
+            <summary>
+            评审时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CAPPROVAL_USER">
+            <summary>
+            评审人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CDUTY_PROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CRISK_TYPE">
+            <summary>
+            风险类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CAPPROVE_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CAPPROVE_STAUST">
+            <summary>
+            0待审批、1通过、2驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CSAVE_TYPE">
+            <summary>
+            1暂存、2提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CTOTAL">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CINSPECT_QYT">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CREJECT_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CREJECT">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CDATE_CORD">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CIS_DIFFERE">
+            <summary>
+            是否独立区分
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_FORM.CDIFFERE_PROCESS">
+            <summary>
+            区分工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM">
+            <summary>
+            不合格品产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CTOTAL">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CINSPECT_QYT">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CREJECT_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CREJECT">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CDATE_CORD">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CREWORK_QTY">
+            <summary>
+            返工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPLY_ITEM.CCC_EXCEPTION_ID">
+            <summary>
+            8D报告
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPROVAL_NODE">
+            <summary>
+            不合格品审批流程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPROVAL_NODE.CNODE_CODE">
+            <summary>
+            节点编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPROVAL_NODE.CNODE_NAME">
+            <summary>
+            节点名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_APPROVAL_NODE.CNEXT_NODE_ID">
+            <summary>
+            下一节点
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE">
+            <summary>
+            钻孔断刀
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CMACHINE_CODE">
+            <summary>
+            机台
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CAXIS_NUMBER">
+            <summary>
+            断刀轴号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CLAMINATION">
+            <summary>
+            叠板数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CDIAMETER">
+            <summary>
+            断刀直径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CKNIFE_QTY">
+            <summary>
+            断刀数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CGRIND_QTY">
+            <summary>
+            磨次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CKNIFE_HOLE">
+            <summary>
+            断刀孔数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CKNIFE_REASION">
+            <summary>
+            断刀原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CNUMBER">
+            <summary>
+            趟数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CSTATUS">
+            <summary>
+            状态：0待审核、1已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CINSPCT_QTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.COK_QTY">
+            <summary>
+            良品数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CNG_QTY">
+            <summary>
+            不良数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CNG_DISPOSE">
+            <summary>
+            不良品处理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CAPPROVE_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_DRILL_KNIFE.CAPPROVE_DATE">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_FILE">
+            <summary>
+            不合格品文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_FILE.CAPPLY_ID">
+            <summary>
+            不合格品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_FILE.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_FILE.CFILE_PATH">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER">
+            <summary>
+            不合格品返工工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CAPPLY_ITEM_ID">
+            <summary>
+            不合格品产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CPROCESS_NO">
+            <summary>
+            当前工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CWIP_PNL">
+            <summary>
+            PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CWIP_PCS">
+            <summary>
+            PCS/SET数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CSTATUS">
+            <summary>
+            状态：0待检验、1已检验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CINSPECT_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CINSPECT_TIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CPASS_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_ORDER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_PROCESS">
+            <summary>
+            不合格品返工工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_PROCESS.CAPPLY_ITEM_ID">
+            <summary>
+            不合格品产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_PROCESS.CPROCESS_NO">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.TBL_REJECT_REWORK_PROCESS.CREWORK_WAY">
+            <summary>
+            返工方法
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.VW_SFC_WIP.CERP_ORDER_ID">
+            <summary>
+            ERP工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.VW_SFC_WIP.CPARENT_ID">
+            <summary>
+            ERP母工单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.VW_SFC_WIP.CROUTE_SEQ">
+            <summary>
+            工艺流程步骤
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.VW_SFC_WIP.CZCPCS">
+            <summary>
+            转出数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.VW_SFC_WIP.CZCPNL">
+            <summary>
+            转出数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Reject.VW_SFC_WIP.CNEXT_PROCESS_NAME">
+            <summary>
+            下一个工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Reject.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

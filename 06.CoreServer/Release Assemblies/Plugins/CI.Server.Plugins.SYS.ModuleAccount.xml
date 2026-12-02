@@ -1,0 +1,297 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.SYS.ModuleAccount</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController">
+            <summary>
+            菜单权限配置服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController.GetModuleList(CI.Server.Plugins.SYS.ModuleAccount.Models.GetModuleList_Args)">
+            <summary>
+            获取菜单列表
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController.GetModuleAction(System.Int64)">
+            <summary>
+            获取菜单子权限信息
+            </summary>
+            <param name="args">菜单id</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController.GetModuleAccounts(CI.Server.Plugins.SYS.ModuleAccount.Models.GetModuleAccounts_Args)">
+            <summary>
+            获取菜单配置的用户角色权限信息
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController.AddModuleAccount(CI.Server.Plugins.SYS.ModuleAccount.Models.AddModuleAccount_Args)">
+            <summary>
+            添加菜单用户/角色
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController.DelModuleAccount(CI.Server.Plugins.SYS.ModuleAccount.Models.DelModuleAccount_Args)">
+            <summary>
+            删除菜单用户/角色
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController.UpdateModuleAccount(CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo)">
+            <summary>
+            修改子权限
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYS.ModuleAccount.ModuleAccountController.GetAccount(CI.Server.Plugins.SYS.ModuleAccount.Models.GetAccount_Args)">
+            <summary>
+            获取用户/角色信息
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo">
+            <summary>
+            账户信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo.AccountType">
+            <summary>
+            账户类型：1角色，2用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo.AccountID">
+            <summary>
+            账户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo.AccountCODE">
+            <summary>
+            账户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo.AccountNAME">
+            <summary>
+            账户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo.ActionValue">
+            <summary>
+            账户子权限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AccountInfo.MapID">
+            <summary>
+            关联表CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AddModuleAccount_Args.ModuleID">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.AddModuleAccount_Args.AccountList">
+            <summary>
+            用户/角色列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.DelModuleAccount_Args.AccountType">
+            <summary>
+            权限类型：1角色，2用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.DelModuleAccount_Args.MapList">
+            <summary>
+            关联表ID集合
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYS.ModuleAccount.Models.Enum_AccountType">
+            <summary>
+            权限枚举：1角色，2用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetAccount_Args.PageIndex">
+            <summary>
+            分页页码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetAccount_Args.PageSize">
+            <summary>
+            分页尺寸
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetAccount_Args.SearchContent">
+            <summary>
+            查询关键字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetAccount_Args.AccountType">
+            <summary>
+            账户类型：1角色，2用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetModuleAccounts_ReturnArgs.IsOpen">
+            <summary>
+            是否公开
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetModuleAccounts_ReturnArgs.RoleAccounts">
+            <summary>
+            角色账户列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetModuleAccounts_ReturnArgs.UserAccounts">
+            <summary>
+            用户账户列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetModuleList_Args.SearchContent">
+            <summary>
+            搜索关键字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.Models.GetModuleList_Args.ModuleType">
+            <summary>
+            菜单类型WEB\APP\CS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACCOUNT.CMODULE_ID">
+            <summary>
+            菜单id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACCOUNT.CACCOUNT_TYPE">
+            <summary>
+            账户类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACCOUNT.CACCOUNT_ID">
+            <summary>
+            账户id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACCOUNT.CACTION_VALUE">
+            <summary>
+            子权限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACTION.CMODULE_ID">
+            <summary>
+            菜单id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACTION.CACTION_TAG">
+            <summary>
+            权限值（请按此顺序排序）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACTION.CACTION_NAME">
+            <summary>
+            权限名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACTION.CACTION_DESC">
+            <summary>
+            权限描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACTION.CSEQ">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_MODULE_ACTION.CACTION_CODE">
+            <summary>
+            权限编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_ROLE_PERMISSION_MAP.CROLE_ID">
+            <summary>
+            角色id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_ROLE_PERMISSION_MAP.CPERMISSION_ID">
+            <summary>
+            菜单id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_ROLE_PERMISSION_MAP.CPERMISSION_TYPE">
+            <summary>
+            菜单类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_ROLE_PERMISSION_MAP.CPERMISSION_RIGHT">
+            <summary>
+            子权限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_ROLE_PERMISSION_MAP.CDATA_RIGHT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_ROLE_PERMISSION_MAP.CDATETIME_INVALID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_ROLE_PERMISSION_MAP.CIS_FORBIDDEN">
+            <summary>
+            是否黑名单Y/N
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER.CDEFAULT_HOME_ID">
+            <summary>
+            默认首页ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER.CDEFAULT_APP_HOME_ID">
+            <summary>
+            默认APP首页ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER_PERMISSION_MAP.CUSER_ID">
+            <summary>
+            角色id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER_PERMISSION_MAP.CPERMISSION_ID">
+            <summary>
+            菜单id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER_PERMISSION_MAP.CPERMISSION_TYPE">
+            <summary>
+            菜单类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER_PERMISSION_MAP.CPERMISSION_RIGHT">
+            <summary>
+            子权限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER_PERMISSION_MAP.CDATETIME_INVALID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYS.ModuleAccount.TBL_SYS_USER_PERMISSION_MAP.CIS_FORBIDDEN">
+            <summary>
+            是否黑名单Y/N
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYS.ModuleAccount.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

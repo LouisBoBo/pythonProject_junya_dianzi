@@ -1,0 +1,639 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.HoldingTime</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController">
+            <summary>
+            HoldingTime原子时间配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetList(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取HoldingTime原子时间配置列表
+            </summary>
+            <param name="condition">查询关键字</param>
+            <param name="itemNo">产品编号</param>
+            <param name="startProcessNo">起始工序</param>
+            <param name="startActionNo">起始操作</param>
+            <param name="endProcessNo">结束工序</param>
+            <param name="endActionNo">结束操作</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetDetails(System.Int64,System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            分页获取HoldingTime配置列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetDetilById(System.Int64)">
+            <summary>
+            获取HoldingTime原子时间配置明细
+            </summary>
+            <param name="id">HoldingTime原子时间配置ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetHoldingTimeLog(System.Int64,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.String,System.Int32,System.Int32)">
+            <summary>
+            获取HoldingTime日志
+            </summary>
+            <param name="id">HoldingTime原子时间配置ID</param>
+            <param name="startTime">操作开始时间</param>
+            <param name="endTime">操作结束时间</param>
+            <param name="condition">关键字查询</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.AddHoldingTime(CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME)">
+            <summary>
+            添加HoldingTime原子时间配置
+            </summary>
+            <param name="model">配置信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.UpdateHoldingTime(CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME)">
+            <summary>
+            修改HoldingTime原子时间配置
+            </summary>
+            <param name="model">配置信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.DeleteHoldingTime(CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME)">
+            <summary>
+            删除HoldingTime原子时间配置
+            </summary>
+            <param name="model">配置信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.UpdateHoldingTimeState(CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME)">
+            <summary>
+            更新HoldingTime配置状态(注意在制品存在引用的不能禁用)
+            </summary>
+            <param name="model">配置信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetItemList(System.Nullable{System.Int64},System.String)">
+            <summary>
+            获取产品列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetProcessList(System.String,System.String)">
+            <summary>
+            获取工序列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetProcessActionList(System.String)">
+            <summary>
+            获取工序操作列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetLanguages(System.String)">
+            <summary>
+            获取多语言
+            </summary>
+            <param name="type">类型(zh:中文,en:英文)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.GetUsers(System.String,System.String)">
+            <summary>
+            获取用户
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.Import(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            导入HoldingTime配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.Export(CI.Server.Plugins.HoldingTime.DTO.ExportHoldingTimeParameter)">
+            <summary>
+            导出HoldingTime配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.TemplateFile">
+            <summary>
+            下载模板文件
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Controllers.HoldingTimeController.TableToExcel(System.Data.DataTable,System.String)">
+            <summary>
+            Datable导出成Excel
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.DTO.ExportHoldingTimeParameter.Condition">
+            <summary>
+            关键字查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.DTO.ExportHoldingTimeParameter.ItemNo">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.DTO.ExportHoldingTimeParameter.StartProcessNo">
+            <summary>
+            起始工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.DTO.ExportHoldingTimeParameter.StartActionNo">
+            <summary>
+            起始操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.DTO.ExportHoldingTimeParameter.EndProcessNo">
+            <summary>
+            结束工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.DTO.ExportHoldingTimeParameter.EndActionNo">
+            <summary>
+            结束操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.DTO.ExportParameter.Ids">
+            <summary>
+            ID列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.HoldingTime.Models.TBL_BD_PROCESS">
+            <summary>
+            工序表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC">
+            <summary>
+            工作中心实体
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CWC_NO">
+            <summary>
+            编号，唯一
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CWC_NAME">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CWC_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CWC_TYPE">
+            <summary>
+            类别，取于数据字典编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CWC_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CMAP_ID">
+            <summary>
+            映射ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CPARENT">
+            <summary>
+            父ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CPARENT_WC_NO">
+            <summary>
+            父级编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CNAME_PATH">
+            <summary>
+            工作中心名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CIS_SCHEDULE">
+            <summary>
+            排产中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CIS_STATS">
+            <summary>
+            是否统计
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CWC_ROUTE_TAG">
+            <summary>
+            工站工艺两路线标志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            是否叶子节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.Parent">
+            <summary>
+            父工作中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.Children">
+            <summary>
+            子工作中心列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.ComTree(System.Collections.Generic.ICollection{CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC})">
+            <summary>
+            组合树
+            </summary>
+            <param name="coll">收藏</param>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.ComChildrenTree(System.Collections.Generic.ICollection{CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC},System.Int64)">
+            <summary>
+            组合子树
+            </summary>
+            <param name="coll">收藏</param>
+            <param name="parent">父ID</param>
+            <returns>子工作中心列表</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC.ComParentTree(System.Collections.Generic.ICollection{CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC},CI.Server.Plugins.HoldingTime.Models.TBL_BD_WC)">
+            <summary>
+            组合父树
+            </summary>
+            <param name="coll">收藏</param>
+            <param name="parent">父工作中心</param>
+        </member>
+        <member name="T:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM">
+            <summary>
+            原子预警
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CLOT_NO">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CPROCESS_NO">
+            <summary>
+            工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CEQUIPMENT_NO">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CITEMTYPE_NO">
+            <summary>
+            产品类型编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CITEM_NO">
+            <summary>
+            产品编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CCUSTOMER_NO">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.COPERATOR">
+            <summary>
+            操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.COPERATION_NO">
+            <summary>
+            操作类型编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.COPERATION_TIME">
+            <summary>
+            操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CIS_LAST_UPDATE">
+            <summary>
+            是否最后一次更新
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CEND_PROCESS_NO">
+            <summary>
+            结束工序编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CCONTROL_TIME">
+            <summary>
+            管控时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CWARNING_TIME">
+            <summary>
+            预警时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CBATCH_NO">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CSTATUS">
+            <summary>
+            状态(0:进行中,10:预警,20:超时,30:正常关闭,40:超时关闭)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ALARM.CSTATUS_TEXT">
+            <summary>
+            状态文本内容
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ITEM_LINK">
+            <summary>
+            HoldingTime产品关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ITEM_LINK.CHOLDING_TIME_ID">
+            <summary>
+            HoldingTime配置ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_ITEM_LINK.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_PROCESS_LINK">
+            <summary>
+            HoldingTime工序关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_PROCESS_LINK.CHOLDING_TIME_ID">
+            <summary>
+            HoldingTime配置ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_PROCESS_LINK.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_PROCESS_LINK.CHOLDING_TYPE">
+            <summary>
+            管控点(START/END)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME">
+            <summary>
+            HoldingTime原子时间配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CITEM_ID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CSTART_PROCESS_ID">
+            <summary>
+            开始工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CEND_PROCESS_ID">
+            <summary>
+            结束工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CSTART_ACTION_ID">
+            <summary>
+            开始操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CEND_ACTION_ID">
+            <summary>
+            结束操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CLANGUAGE">
+            <summary>
+            语言编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CCONTROL_TIME_MIN">
+            <summary>
+            最小管控时间(时长:小时)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CCONTROL_TIME">
+            <summary>
+            管控时间(时长:小时)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CTIMEOUT_MSG">
+            <summary>
+            超时消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CWARNING_TIME">
+            <summary>
+            预警时间(时长)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CWARNING_MSG">
+            <summary>
+            预警消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CTIMEOUT_ACTION">
+            <summary>
+            超时后的动作(发通知/冻结批次,可多选)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CRECEIVER_BY">
+            <summary>
+            接收人(可多选)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CITEM_NAME">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CSTART_PROCESS_NAME">
+            <summary>
+            开始工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CEND_PROCESS_NAME">
+            <summary>
+            结束工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CSTART_ACTION_NAME">
+            <summary>
+            开始操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CEND_ACTION_NAME">
+            <summary>
+            结束操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SFC_HOLDING_TIME.CITEM_LIST">
+            <summary>
+            产品ID列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES">
+            <summary>
+            语言表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CTYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CCATEGORY">
+            <summary>
+            分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CMODULE_ID">
+            <summary>
+            模块ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CLABEL_ID">
+            <summary>
+            标签ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CLABEL_NO">
+            <summary>
+            标签编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CLABEL_NAME">
+            <summary>
+            中文描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CEN">
+            <summary>
+            英文描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.HoldingTime.Models.TBL_SYS_LANGUAGES.CLANG1">
+            <summary>
+            泰文描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_MO.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.MRB.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.MRB.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

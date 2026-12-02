@@ -1,0 +1,241 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.MI</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查看所有MI信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetStructData(System.String)">
+            <summary>
+            获取结构数据
+            </summary>
+            <param name="productNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetLayoutData(System.String)">
+            <summary>
+            获取拼版方式
+            </summary>
+            <param name="productNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetDrillData(System.String)">
+            <summary>
+            获取钻孔数据
+            </summary>
+            <param name="productNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetMillData(System.String)">
+            <summary>
+            获取锣刀数据
+            </summary>
+            <param name="productNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetImpedanceData(System.String)">
+            <summary>
+            获取阻抗数据
+            </summary>
+            <param name="productNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetFlowData(System.String)">
+            <summary>
+            获取流程数据
+            </summary>
+            <param name="productNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetFlowParamData(System.String,System.String)">
+            <summary>
+            获取流程参数数据
+            </summary>
+            <param name="productNo"></param>
+            <param name="processNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetFlowRemarkData(System.String,System.String)">
+            <summary>
+            获取工艺备注数据
+            </summary>
+            <param name="productNo"></param>
+            <param name="processNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.GetFtpFile(System.String,System.String)">
+            <summary>
+            获取FTP文件
+            </summary>
+            <param name="productNo"></param>
+            <param name="directory"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.MI.ProductController.DownFtpFile(System.String,System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="directory"></param>
+            <param name="fileName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_DRILL">
+            <summary>
+            TBL_MI_DRILL
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_IMPEDANCE">
+            <summary>
+            TBL_MI_IMPEDANCE
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_LAYOUT">
+            <summary>
+            TBL_MI_LAYOUT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_MILL">
+            <summary>
+            TBL_MI_MILL
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_PROCESS_FLOW">
+            <summary>
+            TBL_MI_PROCESS_FLOW
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_PROCESS_FLOW_REMARK">
+            <summary>
+            TBL_MI_PROCESS_FLOW_REMARK
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_PRODUCT_PARAM">
+            <summary>
+            TBL_MI_PRODUCT_PARAM
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_MI_STRUCT">
+            <summary>
+            TBL_MI_STRUCT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.MI.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.MI.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:FtpHelper.GetFtpCurrentDirectoryItems(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            获取FTP当前目录下的所有文件和文件夹（不递归）
+            </summary>
+        </member>
+        <member name="M:FtpHelper.GetFtpFileAsStream(System.String,System.String,System.String,System.String)">
+            <summary>
+            将FTP文件下载为Stream
+            </summary>
+            <param name="host"></param>
+            <param name="username"></param>
+            <param name="password"></param>
+            <param name="targetDirAbsolute"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

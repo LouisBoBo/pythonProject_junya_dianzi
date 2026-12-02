@@ -1,0 +1,116 @@
+﻿<Plugin:WindowPlugin
+    x:Class="CI.Client.Plugins.UD.JY.FP.Package.CheckLogin.EditWindow"
+     xmlns:local="clr-namespace:CI.Client.Plugins.UD.JY.FP.Package"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"  
+   xmlns:Plugin="http://schemas.CIMOM.com/plugin"
+    xmlns:metro="http://schemas.CIMOM.com/controls"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    Background="{DynamicResource BackgroundBrush}"
+      ResizeMode="NoResize"
+    Height="300" Width="450">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/Style.xaml"/>
+                <ResourceDictionary Source="../Resources/Strings.zh-cn.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/CI.Controls;component/Themes/Generic.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/CI.Controls;component/Themes/Buttons/Button.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <!--ContentStart-->
+    <Grid Name="LayoutRoot"     >
+        <Border   Name="outBorder" BorderBrush="#cdcdcd"  BorderThickness="1" CornerRadius="0,0,0,0">
+            <Grid Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <!--<RowDefinition Height="50"></RowDefinition>-->
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="{StaticResource MenuModuleBackground}" BorderBrush="#cdcdcd" BorderThickness="0,0,0,1"   >
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="MouseDown">
+                            <i:InvokeCommandAction Command="{Binding ClickCommand}" CommandParameter="MOUSEDOWN"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel   Orientation="Horizontal" Grid.Row="0" Grid.Column="0">
+                            <TextBlock Text="身份验证"   Foreground="{StaticResource  TitleForeground}"  VerticalAlignment="Center" HorizontalAlignment="Left"  FontSize="13" Margin="5,0,0,0"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.Column="3" Margin="1">
+                            <metro:IconButton BorderThickness="0" ToolTip="最小化"  Visibility="Collapsed"   CommandParameter="BTNMIN"
+                                Margin="0"  Background="Transparent" Style="{StaticResource WindowIconButton }"
+						        Content=""     Command="{Binding ClickCommand}"  VerticalAlignment="Center" HorizontalAlignment="Center"
+						        ImageSource="/CI.Controls;component/Images/Logo/Min.png"
+                                />
+                            <metro:IconButton BorderThickness="0" ToolTip="最大化"  Visibility="Collapsed" CommandParameter="BTNMAX"
+                                Margin="0"  Background="Transparent" Style="{StaticResource WindowIconButton }"
+						        Content=""     Command="{Binding ClickCommand}"  VerticalAlignment="Center" HorizontalAlignment="Center"
+						        ImageSource="/CI.Controls;component/Images/Logo/Max.png"
+                                />
+                            <metro:IconButton BorderThickness="0" ToolTip="关闭" CommandParameter="BTNCLOSE"
+                                Margin="0"  Background="Transparent" Style="{StaticResource WindowIconButton }"
+						        Content=""     Command="{Binding ClickCommand}"  VerticalAlignment="Center" HorizontalAlignment="Center"
+						        ImageSource="/CI.Controls;component/Images/Logo/Close.png"
+                                />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="1"  Background="#f9fafb"  >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"></RowDefinition>
+                        <RowDefinition Height="45"></RowDefinition>
+                        <RowDefinition Height="45"></RowDefinition>
+                        <RowDefinition Height="45"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="1" Grid.Column="0"  Style="{StaticResource ItemCaptionLabel}"  Content="用户名："/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Margin="10 0 0 0" Name="txt_userName"  Width="180" HorizontalAlignment="Left"  Text="" >                       
+                    </TextBox>
+                    <Label Grid.Row="2" Grid.Column="0"  Style="{StaticResource ItemCaptionLabel}"  Content="密码："/>
+
+                    <PasswordBox Name="txt_pwd" Grid.Row="2" Grid.Column="1" Margin="10 0 0 0"  HorizontalAlignment="Left"
+                        VerticalContentAlignment="Center" VerticalAlignment="Center"  Width="180" 
+                                 local:PasswordHelper.Attach="True"
+                             local:PasswordHelper.Password="{Binding Path=Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                        <PasswordBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding CommitCommand}" CommandParameter="{Binding ElementName=editWindow}"/>
+                        </PasswordBox.InputBindings>
+                    </PasswordBox>
+
+                    <Button Grid.Row="3" Grid.Column="1"                       
+                             Style="{StaticResource SuccessButton}"
+                            
+                            Content="确 定"
+                            Name="btnStart" 
+                            Command="{Binding CommitCommand}" Margin="10,5.714,228.286,5.429"/>
+                </Grid>
+                <!--<Border Grid.Row="2"   FlowDirection="RightToLeft" Background="#f9fafb"  BorderBrush="#cdcdcd" BorderThickness="0,1,0,0"   >
+                    <StackPanel Orientation="Horizontal">
+                        <Button Margin="10,0,20,0" Content="{DynamicResource CN_GL_BTNCANCEL}" 
+                                 Name="btnCancel"
+                                Command="{Binding ClickCommand}" 
+                                CommandParameter="BTNCANCEL" 
+                        IsCancel="True"    Style="{StaticResource NormalButtonStyle}"></Button>
+                        <Button Margin="0,0,0,0" Content="{DynamicResource CN_GL_BTNOK}"  Style="{StaticResource KeyButtonStyle}"
+                           Name="btnOK" Command="{Binding CommitCommand}"></Button>
+                    </StackPanel>
+                </Border>-->
+            </Grid>
+        </Border>
+    </Grid>
+    <!--ContentEnd-->
+</Plugin:WindowPlugin>

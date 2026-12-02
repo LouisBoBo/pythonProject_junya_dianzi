@@ -1,0 +1,41 @@
+{
+  "profiles": {
+    "CI.Server.Plugins.BY.PointInspection": {
+      "commandName": "Project",
+      "commandLineArgs": "--ENVIRONMENT Development",
+      "launchUrl": "swagger/index.html",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5034",
+      "nativeDebugging": true
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "配置文件 1": {
+      "commandName": "Executable",
+      "executablePath": "..\\CI.Server.exe",
+      "commandLineArgs": "--ENVIRONMENT Development",
+      "nativeDebugging": true
+    },
+    "配置文件 2": {
+      "commandName": "Executable"
+    }
+  },
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:23602",
+      "sslPort": 0
+    }
+  }
+}

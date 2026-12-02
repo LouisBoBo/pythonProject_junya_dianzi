@@ -1,0 +1,2060 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.SFC</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.SFC.Controllers.InfoCenterController">
+            <summary>
+            信息中心  基础信息
+            </summary>
+            <summary>
+            信息中心 物理实验室
+            </summary>
+            <summary>
+            信息中心 IPQC 
+            </summary> 
+            <summary>
+            信息中心 物理实验室
+            </summary>
+            <summary>
+            信息中心 设备点检
+            </summary>
+            <summary>
+            信息中心 生产记录
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetByParentCode(System.String)">
+            <summary>
+            获取信息中心参数
+            </summary>
+            <param name="parentCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetBasicsInfoAsync(System.String)">
+            <summary>
+            获取基础信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetProcessFlowInfoAsync(System.String)">
+            <summary>
+            获取工艺流程
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetMoDatasAsync(System.String,System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取工单信息
+            </summary>
+            <param name="customerCode"></param>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetAssayInspectRecordAsync(System.String)">
+            <summary>
+            获取化学实验室记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetMaterialInfoAsync(System.String)">
+            <summary>
+            获取物料数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetBasicsInfoAsync_JYDZ(System.String)">
+            <summary>
+            获取基础信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetProcessFlowInfoAsyncJYDZ(System.String)">
+            <summary>
+            获取工艺流程
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetMoDatasAsyncJYDZ(System.String,System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            获取工单信息
+            </summary>
+            <param name="customerCode"></param>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetAssayInspectRecordAsyncJYDZ(System.String)">
+            <summary>
+            获取化学实验室记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetMaterialInfoAsyncJYDZ(System.String)">
+            <summary>
+            获取物料数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetPackage(System.String)">
+            <summary>
+            获取包装数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetOrderInfoNo(System.String)">
+            <summary>
+            根据条件逐级查询 工单、PNL表、SET表 对应的工单号
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetOrderInfoNoByAssay(System.String)">
+            <summary>
+            根据条件逐级查询工单、PNL表、SET表 对应的产品型号
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetEapRecordAsync(System.String)">
+            <summary>
+            关键参数
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetEAPDatasAsync(System.Int64,System.DateTime)">
+            <summary>
+            获取EAP采集数据
+            </summary>
+            <param name="wcId"></param>
+            <param name="dateTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetIPQCInspectRecordAsync(System.String)">
+            <summary>
+            获取IPQC检验记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetIPQCInspectRecordAsyncJYDZ(System.String)">
+            <summary>
+            获取IPQC检验记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetIPQCInspectDetailsAsync(System.Int64)">
+            <summary>
+            获取IPQC检验详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetPLInspectRecordAsync(System.String)">
+            <summary>
+            获取物理实验室记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetPLInspectDetailsAsync(System.Int64)">
+            <summary>
+            获取物理实验室详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetPMInspectRecordAsync(System.String)">
+            <summary>
+            获取设备点检记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetPMInspectRecordAsyncJYDZ(System.String)">
+            <summary>
+            获取设备点检记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetPMInspectDetailsAsync(System.Int64)">
+            <summary>
+            获取设备点检详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetWsRecordInfoAsync(System.String)">
+            <summary>
+            获取生产记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetWsHorizontalLineQueryAsyncJYDZ(System.String)">
+            <summary>
+            获取水平线
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetWsRecordInfoAsyncJYDZ(System.String)">
+            <summary>
+            获取生产记录
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetWsRecordDetailsAsync(System.Int64)">
+            <summary>
+            获取生产记录详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetWsRecordImagesAsync(System.Int64)">
+            <summary>
+            获取生产记录图片
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Controllers.InfoCenterController.GetWsRecordInfoAsyncJYDZ_SPX(System.String)">
+            <summary>
+            获取生产记录水平线设备的数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.GetApplyFormList(System.String)">
+            <summary>
+            不合格品
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.AddRecipe(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK})">
+            <summary>
+            新增工单配方
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.GetRecipe(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取工单配方
+            </summary>
+            <param name="processId"></param>
+            <param name="condition">关键词</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.GetRecipeItem(System.Int64)">
+            <summary>
+            获取工单配方参数
+            </summary>
+            <param name="id">产品配方ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.UpdateRecipeItem(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK})">
+            <summary>
+            更新工单配方参数
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.GetAuditRecipe(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取待审核工单配方
+            </summary>
+            <param name="processId"></param>
+            <param name="condition">关键词</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.AuditRecipe(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT})">
+            <summary>
+            审核工单配方
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.LotRecipeController.GetRecipeItemLog(System.Int64)">
+            <summary>
+            查询配方参数历史记录
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.GetRecipe(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品配方
+            </summary>
+            <param name="processId"></param>
+            <param name="condition">关键词</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.GetRecipeItem(System.Int64)">
+            <summary>
+            获取产品配方参数
+            </summary>
+            <param name="id">产品配方ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.UpdateRecipeItem(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK})">
+            <summary>
+            更新产品配方参数
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.GetAuditRecipe(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取待审核产品配方
+            </summary>
+            <param name="processId"></param>
+            <param name="condition">关键词</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.AuditRecipe(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT})">
+            <summary>
+            审核产品配方
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.GetItemPfAll(System.Int64,System.Int64,System.Int64,System.String)">
+            <summary>
+            获取设备的产品配方
+            </summary>
+            <param name="id">设备ID</param>
+            <param name="cpId">产品ID</param>
+            <param name="processId">工序ID</param>
+            <param name="applyNo">不合格品单号</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.AddProduc(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK})">
+            <summary>
+            新增产品配方
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.GetRecipeItemLog(System.Int64)">
+            <summary>
+            查询配方参数历史记录
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.ComputedRecipeValue(System.Int64,System.Int64,System.String,System.String,System.String)">
+            <summary>
+            通过其中一个配方，计算其他配方值
+            </summary>
+            <param name="id">设备ID</param>
+            <param name="cpId">产品ID</param>
+            <param name="riNo">配方参数编码</param>
+            <param name="riValue">配方值</param>
+            <param name="applyNo">不合格品单号</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.ProductRecipeController.EvaluateExpression(System.String)">
+            <summary>
+            计算表达式
+            </summary>
+            <param name="expression"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetPorcessDatas(System.String)">
+            <summary>
+            获取所有过数工序
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetRecipeItemList(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取配方项目列表
+            </summary>
+            <param name="condition">关键词</param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.AddRecipeItem(CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM)">
+            <summary>
+            新增配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.ImportRecipeItem(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM})">
+            <summary>
+            导入配方项目
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.UpdateRecipeItem(CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM)">
+            <summary>
+            更新配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.DeleteRecipeItem(CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM)">
+            <summary>
+            删除配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetMIData(System.String,System.String)">
+            <summary>
+            获取MI参数
+            </summary>
+            <param name="process"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetDeviceRecipeItem(System.Int64)">
+            <summary>
+            获取设备关联配方项目
+            </summary>
+            <param name="wcId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.AddDeviceRecipeItem(CI.Server.Plugins.SFC.Recipe.RECIPE_ITEM_DECIVE)">
+            <summary>
+            新增设备配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.DeleteDeviceRecipeItem(CI.Server.Plugins.SFC.Recipe.RECIPE_ITEM_DECIVE)">
+            <summary>
+            移除设备配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.CopyDeviceRecipeItem(CI.Server.Plugins.SFC.Recipe.RECIPE_ITEM_DECIVE)">
+            <summary>
+            复制设备配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetSmartUnitDatas(System.String)">
+            <summary>
+            设备
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetSmartUnitRecipe(System.Int64)">
+            <summary>
+            设备配方
+            </summary>
+            <param name="wcId">设备ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetSmartUnitRecipeItem(System.Int64)">
+            <summary>
+            智能单元类配方参数
+            </summary>
+            <param name="surId">智能单元类配方ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.AddSmartUnitRecipeItem(CI.Server.Plugins.SFC.Recipe.RECIPE_ITEM_SMART_UNIT)">
+            <summary>
+            新增智能单元类配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.UpdateItemPfAll(System.Int64)">
+            <summary>
+            批量生成设备的产品配方
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.DeleteSmartUnitRecipe(CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT)">
+            <summary>
+            删除智能单元类配方
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.GetAuditSmartUnitRecipe(System.String)">
+            <summary>
+            待审核智能单元类配方
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.AuditSmartUnitRecipe(System.Collections.Generic.List{CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT})">
+            <summary>
+            审核智能单元类配方
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Recipe.RecipeItemController.CopySmartUnitRecipe(CI.Server.Plugins.SFC.Recipe.RECIPE_SMART_UNIT)">
+            <summary>
+            复制设备配方项目
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.RECIPE_ITEM_SMART_UNIT.CWC_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.RECIPE_ITEM_SMART_UNIT.STATUS">
+            <summary>
+            审核状态,默认0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.RECIPE_ITEM_SMART_UNIT.CRI_LIST">
+            <summary>
+            配方参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.PARAM_MODEL.CITEM_ID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.PARAM_MODEL.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.PARAM_MODEL.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.PARAM_MODEL.CSU_R_ID">
+            <summary>
+            智能单元类配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.PARAM_MODEL.CRI_NO">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.PARAM_MODEL.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.PARAM_MODEL.MI_DATAS">
+            <summary>
+            MI参数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM">
+            <summary>
+            不合格品申请
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CAPPLY_NO">
+            <summary>
+            单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CCATEGORY">
+            <summary>
+            类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CDISCOVERY_PROCESS">
+            <summary>
+            发现工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CAPPLY_TYPE">
+            <summary>
+            不合格品类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CAPPLICANT">
+            <summary>
+            申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CMRB_DATE">
+            <summary>
+            MRB日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CDEFECTS">
+            <summary>
+            缺陷名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CREQUESTS">
+            <summary>
+            要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CACTUAL">
+            <summary>
+            实际
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CCONFIRM_USER">
+            <summary>
+            部门确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CCONFIRM_DATE">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CCONFIRM_DESC">
+            <summary>
+            确认描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CIS_CPAR">
+            <summary>
+            是否CPAR发放
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CCPAR_NO">
+            <summary>
+            CPAR编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CIS_NA">
+            <summary>
+            是否N/A
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.COPINION">
+            <summary>
+            处理意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CAPPROVAL_TIME">
+            <summary>
+            评审时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CAPPROVAL_USER">
+            <summary>
+            评审人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CDUTY_PROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CRISK_TYPE">
+            <summary>
+            风险类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CAPPROVE_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CAPPROVE_STAUST">
+            <summary>
+            0待审批、1通过、2驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CSAVE_TYPE">
+            <summary>
+            1暂存、2提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CTOTAL">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CINSPECT_QYT">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CREJECT_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CREJECT">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CDATE_CORD">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CIS_DIFFERE">
+            <summary>
+            是否独立区分
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_FORM.CDIFFERE_PROCESS">
+            <summary>
+            区分工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM">
+            <summary>
+            不合格品产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CTOTAL">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CINSPECT_QYT">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CREJECT_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CREJECT">
+            <summary>
+            不良率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CDATE_CORD">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CREWORK_QTY">
+            <summary>
+            返工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_REJECT_APPLY_ITEM.CCC_EXCEPTION_ID">
+            <summary>
+            8D报告
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM">
+            <summary>
+            配方项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CRI_NO">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CRI_DATA_TYPE">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CRI_DATA_UNIT">
+            <summary>
+            配方项目数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CVALUE_TYPE">
+            <summary>
+            标准值类型：1固定值、2表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CIS_EDIT">
+            <summary>
+            是否可编辑
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CLIST_SOURCE">
+            <summary>
+            下拉框来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM_DEVICE">
+            <summary>
+            配方项目和设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM_DEVICE.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_ITEM_DEVICE.CRI_ID">
+            <summary>
+            配方项目ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT">
+            <summary>
+            工单配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CMO_LOT">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CAPPLY_NO">
+            <summary>
+            不合格品单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CITEM_NAME">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK">
+            <summary>
+            工单配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CR_LOT_ID">
+            <summary>
+            工单配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_ID">
+            <summary>
+            参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_NO">
+            <summary>
+            参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_LOT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT">
+            <summary>
+            产品配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核驳回，3失效
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK">
+            <summary>
+            产品配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CR_PRODUCT_ID">
+            <summary>
+            产品配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_ID">
+            <summary>
+            参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NO">
+            <summary>
+            参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CIS_EDIT">
+            <summary>
+            是否可编辑
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CLIST_SOURCE">
+            <summary>
+            下拉框来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT">
+            <summary>
+            智能单位类配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK">
+            <summary>
+            智能单位类配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_ID">
+            <summary>
+            配方项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NO">
+            <summary>
+            配方项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSTANDARD_VALUE">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CIS_EDIT">
+            <summary>
+            是否可编辑
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SFC_RECIPE_SMART_UNIT_LINK.CLIST_SOURCE">
+            <summary>
+            下拉框来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.VW_MI_PROCESS_GENERAL_INFO.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.VW_MI_PROCESS_GENERAL_INFO.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.VW_MI_PROCESS_GENERAL_INFO.CPARAM_NO">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.Recipe.VW_MI_PROCESS_GENERAL_INFO.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.MoController.GetMoDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            工单查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.MoController.GetMoRoute(System.String)">
+            <summary>
+            获取工单工艺流程
+            </summary>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.MoController.GetMoRouteParam(System.String,System.String)">
+            <summary>
+            获取工单工艺参数
+            </summary>
+            <param name="orderNo"></param>
+            <param name="processNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.MoController.GetReadLotNo(System.String)">
+            <summary>
+            获取真实lot卡号
+            </summary>
+            <param name="lotNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.MoController.SyncMo(System.String)">
+            <summary>
+            手动同步工单
+            </summary>
+            <param name="orderNo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE">
+            <summary>
+            TBL_BD_LOT_BARCODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CTYPE">
+            <summary>
+            SET/PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CLOT_ID">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CBARCODE">
+            <summary>
+            二维码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CBARCODE_LOT">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CIS_PRINT">
+            <summary>
+            打印状态 Y:已打印 N：未打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CIS_CHECK">
+            <summary>
+            备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CDATA_TYPE">
+            <summary>
+            备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CIS_PICK">
+            <summary>
+            Y：已分拣 N：未分拣
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CPARENT_BARCODE">
+            <summary>
+            上级条码，如果是工单转，该字段为工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CLastReadTime">
+            <summary>
+            最近一次读码时间，备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CReadNums">
+            <summary>
+            读码数量，备用
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CIS_ET">
+            <summary>
+            是否电测 Y:是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CIS_AVI">
+            <summary>
+            是否AVI Y:是 N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CCUST_CODE">
+            <summary>
+            客户编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CITEM_NO">
+            <summary>
+            产品信号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CCYCLE_CODE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CNEED_CLEAR_CODE">
+            <summary>
+            是否打明码 1：是 0：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CFACE_TYPE">
+            <summary>
+            T：top面 B：bottom面
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CMACHINE_NO">
+            <summary>
+            打码机编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CIS_PRINT_BOTH">
+            <summary>
+            1：双面打 0：单面单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CREQ_TIME">
+            <summary>
+            打码机请求接口的时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CITEM_VERSION">
+            <summary>
+            产品版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CWORK_DAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CSHIFT_NO">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CTRANSFER_MODE">
+            <summary>
+            ByLot：工单转 ByPnl：pnl码转
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_LOT_BARCODE.CCLEAR_CODE">
+            <summary>
+            明码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.TBL_BD_ROUTE">
+            <summary>
+            TBL_BD_ROUTE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CROUTE_GROUP_ID">
+            <summary>
+            流程分组ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CROUTE_NO">
+            <summary>
+            流程编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CVERSION">
+            <summary>
+            版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CROUTE_NAME">
+            <summary>
+            流程名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CROUTE_DESC">
+            <summary>
+            流程描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CDATE_START">
+            <summary>
+            生效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CDATE_END">
+            <summary>
+            时效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CIS_VALID">
+            <summary>
+            是否有效
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CIS_NEW">
+            <summary>
+            最新版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CBODY">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CPARA">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS">
+            <summary>
+            TBL_BD_ROUTE_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS.CROUTE_ID">
+            <summary>
+            流程ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS.CGROUP_TAG">
+            <summary>
+            分组标识
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS.CGROUP_SEQ">
+            <summary>
+            组内顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS.CPROCESS_STATUS_ID">
+            <summary>
+            工序状态ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_BD_ROUTE_PROCESS.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_EAM_PM_INSPECTION_D.CAVG_ITEM_ID">
+            <summary>
+            平均值项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_EAM_PM_INSPECTION_D.CDIFF_ITEM_ID">
+            <summary>
+            差值项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_EAM_PM_INSPECTION_H.CTASK_NO">
+            <summary>
+            任务编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_EAM_PM_INSPECTION_H.CTASK_TYPE">
+            <summary>
+            任务类型（自动任务、手动任务、主动任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_EAM_PM_INSPECTION_H.CTASK_TAG">
+            <summary>
+            任务标签（用于区分任务属于哪一个频次的第几次任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_EAM_PM_INSPECTION_H.CTASK_STATUS">
+            <summary>
+            任务状态（0待执行,1已执行,2已关闭(未执行)）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CMO_LOT">
+            <summary>
+            工单批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CSEQ">
+            <summary>
+            工单批次中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CSTATUS">
+            <summary>
+            工单状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CWC_ID">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CITEM_ID">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_QM_INSPECT_RECORD.CUPDATE_USER">
+            <summary>
+            更新人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_QM_INSPECT_RECORD.CUPDATE_TIME">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SFC_PACKAGE.CSTATUS">
+            <summary>
+            状态，来源数据字典
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SFC_PACKAGE.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SFC_PACKAGE.CSPLIT_DATETIME">
+            <summary>
+            拆分时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT">
+            <summary>
+            系统初始化配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.TBL_SYS_SYSTEM_INIT.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.Models.VM_TBL_EAP_DEVICE_LINK">
+            <summary>
+            TBL_EAP_DEVICE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SFC.VW_MEP_PROOF_RECORD.CSUPPLIER_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SFC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SFC.Utils.SpQuery.QueryData(System.Int32,System.String,SqlSugar.ISqlSugarClient)">
+            <summary>
+            通过存储过程获取数据
+            </summary>
+            <param name="type"></param>
+            <param name="orderNo"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

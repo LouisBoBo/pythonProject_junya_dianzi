@@ -1,0 +1,13 @@
+::v-deep .el-form-item {
+    .el-form-item__error{
+        line-height: 0.3 !important;
+    }
+  }
+  ::v-deep .el-tabs__header {
+    .el-tabs__new-tab{
+        color: #FFF;
+        background-color: #409EFF;
+        border-color: #409EFF;
+    }
+  }
+  

@@ -1,0 +1,1368 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.DSM</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.DSM.DataSetController">
+            <summary>
+            数据源配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetController.Import(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASET})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetController.Export(CI.Server.Plugins.DSM.RequestExportParameter)">
+            <summary>
+            导出数据
+            </summary>
+            <param name="model">请求参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetController.PushData(CI.Server.Plugins.DSM.RequestExportParameter)">
+            <summary>
+            同步数据
+            </summary>
+            <param name="model">请求参数</param>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.DataSetFavoriteController">
+            <summary>
+            数据源配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetFavoriteController.GetList(System.String,System.Int64)">
+            <summary>
+            获取所有数据集收藏列表
+            </summary>
+            <param name="condition">条件表达式</param>
+            <param name="userId">用户ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetFavoriteController.GetPagelist(System.String,System.Int64,System.Int32,System.Int32)">
+            <summary>
+            获取数据集收藏分页列表
+            </summary>
+            <param name="condition">条件表达式</param>
+            <param name="userId">用户ID</param>
+            <param name="start">当前页码</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetFavoriteController.Import(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASET_FAVORITE})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetFavoriteController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetFavoriteController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.DataSetLabelController">
+            <summary>
+            模块操作服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetLabelController.UpdateNodePath(CI.Server.Plugins.DSM.TBL_MD_DATASET_LABEL)">
+            <summary>
+            更新父子节点路径
+            </summary>
+            <param name="model">实体信息</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetLabelController.Import(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASET_LABEL})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetLabelController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetLabelController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.DataSetModelController">
+            <summary>
+            数据源配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetModelController.GetColumnsByDataSetId(System.Int64)">
+            <summary>
+            获取数据集模型字段列表
+            </summary>
+            <param name="dataSetId">数据集ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetModelController.GetColumnTypes(System.Int64)">
+            <summary>
+            获取数据集模型字段类型
+            </summary>
+            <param name="dataSetId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetModelController.Import(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetModelController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetModelController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.DataSourceController">
+            <summary>
+            数据源配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.GetList(System.String,System.Int64)">
+            <summary>
+            获取指定类型的所有数据源列表
+            </summary>
+            <param name="condition">条件表达式</param>
+            <param name="typeId">数据源类型</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.GetFileContent(System.String)">
+            <summary>
+            获取文件内容
+            </summary>
+            <param name="fileName">文件名</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.Import(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASOURCE})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.Export(CI.Server.Plugins.DSM.RequestExportParameter)">
+            <summary>
+            导出数据
+            </summary>
+            <param name="model">请求参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.PushData(CI.Server.Plugins.DSM.RequestExportParameter)">
+            <summary>
+            同步数据
+            </summary>
+            <param name="model">请求参数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.GetDataSourceTypeIds(System.Int64)">
+            <summary>
+            获取指定分类下的所有子分类
+            </summary>
+            <param name="typeId">当前选择的分类ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.GetDataSourceTypeIds(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE},System.Int64)">
+            <summary>
+            递归获取指定分类下的所有子分类
+            </summary>
+            <param name="typeId">当前选择的分类ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceController.UpdateNodeTree(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE})">
+            <summary>
+            递归获取分类下的虚拟节点
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.DataSourceTypeController">
+            <summary>
+            模块操作服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceTypeController.Import(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceTypeController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSourceTypeController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.DataSyncController">
+            <summary>
+            数据同步服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSyncController.PushData(CI.Server.Plugins.DSM.DataSyncParameter)">
+            <summary>
+            同步数据
+            </summary>
+            <param name="model">请求参数</param>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.InterfaceToolsController">
+            <summary>
+            接口工具服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取口工具列表
+            </summary>
+            <param name="condition">关键字查询条件</param>
+            <param name="start">页码</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.GetList(System.String,System.Int32,System.Int32,System.Nullable{System.Int64})">
+            <summary>
+            获取口工具列表
+            </summary>
+            <param name="condition">关键字查询条件</param>
+            <param name="start">页码</param>
+            <param name="length">每页记录数</param>
+            <param name="typeId">类型ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.Add(CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS)">
+            <summary>
+            添加接口工具
+            </summary>
+            <param name="model">接口工具实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.Update(CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS)">
+            <summary>
+            更新接口工具
+            </summary>
+            <param name="model">接口工具实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.Delete(CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS)">
+            <summary>
+            根据ID删除接口工具
+            </summary>
+            <param name="model">接口工具实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.ParseFields(System.Int64)">
+            <summary>
+            根据ID解析数据集获取模型字段列表
+            </summary>
+            <param name="Id">接口工具ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.ExecuteById(CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS)">
+            <summary>
+            执行接口工具
+            </summary>
+            <param name="model">接口工具实体</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.Import(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list">数据列表</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.Export(System.Int64[])">
+            <summary>
+            导出数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.InterfaceToolsController.PushData(System.Int64[])">
+            <summary>
+            同步数据
+            </summary>
+            <param name="ids">ID列表(为空时导出全部)</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.GetListByDataSetId(CI.Server.Plugins.DSM.ParameterRequestModel,SqlSugar.ISqlSugarClient,System.String,System.Func{System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Object,System.Threading.Tasks.Task{CI.Server.Infrastructure.FunctionResult}})">
+            <summary>
+            获取数据集数据
+            </summary>
+            <param name="model">请求参数</param>
+            <param name="dataBase">当前数据库上下文</param>
+            <param name="CurrentUserName"></param>
+            <param name="ApiDataCall"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.ExecuteSyncByDataSet(System.Collections.Generic.List{System.Collections.Generic.Dictionary{System.String,System.Object}},System.Collections.Generic.Dictionary{System.String,System.Type},CI.Server.Plugins.DSM.TBL_MD_DATASOURCE,CI.Server.Plugins.DSM.TBL_MD_DATASET,System.Func{System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Object,System.Threading.Tasks.Task{CI.Server.Infrastructure.FunctionResult}})">
+            <summary>
+            执行同步数据集
+            </summary>
+            <param name="dicts">同步数据</param>
+            <param name="dataSource">数据源</param>
+            <param name="dataSet">数据集</param>
+            <param name="ApiDataCall">API请求回调</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.ExecuteByDataSetId(CI.Server.Plugins.DSM.ParameterRequestModel,SqlSugar.ISqlSugarClient,System.String,System.Func{System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Object,System.Threading.Tasks.Task{CI.Server.Infrastructure.FunctionResult}})">
+            <summary>
+            提交数据集数据
+            </summary>
+            <param name="model">请求参数</param>
+            <param name="dataBase">当前数据库上下文</param>
+            <param name="CurrentUserName"></param>
+            <param name="ApiDataCall"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.Execute(CI.Server.Plugins.DSM.ParameterRequestModel,SqlSugar.ISqlSugarClient,System.String,System.Func{System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Object,System.Threading.Tasks.Task{CI.Server.Infrastructure.FunctionResult}})">
+            <summary>
+            运行数据集
+            </summary>
+            <param name="model">请求参数</param>
+            <param name="dataBase">当前数据库上下文</param>
+            <param name="CurrentUserName"></param>
+            <param name="ApiDataCall"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.QueryTableDatas(CI.Server.Plugins.DSM.ParameterRequestModel,SqlSugar.ISqlSugarClient,System.String,System.Func{System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Object,System.Threading.Tasks.Task{CI.Server.Infrastructure.FunctionResult}})">
+            <summary>
+            执行SQL返回查询结果
+            </summary>
+            <param name="model">请求参数</param>
+            <param name="dataBase">当前数据库上下文</param>
+            <param name="CurrentUserName"></param>
+            <param name="ApiDataCall"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.ExecCommandBySQL(CI.Server.Plugins.DSM.TBL_MD_DATASOURCE,System.String)">
+            <summary>
+            SQL模式运行
+            </summary>
+            <param name="dataSource">数据源信息</param>
+            <param name="condition">运行参数</param>
+            <param name="dataBase">当前数据库上下文</param>
+            <returns>返回运行结果</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.ExecCommandByGUI(CI.Server.Plugins.DSM.TBL_MD_DATASOURCE,System.String)">
+            <summary>
+            GUI模式运行
+            </summary>
+            <param name="dataSource">数据源信息</param>
+            <param name="condition">运行参数</param>
+            <param name="dataBase">当前数据库上下文</param>
+            <returns>返回运行结果</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.ExecCommandByAPI(CI.Server.Plugins.DSM.TBL_MD_DATASOURCE,System.String,System.Int32,System.String,System.Func{System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Object,System.Threading.Tasks.Task{CI.Server.Infrastructure.FunctionResult}})">
+            <summary>
+            API模式运行
+            </summary>
+            <param name="dataSource">数据源信息</param>
+            <param name="apiType">API类型(4:GET,5:POST)</param>
+            <param name="condition">运行参数</param>
+            <param name="CurrentUserName"></param>
+            <param name="ApiDataCall"></param>
+            <returns>返回运行结果</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.FieldValueConverter(System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            字段值转换
+            </summary>
+            <param name="_FieldValue">当前字段值</param>
+            <param name="_InputParameter">输入参数</param>
+            <returns>返回转换后的字段值</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.UpdateCommandText(CI.Server.Plugins.DSM.TBL_MD_DATASET,CI.Server.Plugins.DSM.TBL_MD_DATASOURCE)">
+            <summary>
+            更新数据集SQL脚本
+            </summary>
+            <param name="dataSet">数据集</param>
+            <param name="dataSource">数据源</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.GetDataSourceIds(SqlSugar.ISqlSugarClient,System.Int64)">
+            <summary>
+            获取指定分类下的所有数据源ID
+            </summary>
+            <param name="dataBase">当前数据库上下文</param>
+            <param name="typeId">当前选择的分类ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.GetDataSourceIds(System.Collections.Generic.List{CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE},System.Int64)">
+            <summary>
+            递归获取指定分类下的所有数据源ID
+            </summary>
+            <param name="list">数据源类型列表</param>
+            <param name="typeId">当前选择的分类ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.GetDB(CI.Server.Plugins.DSM.TBL_MD_DATASOURCE)">
+            <summary>
+            获取数据源连接的数据库
+            </summary>
+            <param name="dataSource">数据源信息</param>
+            <returns>返回数据源连接的数据库</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.GetTabels(SqlSugar.ISqlSugarClient,System.String)">
+            <summary>
+            获取表(含列)
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.GetViews(SqlSugar.ISqlSugarClient,System.String)">
+            <summary>
+            获取视图(含列)
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.DSM.DataSetHelper.GetProcedures(SqlSugar.ISqlSugarClient,System.String)">
+            <summary>
+            获取存储过程(含参数)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.InterfaceToolConfigModel">
+            <summary>
+            导入模板配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolConfigModel.Config">
+            <summary>
+            模板配置
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel">
+            <summary>
+            接口工具配置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.Seq">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.SourceField">
+            <summary>
+            源字段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.TargetField">
+            <summary>
+            目标字段
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.IsUnique">
+            <summary>
+            是否唯一性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.DataType">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.DataSource">
+            <summary>
+            数据源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.Expression">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.InterfaceToolFieldConfigModel.ValidationRule">
+            <summary>
+            验证规则
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.RequestExportParameter.TypeId">
+            <summary>
+            类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.RequestExportParameter.Ids">
+            <summary>
+            ID列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.RequestDataSetParameter.DataSetId">
+            <summary>
+            数据集ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.RequestDataSetParameter.ObjectName">
+            <summary>
+            对象名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.ParameterRequestModel.Type">
+            <summary>
+            节点类型
+            0: 表 
+            1: 视图 
+            2: 自定义脚本 
+            3: 存储过程 
+            4: GET 
+            5: POST
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.ParameterRequestModel.Condition">
+            <summary>
+            过滤条件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.ParameterRequestModel.Parameter">
+            <summary>
+            请求参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.ParameterRequestModel.Id">
+            <summary>
+            实体ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.ParameterRequestModel.Model">
+            <summary>
+            脚本模式
+            0:SQL模式
+            1:GUI模式
+            2:API模式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.ParameterRequestModel.Status">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.DataSyncParameter">
+            <summary>
+            同步数据参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.DataSyncParameter.TableName">
+            <summary>
+            表名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.DataSyncParameter.Datas">
+            <summary>
+            数据
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_DATASET">
+            <summary>
+            数据集
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASOURCE_ID">
+            <summary>
+            数据源
+            来自TBL_MD_DATASOURCE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_LABEL_ID">
+            <summary>
+            数据集标签
+            来自TBL_MD_DATASET_LABEL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_CATEGORY">
+            <summary>
+            数据集类型（操作集和结果集）
+            0：结果集
+            1：操作集
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_METHOD">
+            <summary>
+            请求方式(GET/POST)
+            0:GET
+            1:POST
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_CONTENT_TYPE">
+            <summary>
+            内容模式（SQL模式/GUI模式/API模式/文件）
+            0：SQL模式
+            1：GUI模式
+            2：API模式
+            3：文件模式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_CONTENT">
+            <summary>
+            数据集内容（API接口/SQL脚本）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_CONDITION">
+            <summary>
+             数据集条件参数（JSON格式）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_SCRIPT">
+            <summary>
+            数据集处理JS脚本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_CONFIG">
+            <summary>
+            数据集配置（JSON格式）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_TABLE">
+            <summary>
+            数据集表集合(一个数据集多个表,存储多个表的名称)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_TYPE">
+            <summary>
+            数据集类型
+            0:表
+            1:视图
+            2:自定义脚本
+            3:存储过程
+            4:GET
+            5:POST
+            6:FILE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CPUBLISH_STATUS">
+            <summary>
+            发布状态(0:未发布,10:已发布)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CHEALTH_STATUS">
+            <summary>
+            健康状态(0:正常,10:异常)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASOURCE_NAME">
+            <summary>
+            数据源名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASET_LABEL_NAME">
+            <summary>
+            数据集标签名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASOURCE_TYPE_CODE">
+            <summary>
+            数据源类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET.CDATASOURCE_TYPE_NAME">
+            <summary>
+            数据源类型名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_DATASET_FAVORITE">
+            <summary>
+            数据集收藏
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_FAVORITE.CUSER_ID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_FAVORITE.CDATASET_ID">
+            <summary>
+            数据集ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_FAVORITE.CSEQ">
+            <summary>
+            排序序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_FAVORITE.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_DATASET_LABEL">
+            <summary>
+            数据集标签
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_LABEL.CPARENT_ID">
+            <summary>
+            父级节点ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_LABEL.CSEQ">
+            <summary>
+            排序序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_LABEL.CPATH">
+            <summary>
+            路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_LABEL.CNAME_PATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL">
+            <summary>
+            数据集模型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CDATASET_ID">
+            <summary>
+            数据集ID,来自TBL_MD_DATASET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CTABLE_TYPE">
+            <summary>
+            表类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CTABLE_NAME">
+            <summary>
+            表名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CSOURCE">
+            <summary>
+            数据来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CCOLUMN_NAME">
+            <summary>
+            字段名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CCOLUMN_DESC">
+            <summary>
+            字段描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CCOLUMN_TYPE">
+            <summary>
+            字段类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CCOLUMN_SEQ">
+            <summary>
+            字段顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CCOLUMN_DEFAULT">
+            <summary>
+            字段默认值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CCOLUMN_LENGTH">
+            <summary>
+            字段长度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CCOLUMN_PRECISION">
+            <summary>
+            字段精度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CIS_NULL">
+            <summary>
+            是否允许NULL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASET_MODEL.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE">
+            <summary>
+            数据源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CDATASOURCE_TYPE">
+            <summary>
+            数据源类型
+            来自TBL_MD_DATASOURCE_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CIS_SYSTEM">
+            <summary>
+            是否系统内置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CHOST">
+            <summary>
+            主机/URL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CPORT">
+            <summary>
+            端口号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CDB_NAME">
+            <summary>
+            数据库名/服务名/文件名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CUSER_NAME">
+            <summary>
+            用户名/Key
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CPASSWORD">
+            <summary>
+            密码/Secret
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CCONTENT">
+            <summary>
+            附加内容（JSON格式）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CDATASOURCE_TYPE_CODE">
+            <summary>
+            数据源类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CDATASOURCE_TYPE_NAME">
+            <summary>
+            数据源类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CDATASOURCE_TYPE_PARENT_CODE">
+            <summary>
+            数据源类型父级编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE.CDATASET_INFO">
+            <summary>
+            数据集信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE">
+            <summary>
+            数据源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CPARENT_ID">
+            <summary>
+            父级节点ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CSEQ">
+            <summary>
+            排序序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CPATH">
+            <summary>
+            路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CNAME_PATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CDATASET_TYPE">
+             <summary>
+             数据集类型
+             0:表,1:视图,2:自定义脚本,3:存储过程4:GET,5:POST
+            储存格式:
+            [0,1,2,3]
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CNODE_TYPE">
+            <summary>
+            节点类型
+            0:数据源类型
+            1:数据源
+            2:数据集
+            3:虚拟节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CPARENT_CODE">
+            <summary>
+            父级节点编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CPARENT_NAME">
+            <summary>
+            父级节点名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CHOST_NAME">
+            <summary>
+            连接名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DATASOURCE_TYPE.CCHILDS">
+            <summary>
+            子级类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CDB_ID">
+            <summary>
+            对象ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_CODE">
+            <summary>
+            字段名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_NAME">
+            <summary>
+            字段中文名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_DSECRIPTION">
+            <summary>
+            字段备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CPARAM_ID">
+            <summary>\
+            字段类别
+            来自于数据字典，系统定义好
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_TYPE">
+            <summary>
+            字段类型
+            跟数据库的类型对应
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_LENGTH">
+            <summary>
+            字段长度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_PRECISION">
+            <summary>
+            字段精度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_DEFAULT">
+            <summary>
+            默认值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CIS_KEY">
+            <summary>
+            是否主键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CIS_INDEX">
+            <summary>
+            是否有索引
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CIS_NULL">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CIS_UNIQUE">
+            <summary>
+            是否唯一
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCCOLUMN_EXPRESSION">
+            <summary>
+            值检验表达式
+            正规则表达式,用户后续维护表单时校验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CIS_SYS_COLUMN">
+            <summary>
+            是否系统字段
+            系统字段不能删除
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CCOLUMN_ORDER">
+            <summary>
+            字段顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_COLUMN.CIS_COMPUTED">
+            <summary>
+            是否计算列
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CDATASOURCE_ID">
+            <summary>
+            数据源对象ID(来源TBL_MD_DATASOURCE)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CCODE">
+            <summary>
+            对象名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CNAME">
+            <summary>
+            对象中文名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CDESC">
+            <summary>
+            对象描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CTYPE">
+            <summary>
+            对象类型
+            *TBL:表
+            *VW:视图
+            *SP:存储过程
+            IDX：索引
+            PK:主键
+            FK:外键F
+            *FN：函数
+            FNTBL:表值函数
+            TRG：触发器
+            JOB：作业
+            CT:约束
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CLEN">
+            <summary>
+            脚本长度
+            存储过程内容长度等
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CSQL">
+            <summary>
+            脚本内容
+            各个脚本内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CCONTENT">
+            <summary>
+            脚本内容
+            CSQL存储不够的时候用该字段存储
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CREMARK">
+            <summary>
+            备注信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CIS_DELETE">
+            <summary>
+            是否可以被删除
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CIS_CLEAR">
+            <summary>
+            是否可以清空
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CIS_INIT">
+            <summary>
+            是否可以清空
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CIS_COMPARE">
+            <summary>
+            是否需要比较数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CINIT_SQL">
+            <summary>
+            初始化SQL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.CIS_SYNC">
+            <summary>
+            是否同步到数据库
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_DB_OBJECT.Colunms">
+            <summary>
+            对象字段列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS">
+            <summary>
+            接口工具表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CSOURCE_DATASOURCE_NAME">
+            <summary>
+            源数据源名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CSOURCE_DATASOURCE_ID">
+            <summary>
+            源数据源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CSOURCE_DATASET_ID">
+            <summary>
+            源数据集ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CSOURCE_DATASET_NAME">
+            <summary>
+            源数据集名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CDATASOURCE_NAME">
+            <summary>
+            目标数据源名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CDATASOURCE_ID">
+            <summary>
+            目标数据源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CDATASET_ID">
+            <summary>
+            目标数据集ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CDATASET_NAME">
+            <summary>
+            目标数据集名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CLAST_STATUS">
+            <summary>
+            最后同步状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CLAST_DATETIME">
+            <summary>
+            最后同步时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CCONTENT">
+            <summary>
+            配置内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CSCHEDULE">
+            <summary>
+            同步频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CCONDITION">
+            <summary>
+            同步条件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CSYNC_MODEL">
+            <summary>
+            同步方式
+            0:全量
+            1:增量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CMAX_NUMBER">
+            <summary>
+            最大数据量
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CLAST_POSITION" -->
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CERROR_PROCESS">
+            <summary>
+            错误机制
+            SKIP:跳过
+            STOP:终止
+            数据字典MD_IMPORT_ERROR_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CSCHEDULE_TASK_ID">
+            <summary>
+            调度任务ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CTYPE_ID">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS.CTYPE_NAME">
+            <summary>
+            类型名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS_TYPE">
+            <summary>
+            接口工具类型表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS_TYPE.CCODE">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS_TYPE.CNAME">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS_TYPE.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_INTERFACE_TOOLS_TYPE.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL">
+            <summary>
+            表单设计从表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CTAB_NAME">
+            <summary>
+            标签页名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CDATASOURCE_ID">
+            <summary>
+            数据源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CPID">
+            <summary>
+            关联主表Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CDATASET_ID">
+            <summary>
+            数据集ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CDATASET_NAME">
+            <summary>
+            数据集名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CDATASET_TABLE">
+            <summary>
+            表名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CIS_PAGE">
+            <summary>
+            是否分页
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CPAGE_SIZE">
+            <summary>
+            分页数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CDATASET_CONTENT">
+            <summary>
+            数据集内容
+            API接口/SQL脚本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CLAYOUT_TYPE">
+            <summary>
+            布局类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CLAYOUT_SCALE">
+            <summary>
+            比例
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CX">
+            <summary>
+            X
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CY">
+            <summary>
+            Y
+            坐标集合用；分割
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CCAHRT_TYPE">
+            <summary>
+            图类型
+            折线图、曲线图、柱状图、饼图
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CTITLE_TYPE">
+            <summary>
+            标题类型
+            不显示、居上、居中、居左、居右
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CIS_SHOW_LABEL">
+            <summary>
+            是否显示图例
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CIS_SHOW_CONTENT">
+            <summary>
+            是否显示内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CIS_SHOW_VALUE">
+            <summary>
+            是否显示数值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CDATAS">
+            <summary>
+            列配置(JSON格式)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CMAP_PARAMETER">
+            <summary>
+            参数映射(JSON格式)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CIS_SHOW_EXPORT">
+            <summary>
+            是否显示导出
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CTEMPLATE_NO">
+            <summary>
+            导出模板编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.DSM.TBL_MD_REPORT_DETAIL.CEXTEND_JSON">
+            <summary>
+            JSON扩展字段
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.DSM.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.Main.DbObjMgrController">
+            <summary>
+            数据源配置
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.DbObjMgrController.GetAll(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取数据库对象列表
+            </summary>
+            <param name="condition">查询条件</param>
+            <param name="start">当前页码</param>
+            <param name="length">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.Main.DbObjMgrController.CreateModelCode(System.Int64)">
+            <summary>
+            根据指定ID生成表实体类代码
+            </summary>
+            <param name="id">对象ID</param>
+        </member>
+    </members>
+</doc>

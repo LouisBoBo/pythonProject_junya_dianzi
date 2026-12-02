@@ -1,0 +1,3 @@
+在CI.Server.exe目录下运行以下命令:
+
+CI.Server.exe --ENVIRONMENT Development

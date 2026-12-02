@@ -1,0 +1,52 @@
+# Dependencies
+**/node_modules/
+**/bower_components/
+
+# Build / cache
+**/dist/
+**/dist@*/
+**/.umi/
+**/.umi-production/
+**/.cache/
+**/coverage/
+**/.parcel-cache/
+**/tmp/
+**/temp/
+
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+**/logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Env / local
+.env.local
+.env.*.local
+*.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Package manager noise
+**/.npm/
+**/.yarn/
+**/yarn-error.log
+
+# Large generated archives (regenerate via npm run build)
+*.zip
+
+# Temp agent / tooling
+**/agent-tools/

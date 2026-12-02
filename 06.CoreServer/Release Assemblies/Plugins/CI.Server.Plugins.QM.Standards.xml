@@ -1,0 +1,1112 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.Standards</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetItemList(System.String)">
+            <summary>
+            搜索料号下拉框
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetCustomerList(System.String)">
+            <summary>
+            搜索客户下拉框
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetBdItem(System.String)">
+            <summary>
+            查询产品型号
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetWip(System.String)">
+            <summary>
+            查询在线WIP
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetTemplateList(System.Int64)">
+            <summary>
+            查询当前标准模板
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.AddTemplate(System.Collections.Generic.List{CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE})">
+            <summary>
+            新增/修改客户标准模板
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetStandardImg(System.Int64)">
+            <summary>
+            获取检验图片
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetStandardAttachment(System.Int64)">
+            <summary>
+            获取附件
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.DeleteStandardImg(System.Int64)">
+            <summary>
+            删除图片
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.DeleteMain(System.Int64)">
+            <summary>
+            删除图片
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.UpdateStandardMain(CI.Server.Plugins.QM.Standards.Models.RquestDto)">
+            <summary>
+            新增/修改客户标准
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.ParseFile(CI.Server.Plugins.QM.Standards.Models.FILE_MODEL)">
+            <summary>
+            解析文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetStandardDetails(System.Int64)">
+            <summary>
+            获取客户标准进行修改
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.GetStandardMain(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取客户标准主表进行展示
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.new_GetStandardMain(System.Int32,System.String)">
+            <summary>
+            获取客户标准主表进行展示
+            </summary>
+            <param name="type">1流程卡号、2产品型号、3客户代码</param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.UploadFile(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            文件上传minio
+            </summary>
+            <param name="formFile"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.CustomerController.SaveFile(System.Collections.Generic.List{CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_ATTACHMENT})">
+            <summary>
+            保存文件
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.AddApply(CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY)">
+            <summary>
+            新增客户标准申请
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.AddDepartment(CI.Server.Plugins.QM.Standards.Models.TBL_QM_STANDARD_APPLY_DTO)">
+            <summary>
+            客服标准组解读
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.CheckDepartment(System.Collections.Generic.List{CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT})">
+            <summary>
+            部门代表评审
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.CheckDepartment(CI.Server.Plugins.QM.Standards.Models.CHECK_TBL_QM_STANDARD_APPLY_DTO)">
+            <summary>
+            部门代表评审
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.LastNow(CI.Server.Plugins.QM.Standards.Models.CHECK_TBL_QM_STANDARD_APPLY_DTO)">
+            <summary>
+            问客意见
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.LastNow(System.Int64[])">
+            <summary>
+            问客意见
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.GetApply(System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Int32,System.Int32,System.Int32)">
+            <summary>
+            查询所有的客户标准申请
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.GetFile(System.Int64,System.Int32)">
+            <summary>
+            查询所有的文件
+            </summary>
+            <param name="cid"></param>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Standards.StandardController.GetIpcFileList(System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Nullable{System.Int32},System.Nullable{System.Int32})">
+            <summary>
+            获取 IPC 文件
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.Models.TBL_QM_STANDARD_REVISE_RECORD">
+            <summary>
+            修订履历表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.Models.TBL_QM_STANDARD_REVISE_RECORD.CMAIN_ID">
+            <summary>
+            主表ID/案例的话就是明细表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.Models.TBL_QM_STANDARD_REVISE_RECORD.CEFFECTIVE_DATE">
+            <summary>
+            生效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.Models.TBL_QM_STANDARD_REVISE_RECORD.CREVISED_CONTENT">
+            <summary>
+            修订内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.Models.TBL_QM_STANDARD_REVISE_RECORD.CVERSION_NUMBER">
+            <summary>
+            版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.Models.TBL_QM_STANDARD_REVISE_RECORD.REVISER">
+            <summary>
+            修订人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER">
+            <summary>
+            TBL_BD_CUSTOMER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CUSTOMER_NO">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CUSTOMER_SHORT_NO">
+            <summary>
+            客户简码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CUSTOMER_SHORT">
+            <summary>
+            客户简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CADDRESS">
+            <summary>
+            客户地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CPHONE">
+            <summary>
+            联系电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CUSER">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CSOURCE_ID">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CUSTOMER_DESC">
+            <summary>
+            客户描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CBUSINESS_TYPE">
+            <summary>
+            商机类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CRECORD_DATE">
+            <summary>
+            商机登记日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CGROUP_COMPANY">
+            <summary>
+            集团公司
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CCUSTOMER_TYPE">
+            <summary>
+            客户分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CSALES_ID">
+            <summary>
+            销售人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CBUSINESS_STATUS">
+            <summary>
+            商机状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CINDUSTRY_ID">
+            <summary>
+            所属行业
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CPROVINCE_ID">
+            <summary>
+            所属省
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CCITY_ID">
+            <summary>
+            所属市
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CTEL">
+            <summary>
+            固定电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CFAX">
+            <summary>
+            传真
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CREGISTER_DATE">
+            <summary>
+            成立日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CREGISTERED_CAPITAL">
+            <summary>
+            注册资金（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CSTAFF_SIZE">
+            <summary>
+            人员规模（人）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CYEARLY_OUTPUT_VALUE">
+            <summary>
+            年产值（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CAUDIT_STATUS">
+            <summary>
+            审核状态(10:审核中,20:审核通过,30:审核未通过)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_BD_CUSTOMER.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_M1_M4">
+            <summary>
+            TBL_M1_M4
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:CI.Server.Plugins.QM.Standards.TBL_M1_M4.CMI_PROCESS_CODE" -->
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_M1_M4.CMI_CWC_CODE">
+            <summary>
+            M4工位
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY">
+            <summary>
+            客户标准解读申请
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CTITLE">
+            <summary>
+            申请标题
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CAPPLICANT">
+            <summary>
+            申请人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CDEPARTMENT">
+            <summary>
+            申请部门名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CCUSTOMER_CODE">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CCUSTOMER_LEVEL">
+            <summary>
+            客户等级(A/B/C等)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CDOCUMENT_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CQUALITY_TYPE">
+            <summary>
+            质量要求类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CCUSTOMERRE_QUIREMENTS">
+            <summary>
+            客户要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CCONTRACTINGCOMPANY">
+            <summary>
+            客户签约公司名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CEXECUTIONRE_QUIREMENTS">
+            <summary>
+            执行要求说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CEXECUTIONDATEOR_BATCH">
+            <summary>
+            执行日期/订单批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CSCOPEOFTBL_QM_STANDARD">
+            <summary>
+            标准适用范围说明
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CADDITIONALNOTES">
+            <summary>
+            补充说明信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CURGENCYLEVEL">
+            <summary>
+            紧急程度(高/中/低)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CFORMNUMBER">
+            <summary>
+            表单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CMARKETINGCENTER">
+            <summary>
+            所属营销中心
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CSTATUS">
+            <summary>
+            当前状态(草稿/已提交/审核中/已完成)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CINTERPRETED_COMMENTS">
+            <summary>
+            客服标准组批注意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CINTERPRETEDBY">
+            <summary>
+            解读人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CINTERPRETED_TIME">
+            <summary>
+            解读完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CSUMMARIZED_COMMENTS">
+            <summary>
+            汇总批注意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CSUMMARIZEDBY">
+            <summary>
+            汇总人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CSUMMARIZED_TIME">
+            <summary>
+            汇总完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CPROCESSEDBY">
+            <summary>
+            客户意见处理人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CREVIEW_COMMENTS">
+            <summary>
+            客户评审意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.CFEEDBACK_TIME">
+            <summary>
+            客户意见反馈时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.FileName">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_APPLY.FilePath">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_ATTACHMENT">
+            <summary>
+            客户标准解读附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_ATTACHMENT.CMAIN_ID">
+            <summary>
+            主表ID/案例的话就是明细表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_ATTACHMENT.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_ATTACHMENT.CFILE_PATH">
+            <summary>
+            文件地址
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT">
+            <summary>
+            客户标准解读申请单部门评审
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT.CDEPARTMENT">
+            <summary>
+            评审部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT.CCOMMENTS">
+            <summary>
+            批注意见
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT.CINTERPRETEDBY">
+            <summary>
+            评审人姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT.CINTERPRETED_TIME">
+            <summary>
+            评审时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT.FileName">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DEPARTMENT.FilePath">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS">
+            <summary>
+            客户标准解读明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CMAIN_ID">
+            <summary>
+            主表CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CNODE">
+            <summary>
+            节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CINSPECTION_ITEMS">
+            <summary>
+            检验项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CIS_KEYNOTE">
+            <summary>
+            是否重点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CINDEX">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CKEY_INSPECTION_POINTS">
+            <summary>
+            检验要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CINSPECTION_STANDARDS">
+            <summary>
+            检验标准
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CEFFECTIVE_DATE">
+            <summary>
+            生效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CREVISED_CONTENT">
+            <summary>
+            修订内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.CVERSION_NUMBER">
+            <summary>
+            版本号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_DETAILS.REVISER">
+            <summary>
+            修订人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_FILE">
+            <summary>
+            客户标准解读申请单附件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_FILE.CAPPLY_ID">
+            <summary>
+            关联的申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_FILE.CSTEP_NUMBER">
+            <summary>
+            所属流程步骤(1-5)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_FILE.CFILENAME">
+            <summary>
+            附件文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_FILE.CFILEPATH">
+            <summary>
+            附件minio路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_FILE.CDEPARTMENT_ID">
+            <summary>
+            部门评审ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_FILE.CTYPE">
+            <summary>
+            类型 78 = IPC文件列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_IMG">
+            <summary>
+            客户标准解读图片
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_IMG.CMAIN_ID">
+            <summary>
+            主表ID/案例的话就是明细表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_IMG.CIMG_NAME">
+            <summary>
+            图片名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_IMG.CIMG_PATH">
+            <summary>
+            图片地址
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_MAIN">
+            <summary>
+            客户标准解读主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_MAIN.CITEM_ID">
+            <summary>
+            产品料号Cid
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_MAIN.CCUSTOMER_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_MAIN.CSERIES">
+            <summary>
+            系列
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE">
+            <summary>
+            客户标准解读模板
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CNODE">
+            <summary>
+            节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CINSPECTION_ITEMS">
+            <summary>
+            检验项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CKEY_INSPECTION_POINTS">
+            <summary>
+            检验要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CINSPECTION_STANDARDS">
+            <summary>
+            检验标准
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CITEM_ID">
+            <summary>
+            备用字段 产品料号CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CIS_KEYNOTE">
+            <summary>
+            是否重点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CINDEX">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CFILE_PATH">
+            <summary>
+            附件minio地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_QM_STANDARD_TEMPLATE.CFILE_NAME">
+            <summary>
+            附件minio文件名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CIS_PRINT">
+            <summary>
+            是否打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SFC_WIP.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY">
+            <summary>
+            TBL_SYS_DICTIONARY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Standards.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Standards.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

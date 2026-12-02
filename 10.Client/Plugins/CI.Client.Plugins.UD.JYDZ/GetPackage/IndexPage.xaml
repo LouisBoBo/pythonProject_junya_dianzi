@@ -1,0 +1,265 @@
+﻿<Plugin:PagePlugin
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:controls="http://schemas.CIMOM.com/controls"
+    xmlns:Plugin="http://schemas.CIMOM.com/plugin"
+    xmlns:local="clr-namespace:CI.Client.Plugins.UD.JY.FP.Package.GetPackage"
+    x:Class="CI.Client.Plugins.UD.JY.FP.Package.GetPackage.IndexPage"  
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+	xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    dx:ThemeManager.ThemeName="Office2016White"
+    mc:Ignorable="d" 
+	Title="合箱" >
+    <Plugin:PagePlugin.Resources>
+        <ResourceDictionary>
+            <Style TargetType="{x:Type dxg:GridColumnHeader}">
+                <!--表头风格-->
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Background" Value="#FFF7F7F7" />
+                <Setter Property="BorderBrush" Value="lightgray" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </Style>
+            <Style TargetType="{x:Type dxg:GridColumn}">
+                <!--表头及行文字居中风格-->
+                <!--列头居中-->
+                <Setter Property="HorizontalHeaderContentAlignment" Value="Center"  />
+                <!--列值居中-->
+                <Setter Property="EditSettings">
+                    <Setter.Value>
+                        <dxe:TextEditSettings HorizontalContentAlignment="Center" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/Strings.zh-cn.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/CI.Controls;component/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Plugin:PagePlugin.Resources>
+    <!--ContentStart-->
+    <Grid Name="LayoutRoot"
+		Margin="3"     >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="50" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="100"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Border BorderThickness="1" Background="DarkGray" BorderBrush="Gray" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Height="90" VerticalAlignment="Center" HorizontalAlignment="Stretch"></Border>
+        <StackPanel Name="stackPanelTool" Grid.Row="0" Grid.Column="0" 	VerticalAlignment="Center" Orientation="Horizontal" 
+                    HorizontalAlignment="Left" Margin="10 10 0 0"  >
+
+            <Label HorizontalAlignment="Right" VerticalAlignment="Center" Margin="9 0 0 0" 
+                   Content="工 单  号:" Visibility="{Binding ALARM_VISIBLE}"/>
+            <TextBox FontSize="14"  controls:TextBoxHelper.Watermark="请输入工单"      FontWeight="Light" Name="txt_orderNO"   Text="{Binding SearchDtlContent,Mode=OneWayToSource,UpdateSourceTrigger=PropertyChanged}" BorderBrush="Gray" Margin="11 0 10 0" Width="155" />
+
+            <Label HorizontalAlignment="Right" VerticalAlignment="Center" 
+                   Content="产品型号:" Visibility="{Binding PARAMS_VISIBLE}"  />
+            <TextBox FontSize="14"  controls:TextBoxHelper.Watermark="输入产品型号"     FontWeight="Light" Name="txt_ItemNO"   Text="{Binding SearchDtlContent,Mode=OneWayToSource,UpdateSourceTrigger=PropertyChanged}" BorderBrush="Gray" Margin="10 0 10 0" Width="155" />
+            <Label HorizontalAlignment="Right" VerticalAlignment="Center" 
+                   Content="开始时间:"/>
+            <DatePicker  Margin="0 10 5 5" Width="161" Height="30" BorderBrush="Gray"
+                             Text="{Binding START_DATE,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" />
+            <Label HorizontalAlignment="Right" VerticalAlignment="Center" 
+                   Content="结束时间:"/>
+            <DatePicker  Margin="10 10 5 5" Width="161"  Height="30" BorderBrush="Gray"
+                             Text="{Binding END_DATE,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" />
+
+            <controls:IconButton  BorderThickness="0" Margin=" 15,0,10,0"  
+                              Content="补打内箱"   Style="{StaticResource NormalButtonStyle }"
+                         Command="{Binding Print_NCommand}"  CommandParameter="{Binding RelativeSource={x:Static RelativeSource.Self}}" />
+
+            <controls:IconButton  BorderThickness="0" Margin=" 0,0,10,0"  
+                           Content="补打外箱"   Style="{StaticResource NormalButtonStyle }"
+                      Command="{Binding Print_WCommand}"  CommandParameter="{Binding RelativeSource={x:Static RelativeSource.Self}}" />
+
+            <controls:IconButton  BorderThickness="0" Margin=" 0,0,10,0"  
+                Content="报废"   Style="{StaticResource NormalButtonStyle }"
+           Command="{Binding Print_BFommand}"  CommandParameter="{Binding RelativeSource={x:Static RelativeSource.Self}}" />
+
+
+
+        </StackPanel>
+        <StackPanel Name="stackPanelTool2" Grid.Row="1" Grid.Column="0"  VerticalAlignment="Center" Orientation="Horizontal" 
+                    HorizontalAlignment="Left" Margin="10 0 0 10"  >
+
+            <Label HorizontalAlignment="Right" VerticalAlignment="Center"   Margin="9 0 0 0" Visibility="{Binding ALARM_VISIBLE}"
+                   Content="内箱条码:"/>
+            <TextBox FontSize="14"  controls:TextBoxHelper.Watermark="请输入内箱条码"      FontWeight="Light" Name="txt_barcode_N"   Text="{Binding SearchDtlContent,Mode=OneWayToSource,UpdateSourceTrigger=PropertyChanged}" BorderBrush="Gray" Margin="11 0 10 0" Width="155" />
+            <Label HorizontalAlignment="Right" VerticalAlignment="Center"    Visibility="{Binding ALARM_VISIBLE}"
+                   Content="外箱条码:"/>
+            <TextBox FontSize="14"  controls:TextBoxHelper.Watermark="请输入外箱条码"      FontWeight="Light" Name="txt_barcode_W"   Text="{Binding SearchDtlContent,Mode=OneWayToSource,UpdateSourceTrigger=PropertyChanged}" BorderBrush="Gray" Margin="11 0 10 0" Width="155" />
+
+            <Label Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10 10 0 10"  Content="内箱-打印机："/>
+            <ComboBox Grid.Row="0" Grid.Column="3" Margin="0 0 0 0" VerticalAlignment="Center" Width="151"
+           Style="{StaticResource MetroComboBox}"
+           SelectedValue="{Binding Path=DataContext.PRINT_NAME, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+            DisplayMemberPath="CDIC_NAME" SelectedValuePath="CDIC_CODE"  SelectedIndex="0"
+           ItemsSource="{Binding Path=DataContext.Printers, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" />
+
+            <Label Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"  Margin="10 0 0 10" Content="外箱-打印机："/>
+            <ComboBox Grid.Row="1" Grid.Column="3" Margin="0 0 20 10" VerticalAlignment="Center" Width="145"
+           Style="{StaticResource MetroComboBox}"
+           SelectedValue="{Binding Path=DataContext.PRINT_NAME_W, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+            DisplayMemberPath="CDIC_NAME" SelectedValuePath="CDIC_CODE"  SelectedIndex="0"
+           ItemsSource="{Binding Path=DataContext.Printers, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" />
+
+
+
+        </StackPanel>
+        <!--<Border BorderThickness="1" BorderBrush="Gray" Grid.Row="0" Grid.Column="0" Margin="3"></Border>-->
+        <StackPanel Name="stackPanelButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" 	VerticalAlignment="Center" Orientation="Vertical" 
+                    HorizontalAlignment="Right"  Margin="0 0 10 0">
+            <controls:IconButton  BorderThickness="0" Margin=" 6,0,10,0"  
+                                  Content="查询"   Style="{StaticResource NormalButtonStyle }"
+                             Command="{Binding QueryCommand}"  CommandParameter="{Binding RelativeSource={x:Static RelativeSource.Self}}" />
+
+            <controls:IconButton  BorderThickness="0" CommandParameter="CLEAR"   
+                                Margin="6,10,10,0"  Command="{Binding ClearQStrCommand}" 
+						        Content="重置"    Style="{StaticResource NormalButtonStyle }"
+						         VerticalAlignment="Center" HorizontalAlignment="Left" />
+
+        </StackPanel>
+        <GroupBox Margin="0,0,2,0" Header="" FontSize="12" Grid.Row="2" Grid.ColumnSpan="2"  >
+            <Grid x:Name="brokenList1" DataContext="{Binding brokenList1}" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="550"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+
+                    <ColumnDefinition Width="100*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+
+                <dxg:GridControl x:Name="gridBrokenList" Grid.ColumnSpan="4" Grid.Column="0" Grid.Row="0" SelectionMode="Row" AllowColumnMRUFilterList="False" AllowMRUFilterList="False" IsFilterEnabled="False" MinHeight="300" Margin="0,0.2,-0.4,44.4" Grid.RowSpan="2" >
+                    <dxg:GridControl.Columns>
+                        <!--<dxg:GridColumn Header="选择" Width="45">-->
+                            <!--<dxg:GridColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="chkState1" 
+                                            HorizontalAlignment="Center" 
+                                            IsChecked="{Binding  Path =DataContext.AllChecked , Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                            >
+                                    </CheckBox>
+                                </DataTemplate>
+                            </dxg:GridColumn.HeaderTemplate>-->
+                            <!--<dxg:GridColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="chkState"    
+                                    HorizontalAlignment="Center"
+                                    IsEnabled="{Binding  Path = DataContext.RowData.Row.IsEnabled, RelativeSource={RelativeSource Mode=TemplatedParent}, UpdateSourceTrigger=PropertyChanged}"
+                                    CommandParameter="{Binding Path = DataContext.RowData.Row, RelativeSource={RelativeSource Mode=TemplatedParent}, UpdateSourceTrigger=PropertyChanged}"                                        
+                                    Command="{Binding Path = DataContext.SelCheckCommand , RelativeSource={RelativeSource AncestorType={x:Type  Page}}}" 
+                                    IsChecked="{Binding  Path = DataContext.RowData.Row.IsChecked, RelativeSource={RelativeSource Mode=TemplatedParent}, UpdateSourceTrigger=PropertyChanged}" >
+                                    </CheckBox>
+                                </DataTemplate>
+                            </dxg:GridColumn.CellTemplate>-->
+
+                        <dxg:GridColumn x:Name="CheckData"  HorizontalHeaderContentAlignment="Center"  FieldName="选择" ReadOnly="True" AllowColumnFiltering="False"  Header="{Binding DataContext.IsSelectedAll}" Width="60"   FixedWidth="False"  >
+                            <!--<dxg:GridColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <CheckBox Name="chkSelectAll" IsChecked="{Binding DataContext.IsSelectedAll,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type dxg:GridControl}}}" />
+                                </DataTemplate>
+                            </dxg:GridColumn.HeaderTemplate>-->
+                            <dxg:GridColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding Path=DataContext.RowData.Row.IsChecked,RelativeSource={RelativeSource Mode=TemplatedParent},Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </dxg:GridColumn.CellTemplate>
+                        </dxg:GridColumn>
+                        <!--</dxg:GridColumn>-->
+                        <dxg:GridColumn HorizontalHeaderContentAlignment="Center"  FieldName="OUTER_BOX"  ReadOnly="True"  Header="外箱条码"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn x:Name="ItemVersion"  HorizontalHeaderContentAlignment="Center"  FieldName="INNER_BOX"  ReadOnly="True"  Header="内箱条码"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  ReadOnly="True" FieldName="CQTY"    Header="单包数量"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  ReadOnly="True" FieldName="CORDER_NO"    Header="工单编号"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CCUSTOMER_CODE" ReadOnly="True"   Header="客户代码"  MinWidth="100" Width="Auto" FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CITEM_NO"  ReadOnly="True"  Header="产品型号"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CPACKING_TIME"  ReadOnly="True"  Header="打印时间"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CCYCLE"  ReadOnly="True"  Header="周期 "  MinWidth="100" Width="Auto"  FixedWidth="False" />
+
+                    </dxg:GridControl.Columns>
+                    <dxg:GridControl.View>
+                        <dxg:TableView x:Name="view"  AutoWidth="True"   ShowGroupPanel="false"  AllowEditing="False" AllowGrouping="False" AllowColumnFiltering="False" AllowPerPixelScrolling="False" AllowScrollHeaders="False" ShowAutoFilterRow="False" 
+                                      AllowFixedColumnMenu="False" UseEvenRowBackground="True" />
+                    </dxg:GridControl.View>
+                </dxg:GridControl>
+
+                <!--<dxg:GridControl x:Name="gridBrokenList" Grid.Row="0"  AllowColumnMRUFilterList="False" AllowMRUFilterList="False" IsFilterEnabled="False"   SelectionMode="Row" Grid.ColumnSpan="6">
+                    <dxg:GridControl.Columns>
+                        <dxg:GridColumn Header="选择" Width="45">
+                            <dxg:GridColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="chkState1" 
+                                            HorizontalAlignment="Center" 
+                                            IsChecked="{Binding  Path =DataContext.AllChecked , RelativeSource={RelativeSource AncestorType={x:Type  Page}}, UpdateSourceTrigger=PropertyChanged}" 
+                                            >
+                                    </CheckBox>
+                                </DataTemplate>
+                            </dxg:GridColumn.HeaderTemplate>
+                            <dxg:GridColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="chkState"    
+                                    HorizontalAlignment="Center"
+                                    IsEnabled="{Binding  Path = DataContext.RowData.Row.IsEnabled, RelativeSource={RelativeSource Mode=TemplatedParent}, UpdateSourceTrigger=PropertyChanged}"
+                                    CommandParameter="{Binding Path = DataContext.RowData.Row, RelativeSource={RelativeSource Mode=TemplatedParent}, UpdateSourceTrigger=PropertyChanged}"                                        
+                                    Command="{Binding Path = DataContext.SelCheckCommand , RelativeSource={RelativeSource AncestorType={x:Type  Page}}}" 
+                                    IsChecked="{Binding  Path = DataContext.RowData.Row.IsChecked, RelativeSource={RelativeSource Mode=TemplatedParent}, UpdateSourceTrigger=PropertyChanged}" >
+                                    </CheckBox>
+                                </DataTemplate>
+                            </dxg:GridColumn.CellTemplate>
+                        </dxg:GridColumn>
+                        <dxg:GridColumn HorizontalHeaderContentAlignment="Center"  FieldName="OUTER_BOX"  ReadOnly="True"  Header="外箱条码"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn x:Name="ItemVersion"  HorizontalHeaderContentAlignment="Center"  FieldName="INNER_BOX"  ReadOnly="True"  Header="内箱条码"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  ReadOnly="True" FieldName="CQTY"    Header="单包数量"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  ReadOnly="True" FieldName="CORDER_NO"    Header="工单编号"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CCUSTOMER_CODE" ReadOnly="True"   Header="客户代码"  MinWidth="100" Width="Auto" FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CITEM_NO"  ReadOnly="True"  Header="产品型号"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CPACKING_TIME"  ReadOnly="True"  Header="打印时间"  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                        <dxg:GridColumn  HorizontalHeaderContentAlignment="Center"  FieldName="CCYCLE"  ReadOnly="True"  Header="周期 "  MinWidth="100" Width="Auto"  FixedWidth="False" />
+                    </dxg:GridControl.Columns>
+                    <dxg:GridControl.View>
+                        <dxg:TableView x:Name="view"  AutoWidth="True"   ShowGroupPanel="false"  AllowEditing="False" AllowGrouping="False" AllowColumnFiltering="False" AllowPerPixelScrolling="False" AllowScrollHeaders="False" ShowAutoFilterRow="False" 
+                                      AllowFixedColumnMenu="False" UseEvenRowBackground="True" />
+                    </dxg:GridControl.View>
+                </dxg:GridControl>-->
+
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="4" 
+                                Margin="0,0,0,0" Grid.Column="0">
+                    <controls:DataPager   
+                Margin="0 0 0 0" 
+            
+                 DataContext="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Path=DataContext}"
+                PageIndex="{Binding PageIndex,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
+                PageSize="{Binding PageSize,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
+                StartRow="{Binding StartRow}"    
+                EndRow="{Binding EndRow}"    
+                TotalCount="{Binding TotalRows}"    
+                x:Name="pageNavigator1" Height="36" />
+
+                </StackPanel>
+
+                <!--<StackPanel Grid.Row="2"  VerticalAlignment="Stretch" HorizontalAlignment="Left" Orientation="Horizontal"  >
+
+
+                    <Label Margin="0 0 0 0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="15" Foreground="Gray" FontWeight="Bold" Content="{Binding CITEM_NAME_VERSION}"/>
+                    <Label Margin="0 0 0 0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="15" Foreground="Gray" FontWeight="Bold" Content="{Binding CCUSTOMER_MATERIEL_NO}"/>
+
+                </StackPanel>-->
+
+            </Grid>
+        </GroupBox>
+
+    </Grid>
+    <!--ContentEnd-->
+</Plugin:PagePlugin>

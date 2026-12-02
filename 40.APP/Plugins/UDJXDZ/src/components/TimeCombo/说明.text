@@ -1,0 +1,31 @@
+日期选择器
+
+属性：                含义                             类型               默认值                    示例
+1.  isshowTime      是否显示时间                       boolean              false
+2.  daystart        必填。 开始时间                     moment                              daystart={moment(current, 'HH:mm:ss')}  
+3.  dayend          必填。结束时间                      moment                              同上
+4.  checkTime       必填。返回数据                      function                            checkTime={this.checkTime}
+
+返回的数据：
+checkTime
+
+checkTime = (type, datetime) => {
+    console.log(type, datetime)
+    this.setState({
+        [type]: datetime,
+      
+    })
+}
+
+
+
+
+----------------------------------------疑问？-------------------------------------------------
+
+1.三天的间隔时间?
+
+  <TimeCombo 
+    daystart={moment().subtract('3', 'day')}
+    dayend={moment().subtract('0', 'day')}
+    checkTime={this.checkTime}
+  ></TimeCombo>

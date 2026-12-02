@@ -1,0 +1,2279 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.UD.JYZL</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ElectroplateProductController.CalculateElecData(CI.Server.Plugins.UD.JYZL.Models.PostData.CalculateElec)">
+            <summary>
+            图电参数计算接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ElectroplateProductController.SaveElectroplateProductRecord(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.PostData.ElectroplateProductRecord})">
+            <summary>
+            电镀生产记录接收接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ElectroplateProductController.saveElecUpdateRecord(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.PostData.ElecUpdateRecord})">
+            <summary>
+            图电参数修改记录接收接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ElectroplateProductController.saveElecAndTempCurveRecord(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.PostData.ElecAndTempCurveRecord})">
+            <summary>
+            槽号电流温度变化记录接收接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.FaController">
+            <summary>
+            FA
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetTxddData(System.String,System.Int32,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            查询图形电镀
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="auditStatus">全部传：-9、待审核传：0、已审核传：1</param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetTxddDetail(System.Int64)">
+            <summary>
+            图形电镀详细
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetTxddMi(System.String)">
+            <summary>
+            图形电镀MI信息
+            </summary>
+            <param name="itemNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.AddData(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            新增图形电镀
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateData(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            更新图形电镀
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateData1(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            挂板方式：提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateData2(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            电镀参数：提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateData3(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            切片表铜：提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateData4(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            阻抗测试：提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateData5(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            蚀刻后线宽：提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateData6(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            蚀刻后孔径测量：提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.DeleteData(CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN)">
+            <summary>
+            删除图形电镀
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetAuditTxddData(System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            审核图形电镀查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.AuditTxdd(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN})">
+            <summary>
+            审核图形电镀
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetYhyjData(System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            查询压合压机
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetYhyjDetail(System.Int64)">
+            <summary>
+            压合压机详细
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetYhyjMi(System.String)">
+            <summary>
+            压合压机MI信息
+            </summary>
+            <param name="itemNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.AddYhyj(CI.Server.Plugins.UD.JYZL.TBL_FA_YHYJ_MAIN)">
+            <summary>
+            新增压合压机
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.UpdateYhyj(CI.Server.Plugins.UD.JYZL.TBL_FA_YHYJ_MAIN)">
+            <summary>
+            更新压合压机
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.DeleteYhyj(CI.Server.Plugins.UD.JYZL.TBL_FA_YHYJ_MAIN)">
+            <summary>
+            删除压合压机
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.GetAuditYhyj(System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            审核压合压机查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.FaController.AuditYhyj(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.TBL_FA_YHYJ_MAIN})">
+            <summary>
+            审核压合压机
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.IpqcController">
+            <summary>
+            IPQC
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.IpqcController.GetTemplateItemById(System.Int64,System.String,System.Int64,System.Int32)">
+            <summary>
+            通过模板Id获取项目
+            </summary>
+            <param name="templateId"></param>
+            <param name="ItemNo"></param>
+            <param name="processId"></param>
+            <param name="type">1首件、2巡检</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.IpqcController.RemoveNotNumber(System.String)">
+            <summary>
+            去掉字符串中的非数字
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController">
+            <summary>
+            产品规则
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            物料规则信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.UpdateData(CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM)">
+            <summary>
+            更新物料规则信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.GetItemAttrName(System.String)">
+            <summary>
+            查询产品属性名称
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.GetItemAttr(System.String)">
+            <summary>
+            查询产品属性
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.AddItemAttr(CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM_A)">
+            <summary>
+            新增产品属性
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.UpdateItemAttr(CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM_A)">
+            <summary>
+            更新产品属性
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.GetItemAttrData(System.Int64,System.String)">
+            <summary>
+            查询产品属性关联产品
+            </summary>
+            <param name="id"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.AddItemAttrData(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM_ATTR})">
+            <summary>
+            新增产品属性关联产品
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ItemRuleController.DeteleItemAttrData(CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM_ATTR)">
+            <summary>
+            删除产品属性关联产品
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.LDIController">
+            <summary>
+            OA接口
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.State(CI.Server.Plugins.UD.JYZL.Models.ModelLDIState)">
+            <summary>
+            设备状态接口
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.GetJob(System.String,System.String,System.Nullable{System.DateTime},System.String)">
+            <summary>
+            通过扫描LOT获取曝光资料
+            </summary>
+            <param name="lotNO"></param>
+            <param name="machineName"></param>
+            <param name="CurDate"></param>
+            <param name="userName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.GetWebJob(System.String,System.String,System.Int32,System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            前端查询
+            </summary>
+            <param name="condition"></param>
+            <param name="thickness"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.GetItem(System.String,System.Int32)">
+            <summary>
+            获取料号
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.SetJob(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB})">
+            <summary>
+            新增
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.UpdJob(CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB)">
+            <summary>
+            更新
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.DelJob(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB})">
+            <summary>
+            删除
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:CI.Server.Plugins.UD.JYZL.Controllers.LDIController.SqlSugarConnect(System.String)" -->
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController">
+            <summary>
+            线别仓
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.GetLineWarehouse(System.String)">
+            <summary>
+            获取中转仓
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.GetLineWarehouseLocation(System.Int64,System.String)">
+            <summary>
+            获取中转仓货位
+            </summary>
+            <param name="warehouseId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.GetLotInfo(System.String)">
+            <summary>
+            获取工单参数
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.InWarehouse(CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD)">
+            <summary>
+            入仓
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.GetLineWarehouseDatas(System.Int64,System.String,System.String,System.String)">
+            <summary>
+            获取中转仓待出仓数据
+            </summary>
+            <param name="warehouseId"></param>
+            <param name="orderNo"></param>
+            <param name="itemName"></param>
+            <param name="locationSn"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.OutWarehouse(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD})">
+            <summary>
+            出仓
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.GetInLineWarehouseDatas(System.Nullable{System.Int64},System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            APP线别仓入仓历史记录
+            </summary>
+            <param name="warehouseId"></param>
+            <param name="locationSn"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.LineWarehouseController.GetOutLineWarehouseDatas(System.Nullable{System.Int64},System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            APP线别仓出仓历史记录
+            </summary>
+            <param name="warehouseId"></param>
+            <param name="locationSn"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.PackagePrintController">
+            <summary>
+            包装打印服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackagePrintController.GetTemplateUrl(System.Int64)">
+            <summary>
+            根据产品ID获取模板并下载
+            </summary>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackagePrintController.InnerPackagePrint(CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE)">
+            <summary>
+            内箱标签打印
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackagePrintController.GetInnerBarcode(System.String)">
+            <summary>
+            根据内箱获取信息
+            </summary>
+            <param name="Barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackagePrintController.OuterBoxPrint(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE})">
+            <summary>
+            WPF外箱标签打印 接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackagePrintController.GetLabelTemplate(System.String,System.Nullable{System.Int64},System.String)">
+            <summary>
+            获取打印标签模板
+            </summary>
+            <param name="labelTemplateType"></param>
+            <param name="itemId"></param>
+            <param name="customerCode"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController">
+            <summary>
+            包装规则
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.GetAllDatas(System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            包装规则查询
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.AddData(CI.Server.Plugins.UD.JYZL.Models.ADD_PACKAGE_RULE)">
+            <summary>
+            新增包装规则
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.UpdateData(CI.Server.Plugins.UD.JYZL.Models.ADD_PACKAGE_RULE)">
+            <summary>
+            更新包装规则
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.DeleteData(CI.Server.Plugins.UD.JYZL.Models.ADD_PACKAGE_RULE)">
+            <summary>
+            删除包装规则
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.Import(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.ADD_PACKAGE_RULE})">
+            <summary>
+            导入包装规则
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.GetItemDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取未关联的产品数据
+            </summary>
+            <param name="packageId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.GetSelectItemDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取已关联产品数据
+            </summary>
+            <param name="packageId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.GetCustomerDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取未关联的客户数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.GetSelectCustomerDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取已关联客户数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.PackageRuleController.Save(System.Collections.Generic.List{CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_LINK})">
+            <summary>
+            保存包装规则关联数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetThreeDItemData(System.String,System.Int32,System.Int32)">
+            <summary>
+            已解析三次元文件详情查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetThreeDData(System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            已解析三次元文件查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetShootItemData(System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            打靶机上传文件查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.AnalysisExcelFile(CI.Server.Plugins.UD.JYZL.Models.FILE_MODEL)">
+            <summary>
+            上传三次元解析文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.AnalysisPatternPlatFile(CI.Server.Plugins.UD.JYZL.Models.FILE_MODEL)">
+            <summary>
+            解析图电文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetPlatData(System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            图电上传文件查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetPlatItemData(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            图电上传文件详情查询
+            </summary>
+            <param name="platId"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetMParropData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询料号记录
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetTAlarmData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询报警记录
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetTOperationData(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询加药记录
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetTOperationData2(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询加药记录2
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.ParseFileController.GetTOutHistoryData(System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            查询下板记录
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.SpcController.Get_IMR_Datas(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            SPC单值图
+            </summary>
+            <param name="Id"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.SpcController.Get_IMR_Datas1(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            SPC单值差值图
+            </summary>
+            <param name="Id"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.SpcController.ChangeDate(System.DateTime)">
+            <summary>
+            日期格式化
+            </summary>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Controllers.WsController">
+            <summary>
+            生产记录
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.WsController.GetTemplateItem(System.Int64,System.String,System.String,System.String,System.Int32,System.String,System.String)">
+            <summary>
+            生产记录模板：根据模板获取项目
+            </summary>
+            <param name="templateId"></param>
+            <param name="orderNo"></param>
+            <param name="itemNo"></param>
+            <param name="processId"></param>
+            <param name="qty"></param>
+            <param name="unit"></param>
+            <param name="machineCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.JYZL.Controllers.WsController.GetMoByProcessId(System.Int64,System.String,System.Int64)">
+            <summary>
+            批量报工，工单弹窗获取数据
+            </summary>
+            <param name="processId"></param>
+            <param name="templateId">模板ID</param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CDATETIME_CREATED">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CDATETIME_MODIFIED">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CUSER_MODIFIED">
+            <summary>
+            更新用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CSTATE">
+            <summary>
+            可用状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CINSTANCE_ID">
+            <summary>
+            实例编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CROWREARK">
+            <summary>
+            行备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CENTERPRISE_CODE">
+            <summary>
+            企业编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelBase2.CORG_CODE">
+            <summary>
+            组织编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIState.CMACHINE_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIState.CSTATUS">
+            <summary>
+            设备状态 运行、报警、故障、待机、停机、离线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIState.CORDER_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIState.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIState.CPNL">
+            <summary>
+            PNL编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIState.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CMACHINE_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CERROR_NO">
+            <summary>
+            错误编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CERROR_MESSAGE">
+            <summary>
+            错误消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CSTART_TIME">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CEND_TIME">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CORDER_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CLOT_NO">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CPNL">
+            <summary>
+            PNL序列号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIAlarm.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CMACHINE_CODE">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSERIAL_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CLOT_NO">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPNL">
+            <summary>
+            PNL二维码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CFACE">
+            <summary>
+            面别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CFLOOR">
+            <summary>
+            层别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPRINT_COUNT">
+             <summary>
+            打印数量
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CEXPOSURE">
+            <summary>
+            曝光量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CVACUUM">
+            <summary>
+            真空度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSCALE_UP_X">
+            <summary>
+            上流涨缩系数X
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSCALE_UP_Y">
+            <summary>
+            上流涨缩系数Y
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPOLARITY">
+            <summary>
+            层极性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPUBULIC_ERRAND_PO">
+            <summary>
+            对位公差P0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPUBULIC_ERRAND_P1">
+            <summary>
+            对位公差P1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPUBULIC_ERRAND_P2">
+             <summary>
+            对位公差P2
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPUBULIC_ERRAND_P3">
+            <summary>
+            对位公差P3
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPUBULIC_ERRAND_P4">
+            <summary>
+            对位公差P4
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPUBULIC_ERRAND_P5">
+            <summary>
+            对位公差P5
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSCALE_DOWN_X">
+            <summary>
+            下流涨缩系数X
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSCALE_DOWN_Y">
+            <summary>
+            下流涨缩系数Y
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSCALE_MODE">
+            <summary>
+            涨缩模式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSCALE_X">
+            <summary>
+            涨缩系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSCALE_Y">
+            <summary>
+            涨缩系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPE_THRESHOLD">
+            <summary>
+            PE阈值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CJOB_NAME">
+            <summary>
+            曝光程式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CLAYER_NAME">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CWIDTH">
+            <summary>
+            板宽
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CHEIGHT">
+            <summary>
+            板长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CSTART_TIME">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CEND_TIME">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CTHICKNESS">
+            <summary>
+            板厚
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CDRY_FILM">
+            <summary>
+             干膜型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CPLATE">
+            <summary>
+            板材铜厚
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDILog.CIS_COPPER">
+            <summary>
+            是否含铜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIJob.Plate">
+            <summary>
+            板材铜厚
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIJob.IsCopper">
+            <summary>
+            是否含铜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIJob.ResistName">
+            <summary>
+            干膜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIJob.TgzFile">
+            <summary>
+            Tgz文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIJob.Alignment">
+            <summary>
+            没有对位层，top层做位对位层
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIJob.JobName">
+            <summary>
+            料号名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.ModelLDIJob.MakePart">
+            <summary>
+            制造部件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.PostData.CalculateElec">
+            <summary>
+            图电参数计算接口请求参数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.PostData.ElectroplateProductRecord">
+            <summary>
+            电镀生产记录接收接口请求参数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.PostData.ElecUpdateRecord">
+            <summary>
+            图电参数修改记录接收接口请求参数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.PostData.ElecAndTempCurveRecord">
+            <summary>
+            槽号电流温度变化记录接收接口请求参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.IncodeNumber">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.CopperDensity">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.TinDensity">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.CsCopperArea">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.SsCopperArea">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.CopperPlatingDate">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.TinPlatingDate">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.HangPanelType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.CalculateElecResult.HangPanelNum">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM.CITEM_WEIGHT">
+            <summary>
+            产品单重
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM.CLEN">
+            <summary>
+            长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM.CWIDTH">
+            <summary>
+            宽
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM.CHEIGHT">
+            <summary>
+            高
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM.CPACKAGE_QTY">
+            <summary>
+            单包数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM.CBOX_QTY">
+            <summary>
+            每箱标准数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM.CPLATE_WEIGHT">
+            <summary>
+            隔板重量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM_A">
+            <summary>
+            产品属性
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.TBL_BD_ITEM_ATTR">
+            <summary>
+            产品属性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CMACHINE_CODE">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CSERIAL_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CLOT_NO">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CWIDTH">
+            <summary>
+            板宽
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CHEIGHT">
+            <summary>
+            板长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CTHICKNESS">
+            <summary>
+            板厚
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CSCALE_X">
+            <summary>
+            涨缩系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CSCALE_Y">
+            <summary>
+            涨缩系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CLAYER_NAME_A">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CLAYER_NAME_B">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CRESISNAME">
+            <summary>
+            干膜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CJOB_NAME">
+            <summary>
+            料号名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CCUR_DATE">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CUSER_NAME">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CPLATE">
+            <summary>
+            板材铜厚
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CIS_COPPER">
+            <summary>
+            是否含铜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_LDI_JOB.CMAKE_PART">
+            <summary>
+            制造部件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CCUSTOMER_NO">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CITEM_NO">
+            <summary>
+            生产编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CCOPPER_HOLE">
+            <summary>
+            铜孔
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CRESULT_MIN">
+            <summary>
+            结果最小值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CRESULT">
+            <summary>
+            判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_PATTERN_PLAT.CSHIFFT">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CFILE_PATH">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CWC_CODE">
+            <summary>
+            机型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CITEM_NO">
+            <summary>
+            产品料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CTIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CDATETIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CYCOORDINAT">
+            <summary>
+            Y坐标
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CXCOORDINAT">
+            <summary>
+            X坐标
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CRESULT_Y">
+            <summary>
+            Y坐标结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CRESULT_X">
+            <summary>
+            X坐标结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_SHOOT_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CFILE_NAME">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CDEVICE_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CDEVICE_ID">
+            <summary>
+            项目分组ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CDEVICE_SEQ">
+            <summary>
+            项目序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CSTANDARD">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CUP_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CLOW_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CMEASURE_VALUE">
+            <summary>
+            测量值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CMISCOUNT">
+            <summary>
+            误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CRESULT">
+            <summary>
+            判定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_EAP_THREE_D_ITEM.CSHIFFT">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CMO_LOT">
+            <summary>
+            工单批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CSEQ">
+            <summary>
+            工单批次中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CSTATUS">
+            <summary>
+            工单状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CWC_ID">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CITEM_ID">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE.CSTATUS">
+            <summary>
+            状态，来源数据字典
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE.CSPLIT_DATETIME">
+            <summary>
+            拆分时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE.CIS_REPRINT">
+            <summary>
+            是否补打
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE.CXOUT_QTY">
+            <summary>
+            //单包叉板数量(PCS)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CPACKAGE_RULE_ID">
+            <summary>
+            主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_1">
+            <summary>
+            板间隔纸
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_2">
+            <summary>
+            上下垫板
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_3">
+            <summary>
+            干燥剂
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_4">
+            <summary>
+            湿度卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_5">
+            <summary>
+            包装方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_6">
+            <summary>
+            小包标签
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_7">
+            <summary>
+            其他特别要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_8">
+            <summary>
+            有无卤素
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_9">
+            <summary>
+            有无HF
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_10">
+            <summary>
+            有无工艺边
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_11">
+            <summary>
+            有无RoHS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_12">
+            <summary>
+            纸箱要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_13">
+            <summary>
+            填充方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_14">
+            <summary>
+            每箱重量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_15">
+            <summary>
+            特别要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_16">
+            <summary>
+            封箱方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_17">
+            <summary>
+            打带方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_18">
+            <summary>
+            外箱标签
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_19">
+            <summary>
+            外箱其他标识
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_20">
+            <summary>
+            其他特别要求
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_21">
+            <summary>
+            有无卤素
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_22">
+            <summary>
+            有无HF
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_23">
+            <summary>
+            有无工艺边
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CEXTEND_24">
+            <summary>
+            有无RoHS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_SFC_PACKAGE_RULE_EXT.CIMAGE_DATA">
+            <summary>
+            图片
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD">
+            <summary>
+            线别仓操作记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CITEM_NAME">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CWAREHOUSE_ID">
+            <summary>
+            中转仓ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CLOCATION_SN">
+            <summary>
+            货位条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CTG_VALUE">
+            <summary>
+            TG值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CPROCESS">
+            <summary>
+            工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CATTRIBUTE">
+            <summary>
+            属性
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CIN_TIME">
+            <summary>
+            入仓时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CIN_USER">
+            <summary>
+            入仓人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.COUT_TIME">
+            <summary>
+            出仓时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.COUT_USER">
+            <summary>
+            出仓人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LINE_RECORD.CSTATUS">
+            <summary>
+            1已入仓、2已出仓
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_LOCATION">
+            <summary>
+            仓库货位
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_WAREHOUSE">
+            <summary>
+            仓库类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.TBL_WMS_WAREHOUSE_TYPE">
+            <summary>
+            仓库类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.VW_WIP_Online">
+            <summary>
+            工单WIP
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.Models.VW_WO_RouteParams">
+            <summary>
+            工单参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CCRAFT_AUDIT_TIME">
+            <summary>
+            工艺审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CIPQA_AUDIT_TIME">
+            <summary>
+            IPQA审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CQA_AUDIT_TIME">
+            <summary>
+            品保审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CQUALITY_AUDIT_TIME">
+            <summary>
+            品质工程审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CCRAFT_AUDIT_STATUS">
+            <summary>
+            工艺审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CIPQA_AUDIT_STATUS">
+            <summary>
+            IPQA审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CQA_AUDIT_STATUS">
+            <summary>
+            品保审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CQUALITY_AUDIT_STATUS">
+            <summary>
+            品质工程审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CREASON_ANALYSIS">
+            <summary>
+            原因分析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CREDRESS_MEASURE">
+            <summary>
+            纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CPROCESS_NAME">
+            <summary>
+            车间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CWC_NAME">
+            <summary>
+            设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CITEM_NAME">
+            <summary>
+            管控项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.Value_Data.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.AVERAGE_AND_RANGE1.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.DATA1.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.XBar_Value.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_KTHD">
+            <summary>
+            图形电镀孔铜厚度测量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN">
+            <summary>
+            TBL_FA_TXDD_MAIN
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CPLANK_QTY">
+            <summary>
+            挂板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CELEC_SIDE">
+            <summary>
+            电镀挂板夹边
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CELEC_WINDOW">
+            <summary>
+            电镀窗口
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDTDLMD">
+            <summary>
+            镀铜电流密度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDXDLMD">
+            <summary>
+            镀锡电流密度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDTDDSJ">
+            <summary>
+            镀铜电镀时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDXDDSJ">
+            <summary>
+            镀锡电镀时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDTCSCS_AREA">
+            <summary>
+            镀铜C/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDTCSCS_ASF">
+            <summary>
+            镀铜C/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDTSSCS_AREA">
+            <summary>
+            镀铜S/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDTSSCS_ASF">
+            <summary>
+            镀铜S/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDXCSCS_AREA">
+            <summary>
+            镀锡C/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDXCSCS_ASF">
+            <summary>
+            镀锡C/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDXSSCS_AREA">
+            <summary>
+            镀锡S/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CDXSSCS_ASF">
+            <summary>
+            镀锡S/S面参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CCREATOR">
+            <summary>
+            制作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CINSPECT_GBFS">
+            <summary>
+            挂板方式：检测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CINSPECT_DDCS">
+            <summary>
+            电镀参数：检测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CRESULT_QPBT">
+            <summary>
+            切片表铜：判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CINSPECT_QPBT">
+            <summary>
+            切片表铜：检测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CRESULT_KTHD">
+            <summary>
+            孔铜厚度：判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CINSPECT_KTHD">
+            <summary>
+            孔铜厚度：检测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CRESULT_ZKCS">
+            <summary>
+            阻抗测试：判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CINSPECT_ZKCS">
+            <summary>
+            阻抗测试：检测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CRESULT_SKXK">
+            <summary>
+            蚀刻后线宽：判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CINSPECT_SKXK">
+            <summary>
+            蚀刻后线宽：检测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CRESULT_SKKJ">
+            <summary>
+            蚀刻后孔径测量：判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CINSPECT_SKKJ">
+            <summary>
+            蚀刻后孔径测量：检测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CXK_TOLERANCE">
+            <summary>
+            线宽管控公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CIC_TOLERANCE">
+            <summary>
+            IC公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CAUDIT_STATUS">
+            <summary>
+            审核状态：0待审核、1通过、2驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.KTHD">
+            <summary>
+            孔铜厚度测量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.XHCL">
+            <summary>
+            锡厚测量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.QPBT">
+            <summary>
+            切片表铜
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.SKKJ">
+            <summary>
+            蚀刻后孔径测量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.SKXK">
+            <summary>
+            蚀刻后线宽
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_MAIN.ZKCS">
+            <summary>
+            阻抗测试
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_QPBT">
+            <summary>
+            图形电镀切片表铜
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_SKKJ">
+            <summary>
+            图形电镀蚀刻后孔径测量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_SKXK">
+            <summary>
+            图形电镀蚀刻后线宽
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_XHCL">
+            <summary>
+            图形电镀锡厚测量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_TXDD_ZKCS">
+            <summary>
+            图形电镀阻抗测试
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_YHYJ_MAIN">
+            <summary>
+            压合压机
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_FA_YHYJ_MAIN.YAYJ_MI">
+            <summary>
+            压合压机MI实测
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.TBL_FA_YHYJ_MI">
+            <summary>
+            压合压机MI实测
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SFC_WS_LOG.CWORK_TYPE">
+            <summary>
+            1正常生产记录(检验生产记录)2批量生产记录3无工单生产记录4历史记录新增5FQC生产记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SFC_WS_LOG.CSTATUS">
+            <summary>
+            0待审核、1已通过、2已驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC.CCRITIAL_CONTROL">
+            <summary>
+            是否关键控制项
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC.CSPECIFICATION_UP_LIMIT">
+            <summary>
+            规格上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC.CSPECIFICATION_LOW_LIMIT">
+            <summary>
+            规格下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC.CSTATUS">
+            <summary>
+            0未发布、1已发布
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_UP_LIMIT">
+            <summary>
+            上控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_MIDDLE">
+            <summary>
+            上控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_LOW_LIMIT">
+            <summary>
+            上控制图管制下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_UP_LIMIT">
+            <summary>
+            下控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_MIDDLE">
+            <summary>
+            下控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_LOW_LIMIT">
+            <summary>
+            下控制图管制下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CREASON_ANALYSIS">
+            <summary>
+            原因分析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CREDRESS_MEASURE">
+            <summary>
+            纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CCRAFT_AUDIT_MAN">
+            <summary>
+            工艺审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CCRAFT_AUDIT_TIME">
+            <summary>
+            工艺审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CCRAFT_AUDIT_STATUS">
+            <summary>
+            工艺审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CIPQA_AUDIT_MAN">
+            <summary>
+            IPQA审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CIPQA_AUDIT_TIME">
+            <summary>
+            IPQA审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CQA_AUDIT_MAN">
+            <summary>
+            品保审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CQA_AUDIT_TIME">
+            <summary>
+            品保审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CQUALITY_AUDIT_MAN">
+            <summary>
+            品质工程审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.JYZL.TBL_SPC_DATA_REAL.CQUALITY_AUDIT_TIME">
+            <summary>
+            CQUALITY_AUDIT_TIME
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.JYZL.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

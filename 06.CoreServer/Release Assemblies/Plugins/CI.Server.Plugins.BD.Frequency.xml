@@ -1,0 +1,264 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.BD.Frequency</name>
+    </assembly>
+    <members>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args.freqtype">
+            <summary>
+            频率类型,可不传，不传默认获取通用类型频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args.freq">
+            <summary>
+            频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args.stime">
+            <summary>
+            开始时间,可不传，不传则默认当前服务器时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args.qty">
+            <summary>
+            任务数量，不传则默认返回定义频率数量的次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args.rule">
+            <summary>
+            生成类型(系统默认规则0，配置表规则1),不传则默认通过系统默认规则来生成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_ReturnArgs.group">
+            <summary>
+            频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_ReturnArgs.tag">
+            <summary>
+            标签 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_ReturnArgs.seq">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_ReturnArgs.stime">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_ReturnArgs.etime">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_ReturnArgs.isover">
+            <summary>
+            是否过期
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Frequency.InitController">
+            <summary>
+            表初始化
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.InitController.InitTable(System.String)">
+            <summary>
+            初始化表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.FrequencyController.GetTasks(CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args)">
+            <summary>
+            通过频率获取任务
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.FrequencyController.GetTasksByConfig(CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args)">
+            <summary>
+            通过频率获取任务，基于频率配置表来生成
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.FrequencyController.GetTasksBySystem(CI.Server.Plugins.BD.Frequency.Args.Frequency_GetTasks_Args)">
+            <summary>
+            通过频率获取任务，基于系统默认规则来生成
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.FrequencyController.SystemFreqCheck(System.String)">
+            <summary>
+            系统默认频率规则校验
+            </summary>
+            <param name="freq"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.FrequencyController.FreqCheck(System.String,System.Nullable{CI.Server.Plugins.BD.Frequency.Enums.Enum_GenerateRule})">
+            <summary>
+            频率校验（包含系统频率和配置频率）
+            </summary>
+            <param name="freq"></param>
+            <param name="rule"></param>
+            <returns>如果是配置表的频率则返回配置表CID</returns>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Frequency.Enums.Enum_GenerateRule">
+            <summary>
+            任务生成规则(0系统默认规则,1配置表规则)
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase">
+            <summary>
+            重写实体类基类，用于给框架基类加特性用于数据库表的自动生成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CID">
+            <summary>
+            主键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CUSER_CREATED">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CDATETIME_CREATED">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CUSER_MODIFIED">
+            <summary>
+            修改人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CDATETIME_MODIFIED">
+            <summary>
+            修改时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CSTATE">
+            <summary>
+            状态A/D
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CINSTANCE_ID">
+            <summary>
+            实例ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CROWREMARK">
+            <summary>
+            行备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CENTERPRISE_CODE">
+            <summary>
+            企业编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.EntityBase.CORG_CODE">
+            <summary>
+            组织编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY">
+            <summary>
+            频率配置表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CFREQ_TYPE">
+            <summary>
+            频率类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CFREQ_NAME">
+            <summary>
+            频率名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CFREQ_UNIT">
+            <summary>
+            频率单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CFREQ_UNIT_TIMES">
+            <summary>
+            频率单位次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CMIN_TIME">
+            <summary>
+            最小间隔时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CALLOW_TIME">
+            <summary>
+            有效期时长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CFREQ_DESC">
+            <summary>
+            频率描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CCRON">
+            <summary>
+            cron表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.BD.Frequency.Models.Entitys.TBL_BD_FREQUENCY.CIS_USE_CRON">
+            <summary>
+            是否使用CRON表达式
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.BD.Frequency.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.Utils.Utils.GetTaskExcuteMinute(System.String,System.DateTime)">
+            <summary>
+            获取频率最小执行时间间隔（分钟）
+            </summary>
+            <param name="freq"></param>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.Utils.Utils.GetFreqTime(System.String,System.DateTime,CI.Server.Plugins.BD.Frequency.Enums.Enum_GetFreqTimeType)">
+            <summary>
+            获取频率在某一时刻的开始结束时间
+            </summary>
+            <param name="freq"></param>
+            <param name="time"></param>
+            <param name="type"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.Utils.Utils.GetQuarterStartAndEnd(System.DateTime)">
+            <summary>
+            获取某个时间季度的开始结束时间
+            </summary>
+            <param name="date"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.Utils.Utils.ShiftNo(System.DateTime)">
+            <summary>
+            获取班次
+            </summary>
+            <param name="time"></param>
+            <returns>A:白班，B:晚班</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.BD.Frequency.Utils.Utils.ShiftDate(System.DateTime)">
+            <summary>
+            获取班次归属日期
+            </summary>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

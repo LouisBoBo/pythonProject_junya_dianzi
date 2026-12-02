@@ -1,0 +1,44 @@
+{
+  "name": "REACT_PDA",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "@ant-design/icons": "^4.2.2",
+    "@types/react": "^17.0.33",
+    "@types/react-dom": "^17.0.10",
+    "antd": "^4.16.9",
+    "antd-mobile": "^2.3.4",
+    "antd-mobile-v5": "npm:antd-mobile@5.0.0-rc.28",
+    "antd-table-infinity": "^1.1.6",
+    "axios": "^0.24.0",
+    "bizgoblin": "^0.2.0",
+    "chart-render": "^0.1.9",
+    "classnames": "^2.2.6",
+    "echarts": "^5.1.2",
+    "echarts-for-react": "^3.0.1",
+    "eslint": "^5.6.0",
+    "moment": "^2.29.1",
+    "pdfh5": "^1.4.2",
+    "rc-form": "^2.2.3",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-intl": "^2.5.0",
+    "react-window": "^1.8.6",
+    "tslint": "^5.11.0",
+    "tslint-config-prettier": "^1.15.0",
+    "tslint-react": "^3.6.0",
+    "umi": "^2.2.7",
+    "umi-plugin-polyfills": "^1.2.0",
+    "umi-plugin-react": "^1.2.3",
+    "vconsole": "^3.15.1"
+  },
+  "scripts": {
+    "dev": "set NODE_OPTIONS=--openssl-legacy-provider && umi dev",
+    "build": "set NODE_OPTIONS=--openssl-legacy-provider && umi build"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^9.0.0",
+    "filemanager-webpack-plugin": "^5.0.0"
+  }
+}

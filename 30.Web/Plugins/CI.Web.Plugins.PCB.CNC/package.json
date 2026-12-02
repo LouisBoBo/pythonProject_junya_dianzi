@@ -1,0 +1,46 @@
+{
+  "name": "qiankun-vue",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build"
+  },
+  "dependencies": {
+    "axios": "^0.27.2",
+    "core-js": "^3.8.3",
+    "echarts": "^5.4.3",
+    "element-ui": "^2.15.14",
+    "exceljs": "^4.3.0",
+    "hot-hash-webpack-plugin": "^1.0.2",
+    "moment": "^2.29.4",
+    "nanoid": "^5.0.3",
+    "qiankun": "^2.7.5",
+    "sortablejs": "^1.15.0",
+    "vue": "^2.6.14",
+    "vue-i18n": "^8.28.2",
+    "vue-ls": "^4.2.0",
+    "vue-plugin-hiprint": "^0.0.56",
+    "vue-router": "^3.5.1",
+    "vxe-table": "^3.6.6",
+    "vxe-table-plugin-export-xlsx": "^2.2.2",
+    "webpackbar": "^5.0.2",
+    "xe-utils": "^3.5.7",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.12.16",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-router": "~5.0.0",
+    "@vue/cli-plugin-vuex": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "babel-plugin-component": "^1.1.1",
+    "compression-webpack-plugin": "^10.0.0",
+    "cross-env": "^7.0.3",
+    "element-theme-chalk": "^2.15.9",
+    "sass": "^1.32.7",
+    "sass-loader": "^12.0.0",
+    "vue-template-compiler": "^2.6.14"
+  }
+}

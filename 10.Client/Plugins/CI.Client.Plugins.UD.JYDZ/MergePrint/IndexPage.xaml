@@ -1,0 +1,201 @@
+﻿<Plugin:PagePlugin
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:controls="http://schemas.CIMOM.com/controls"
+    xmlns:Plugin="http://schemas.CIMOM.com/plugin"
+    xmlns:local="clr-namespace:CI.Client.Plugins.UD.JY.FP.Package.MergePrint"
+    x:Class="CI.Client.Plugins.UD.JY.FP.Package.MergePrint.IndexPage"  
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+	xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    dx:ThemeManager.ThemeName="Office2016White"
+    mc:Ignorable="d" 
+	Title="合箱" >
+    <Plugin:PagePlugin.Resources>
+        <ResourceDictionary>
+            <Style TargetType="{x:Type dxg:GridColumnHeader}">
+                <!--表头风格-->
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Background" Value="#FFF7F7F7" />
+                <Setter Property="BorderBrush" Value="lightgray" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </Style>
+            <Style TargetType="{x:Type dxg:GridColumn}">
+                <!--表头及行文字居中风格-->
+                <!--列头居中-->
+                <Setter Property="HorizontalHeaderContentAlignment" Value="Center"  />
+                <!--列值居中-->
+                <Setter Property="EditSettings">
+                    <Setter.Value>
+                        <dxe:TextEditSettings HorizontalContentAlignment="Center" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/Strings.zh-cn.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/CI.Controls;component/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Plugin:PagePlugin.Resources>
+    <!--ContentStart-->
+    <Grid Name="LayoutRoot"
+		Margin="3"     >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="45" />
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="330"/>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{Binding BackgroundColor}" Margin="5 5 5 0" BorderBrush="{Binding BackgroundColor}" BorderThickness="2 2 2 0"    >
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="MouseDown">
+                    <i:InvokeCommandAction Command="{Binding ClickCommand}" CommandParameter="MOUSEDOWN"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            <Grid Margin="5" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel   Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" VerticalAlignment="Center" HorizontalAlignment="Left" >
+                    <TextBlock Text="包装箱标签打印"   Foreground="White"    FontSize="18"   ></TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Grid.Column="3"   >
+                    <controls:IconButton BorderThickness="0" 
+						        Content="{DynamicResource CN_GL_REFRESH}"  Foreground="White"   Command="{Binding RefreshCommand}"       
+						        ImageSource="/CI.Controls;component/Images/ToolBar/Refresh_32x32.png"   VerticalAlignment="Center" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"  Margin="5 0 5 5"  Background="Transparent" BorderBrush="{Binding BackgroundColor}" BorderThickness="2 0 2 2"   >
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"></ColumnDefinition>
+                    <ColumnDefinition Width="300"></ColumnDefinition>
+                    <ColumnDefinition Width="100"></ColumnDefinition>
+                    <ColumnDefinition Width="300"></ColumnDefinition>
+                    <ColumnDefinition Width="200"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+
+                <StackPanel  Grid.Column="0" Orientation="Horizontal" Width="110"  Margin="10 5 0 15"     >
+                    <Label Content="内箱条码:"    FontSize="14"  VerticalAlignment="Center" HorizontalAlignment="Center"></Label>
+                </StackPanel>
+
+                <StackPanel  Grid.Column="1"  VerticalAlignment="Center" Background="Aquamarine" HorizontalAlignment="Stretch"   Margin="10 0 0 10"  >
+                    <TextBox FontSize="14"  controls:TextBoxHelper.Watermark="请扫描内箱条码"     Height="32" FontWeight="Light" Name="txt_barcode"   Text="{Binding SearchDtlContent,Mode=OneWayToSource,UpdateSourceTrigger=PropertyChanged}" BorderBrush="Gray" HorizontalAlignment="Stretch" Margin="0,0,-0.2,0" >
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding SearchDtlCommand}" 
+                                CommandParameter="ENTER"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </StackPanel>
+                
+                
+
+                <StackPanel  Grid.Row="1"  Grid.Column="0" Orientation="Horizontal" Width="110"  Margin="10 0 0 10"     >
+                    <Label Content="周   期:"    FontSize="14"  VerticalAlignment="Center" HorizontalAlignment="Center"></Label>
+                </StackPanel>
+
+                <StackPanel  Grid.Column="1"  Grid.Row="1" VerticalAlignment="Center" Background="Aquamarine" HorizontalAlignment="Stretch"   Margin="10 0 0 10"  >
+                    <TextBox FontSize="14"  controls:TextBoxHelper.Watermark="请录入周期"     Height="32" FontWeight="Light" Name="txt_Cycle"   Text="{Binding SearchDtlContent2,Mode=OneWayToSource,UpdateSourceTrigger=PropertyChanged}" BorderBrush="Gray" HorizontalAlignment="Stretch" Margin="0,0,-0.2,0" >
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding SearchDtlCommand}" 
+                                CommandParameter="ENTER"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </StackPanel>
+
+
+                <StackPanel  Grid.Column="2" Orientation="Horizontal" Width="110"  Margin="10 0 10 0"  />
+
+
+
+
+                <Label Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10 10 0 10" FontSize="15" Content="内箱-打印机："/>
+                <ComboBox Grid.Row="0" Grid.Column="3" Margin="0 0 0 0" 
+                          HorizontalAlignment="Left" VerticalAlignment="Center" Width="220"
+                          Style="{StaticResource MetroComboBox}"
+                          SelectedValue="{Binding Path=DataContext.PRINT_NAME, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                           DisplayMemberPath="CDIC_NAME" SelectedValuePath="CDIC_CODE"  SelectedIndex="0"
+                          ItemsSource="{Binding Path=DataContext.Printers, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" >
+                </ComboBox>
+
+                <Label Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="15" Margin="10 0 0 10" Content="外箱-打印机："/>
+                <ComboBox Grid.Row="1" Grid.Column="3" Margin="0 0 20 10"
+                          HorizontalAlignment="Left" VerticalAlignment="Center" Width="220"
+                          Style="{StaticResource MetroComboBox}"
+                          SelectedValue="{Binding Path=DataContext.PRINT_NAME_W, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                           DisplayMemberPath="CDIC_NAME" SelectedValuePath="CDIC_CODE"  SelectedIndex="0"
+                          ItemsSource="{Binding Path=DataContext.Printers, RelativeSource={RelativeSource AncestorType={x:Type Page}} ,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" >
+                </ComboBox>
+
+
+                <StackPanel  Grid.Column="3" VerticalAlignment="Center"  HorizontalAlignment="Stretch"   Margin="0 5 0 5" />
+
+                <StackPanel  Grid.Column="4"  Width="680" Orientation="Horizontal" VerticalAlignment="Center" Margin="0 0 0 0"    >
+                    <Button Margin="40,0,0,0" Content="关箱打印"  Style="{StaticResource KeyButtonStyle}" 
+                           Name="btnPrintPackage" Command="{Binding PrintPackageCommand}" Width="74"></Button>
+                </StackPanel>
+                <StackPanel  Grid.Column="4"  Width="580" Orientation="Horizontal" VerticalAlignment="Center" Margin="85 0 10 0"    >
+                    <Button Margin="40,0,0,0" Content="重置"  Style="{StaticResource KeyButtonStyle}" 
+                           Name="btnPrintPackage1" Command="{Binding ResetCommand}" Width="58"></Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <GroupBox Margin="5,0.2,5.6,109.6" Header="内箱条码扫描记录" FontSize="12" Grid.Row="2" Grid.RowSpan="2"  >
+          
+                <!--扫描信息-->
+                <Grid Grid.ColumnSpan="2">
+                    <dxg:GridControl   x:Name="LogGrid"     ItemsSource="{Binding ScanDatas}" >
+                        <dxg:GridControl.Columns>
+
+                        <dxg:GridColumn x:Name="CID" Visible="False"  HorizontalHeaderContentAlignment="Center"    FieldName="CID" ReadOnly="True"  
+                             Header="CID"   Width="140" FixedWidth="True" />
+                            
+                        <dxg:GridColumn x:Name="CBARCODE"   HorizontalHeaderContentAlignment="Center"    FieldName="CBARCODE" ReadOnly="True"  
+                             Header="内箱条码"   Width="140" FixedWidth="True" />
+
+                        <dxg:GridColumn x:Name="CQTY"   HorizontalHeaderContentAlignment="Center"    FieldName="CQTY" ReadOnly="True"  
+                             Header="数量"   Width="auto" FixedWidth="False" />
+
+                        <dxg:GridColumn x:Name="CORDER_NO"   HorizontalHeaderContentAlignment="Center"    FieldName="CORDER_NO" ReadOnly="True"  
+                             Header="工单编码"   Width="auto" FixedWidth="False" />
+                        <dxg:GridColumn x:Name="CCYCLE"   HorizontalHeaderContentAlignment="Center"    FieldName="CCYCLE" ReadOnly="True"  
+                            Header="周期"   Width="auto" FixedWidth="False" />
+                        <dxg:GridColumn x:Name="CBATCH_NUMBER"   HorizontalHeaderContentAlignment="Center"    FieldName="CBATCH_NUMBER" ReadOnly="True"  
+                            Header="批次号"   Width="auto" FixedWidth="False" />
+
+
+                    </dxg:GridControl.Columns>
+                        <dxg:GridControl.View>
+                            <dxg:TableView x:Name="Logview" AutoWidth="True"   ShowGroupPanel="false"  AllowEditing="False" AllowGrouping="False" AllowColumnFiltering="False" AllowPerPixelScrolling="False" AllowScrollHeaders="False" ShowAutoFilterRow="False" 
+                               AllowFixedColumnMenu="False" UseEvenRowBackground="True"/>
+                        </dxg:GridControl.View>
+                    </dxg:GridControl>
+                </Grid>
+              
+
+
+
+
+
+        </GroupBox>
+
+    </Grid>
+
+</Plugin:PagePlugin>

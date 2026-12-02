@@ -1,0 +1,47 @@
+.container {
+  display: flex; //弹性布局
+  flex-direction: column; //垂直排列
+  //height: 100%;
+}
+
+.top_div {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 10px;
+}
+
+.div {
+  display: flex;
+  flex-direction: row;
+  padding-top: 8px;
+  align-items: center;
+  align-content: center;
+}
+.bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around; //内容排列
+  position: fixed; //绝对定位
+  width: 100%;
+  bottom: 5px; //距离底部
+}
+
+.button {
+  width: 40%;
+  height: 40px;
+}
+.panel_title {
+  display: flex;
+  justify-content: center;
+  font-size: 14;
+  font-weight: bold;
+  width: 100%;
+}
+.spin {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.05);
+  background-color: aquamarine;
+}

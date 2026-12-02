@@ -1,0 +1,287 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.UD.WLC</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.UD.WLC.InstrumentController">
+            <summary>
+            仪器信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.InstrumentSelectDatas(System.String,System.String,System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Int32,System.Int32)">
+            <summary>
+            仪器信息查询
+            </summary>
+            <param name="calibrationType"></param>
+            <param name="condition"></param>
+            <param name="inspectResult"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.GetInSpectDatas(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            检验记录查询
+            </summary>
+            <param name="toolID"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.InstrumentInsertDatas(System.Collections.Generic.List{CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL})">
+            <summary>
+            仪器信息新增
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.InstrumentUpdateDatas(CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL)">
+            <summary>
+            仪器信息更新
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.GetDictionaryAllDatas(System.String)">
+            <summary>
+            获取数据字典（检定方式下拉框）
+            </summary>
+            <param name="parent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.InspectInsertDatas(System.Collections.Generic.List{CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL})">
+            <summary>
+            仪器检验接口
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.InspectImportDatas(System.Collections.Generic.List{CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL})">
+            <summary>
+            仪器检验导入
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.UD.WLC.InstrumentController.DeleteDatas(CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL)">
+            <summary>
+            删除
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.WLC.Controllers.SpcController">
+            <summary>
+            SPC服务
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL">
+            <summary>
+            仪器信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CTOOL_NO">
+            <summary>
+            仪器编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CTOOL_NAME">
+            <summary>
+            仪器名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CTOOL_SPEC">
+            <summary>
+            型号规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CFACTORY_CODE">
+            <summary>
+            出厂编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CACCURACY">
+            <summary>
+            精度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CMEASURING_RANGE">
+            <summary>
+            测量范围
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CMANUFACTURERS">
+            <summary>
+            制造厂商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CLOCATION">
+            <summary>
+            存放地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CUSE_USER">
+            <summary>
+            使用人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CUSE_DEPARTMENT">
+            <summary>
+            使用部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CCALIBRATION_TYPE">
+            <summary>
+            检定方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CINSPECT_CYCLE">
+            <summary>
+            检定周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CCYCLE_UNIT">
+            <summary>
+            周期单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CSTART_DATE">
+            <summary>
+            启用日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CEFFECTIVE_DATE">
+            <summary>
+            有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CINSPECT_DATE">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CINSPECT_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CINSPECT_RESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CNEXT_INSPECT_DATE">
+            <summary>
+            下次检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CSCRAP_DATE">
+            <summary>
+            报废日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CBUY_DATE">
+            <summary>
+            购买日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL.CSCRAP_REASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL_INSPECT">
+            <summary>
+            仪器检验记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL_INSPECT.CTOOL_ID">
+            <summary>
+            仪器ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL_INSPECT.CINSPECT_DATE">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL_INSPECT.CINSPECT_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL_INSPECT.CINSPECT_RESULT">
+            <summary>
+            检验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL_INSPECT.CINSPECT_VALUE">
+            <summary>
+            检验值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.TBL_SMT_TOOL_INSPECT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC.CCRITIAL_CONTROL">
+            <summary>
+            是否关键控制项
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC.CSPECIFICATION_UP_LIMIT">
+            <summary>
+            规格上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC.CSPECIFICATION_LOW_LIMIT">
+            <summary>
+            规格下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_UP_LIMIT">
+            <summary>
+            上控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_MIDDLE">
+            <summary>
+            上控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_LOW_LIMIT">
+            <summary>
+            上控制图管制下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_UP_LIMIT">
+            <summary>
+            下控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_MIDDLE">
+            <summary>
+            下控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.UD.WLC.Models.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_LOW_LIMIT">
+            <summary>
+            下控制图管制下限
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.UD.WLC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

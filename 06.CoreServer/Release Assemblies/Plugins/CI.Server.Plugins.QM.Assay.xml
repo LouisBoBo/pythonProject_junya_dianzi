@@ -1,0 +1,1274 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.Assay</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssayAuditController.GetAuditData(System.Int64,System.Int64,System.Int32,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            审核列表:只获取待审核状态数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssayAuditController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG})">
+            <summary>
+            化验记录审核接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssayReceiveController.GetReceiveData(System.Int64,System.Int64,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            接收列表:只获取审核通过数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssayReceiveController.SaveReceiveData(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG})">
+            <summary>
+            化验记录审核接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.SampleSubmit(CI.Server.Plugins.QM.Assay.TBL_QM_SAMPLE_LOG)">
+            <summary>
+            药水取样提交数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.SampleSubmitList(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.TBL_QM_SAMPLE_LOG})">
+            <summary>
+            药水取样批量提交数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.GetInfoBySampleBarcode(System.String)">
+            <summary>
+            扫描取样容器条码获取信息
+            </summary>
+            <param name="sampleBarcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.GetTask(System.String)">
+            <summary>
+            通过药水缸获取任务
+            </summary>
+            <param name="medicineTankNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.GetTaskTempItems(System.String)">
+            <summary>
+            根据任务Id获取项目
+            </summary>
+            <param name="taskIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.Save(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.WS_OBJ})">
+            <summary>
+            保存化验数据
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.SaveTimeOut(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.WS_OBJ})">
+            <summary>
+            保存超时的化验任务化验数据
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.SaveProcessInfo(CI.Server.Plugins.QM.Assay.PROCESS_INFO)">
+            <summary>
+            更新工艺维护信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.AssaySubmitController.AddRecheck(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG})">
+            <summary>
+            手工创建复检任务
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.FrequencyController.GetAllData(System.String)">
+            <summary>
+            化验频次查询
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.FrequencyController.Add(CI.Server.Plugins.QM.Assay.TBL_QM_FREQUENCY)">
+            <summary>
+            化验频次信息
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.FrequencyController.Delete(CI.Server.Plugins.QM.Assay.TBL_QM_FREQUENCY)">
+            <summary>
+            化验频次删除
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.MedicineTankController.GetMedicineTank(System.String,System.Int64,System.Int32,System.Int32)">
+            <summary>
+            药水缸信息查询
+            </summary>
+            <param name="condition"></param>
+            <param name="wcId"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.MedicineTankController.GetMtLikeDataByWc(System.Int64,System.String,System.Int32)">
+            <summary>
+            获取药水缸信息
+            </summary>
+            <param name="wcId"></param>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.MedicineTankController.GetWcLikeData(System.String,System.Int32)">
+            <summary>
+            获取药水缸工作中心
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.MedicineTankController.GetItemDataByMt(System.Int64,System.String)">
+            <summary>
+            通过药水缸获取项目
+            </summary>
+            <param name="mtId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.MedicineTankController.GetMtByNo(System.String)">
+            <summary>
+            扫描药水缸条码获取信息
+            </summary>
+            <param name="mtNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.MedicineTankController.GetWcDatas(System.String,System.Int32)">
+            <summary>
+            获取药水缸设备
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.RDController">
+            <summary>
+            化验研发任务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.GetTaskDatas(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取研发化验数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endtime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.GetTaskItems(System.Int64)">
+            <summary>
+            获取任务项目详情
+            </summary>
+            <param name="logId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.AddTask(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.AddData})">
+            <summary>
+            新增研发化验
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.UpdateTask(System.Collections.Generic.List{CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM})">
+            <summary>
+            更新研发化验数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.DeleteTask(CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG)">
+            <summary>
+            删除研发化验数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.GetMedicines(System.String,System.Int32)">
+            <summary>
+            获取药水缸下拉框数据
+            </summary>
+            <param name="condition">查询关键词</param>
+            <param name="number">数量</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.GetItems(System.Int64)">
+            <summary>
+            根据药水缸获取项目
+            </summary>
+            <param name="medicineId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.RDController.GetItemDatas(System.Int64,System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            研发化验化验项目查询接口
+            </summary>
+            <param name="wcId">工作中心ID</param>
+            <param name="mtId">药水缸ID</param>
+            <param name="itemName">项目名称</param>
+            <param name="startDt">开始时间</param>
+            <param name="endDt">结束时间</param>
+            <param name="pageIndex">分页</param>
+            <param name="pageSize">分页大小</param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.AddData">
+            <summary>
+            手动任务提交参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.AddData.CMEDICINE_TANK_ID">
+            <summary>
+            药水缸ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.AddData.CTEMPLATE_ITEM_ID">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.AddData.CTEMPLATE_ITEM_CODE">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.AddData.CTEMPLATE_ITEM_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.AddData.CTEMPLATE_ITEM_DESC">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.AddData.CINPUT_VALUE">
+            <summary>
+            化验值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.AddData.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetAllData(System.Int64,System.Int64,System.Int32,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            web/app  化验任务查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetAppLogData(System.Int64,System.Int64,System.Int32,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            APP药水化验历史记录查询
+            </summary>
+            <param name="wcId"></param>
+            <param name="mtId"></param>
+            <param name="taskStatus"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="totalCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetAssayLogItem(System.Int64)">
+            <summary>
+            化验项目详情
+            </summary>
+            <param name="assayId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetItemData(System.Int64,System.Int64,System.Int32,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            化验项目查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.ConvertStatus(System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.Nullable{System.Int32},System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.Nullable{System.Decimal})">
+            <summary>
+            状态转换
+            </summary>
+            <param name="retestValue">复测值</param>
+            <param name="inputValue">化验值</param>
+            <param name="result">结果</param>
+            <param name="alarmMinValue">警示最小值</param>
+            <param name="alarmMaxValue">警示最大值</param>
+            <param name="standardMinValue">工艺最小值</param>
+            <param name="standardMaxValue">工艺最大值</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetDetailItem(System.String,System.Int32,System.String)">
+            <summary>
+            获取超管控、超工艺检验详情
+            </summary>
+            <param name="wc_no"></param>
+            <param name="type">1、超管控范围，2、超工艺范围</param>
+            <param name="date"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetSampleData(System.Int64,System.Int64,System.Int32,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            药水取样查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetWaitAssayData(System.Int64,System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            药水化验列表：只获取待执行的任务
+            </summary>
+            <param name="wcId"></param>
+            <param name="mtId"></param>
+            <param name="template"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetMedicineReport(System.String,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            药水分析统计
+            </summary>
+            <param name="wcNo">0表示所有车间</param>
+            <param name="StartTime"></param>
+            <param name="EndTime"></param>
+            <param name="CIS_OPEN_LINE">0:查询所有 1:常规分析(N) 2:开线前分析(Y)</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.SaveRetest(CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM)">
+            <summary>
+            保存复测结果
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetEditData(System.Int64,System.Int64,System.Int32,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            化验记录修改
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.SaveEditData(CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM)">
+            <summary>
+            化验记录修改
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetAssayItemReport(System.String,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            药水分析走势图
+            </summary>
+            <param name="itemCode"></param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+             /// <param name="cisOpenLine">0:查询所有 1:常规分析(N) 2:开线前分析(Y)</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetAssayLineReport(CI.Server.Plugins.QM.Assay.Models.GET_ASSAY_LINE_REPORT)">
+            <summary>
+            药水分析走势图
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetLineData(System.String)">
+            <summary>
+            获取线体编码
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetRetestList(System.Int64)">
+            <summary>
+            复测记录查询
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetAssayItem(System.Int64)">
+            <summary>
+            通过药水缸ID获取化验项目
+            </summary>
+            <param name="medicineTankId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetPassRate(System.Int64,System.DateTime,System.DateTime,System.Int32)">
+            <summary>
+            药水分析合格率
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetNGRateItem(System.Int64,System.DateTime,System.Int32)">
+            <summary>
+            药水分析不合格项目详细
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetPassRateJYDZ(System.Int64,System.DateTime,System.DateTime,System.Int32)">
+            <summary>
+            药水分析合格率
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.SaveRetest_Again(CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM)">
+            <summary>
+            保存审核复测结果
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetRetestList_Again(System.Int64)">
+            <summary>
+            审核复测记录查询
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.GetItemDatas(System.Int64,System.Int64,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            药水添加确认
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.Controllers.ReportController.CheckItems(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.VW_QM_ASSAY_ITEM})">
+            <summary>
+            药水添加确认接口
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.GetAllData(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取所有模板数据
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.Import(CI.Server.Plugins.QM.Assay.IMPORT_OBJ)">
+            <summary>
+            模板导入
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.DelTemplateById(System.Int64)">
+            <summary>
+            模板删除
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.GetItemByMainCid(System.Int64)">
+            <summary>
+            获取模板升级记录-项目信息
+            </summary>
+            <param name="cid">主表CID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.TemplateChange(CI.Server.Plugins.QM.Assay.IMPORT_OBJ)">
+            <summary>
+            模板版本升级
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.GetAuditData(System.String,System.Int32,System.Int32)">
+            <summary>
+            模板审核列表:只获取待审核状态数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_CHANGE})">
+            <summary>
+            模板审核
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.GetChangeLog(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取模板升级记录
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.Assay.TemplateController.GetTemplate(System.String,System.Int32)">
+            <summary>
+            获取模板下拉框
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.Enums.ResultStatus">
+            <summary>
+            结果状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.GET_ASSAY_LINE_REPORT.itemCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.GET_ASSAY_LINE_REPORT.wcID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.GET_ASSAY_LINE_REPORT.startDt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.GET_ASSAY_LINE_REPORT.endDt">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.GET_ASSAY_LINE_REPORT.cisOpenLine">
+            <summary>
+            0:查询所有 1:常规分析(N) 2:开线前分析(Y)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_CODE">
+            <summary>
+            字典代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_NAME">
+            <summary>
+            字典名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_DESC">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_TYPE">
+            <summary>
+            字典类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_VALUE">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_VALUE_EX">
+            <summary>
+            字典值扩展
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_TYPE">
+            <summary>
+            字典值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CDIC_GROUP_VALUE_EXPRESSION">
+            <summary>
+            字典值表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CSEQ">
+            <summary>
+            字典在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CPARENT">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CPARENT_DIC_ID">
+            <summary>
+            父字典ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CCODE_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CNAME_PATH">
+            <summary>
+            字典描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CIS_CATEGORY">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.Models.TBL_SYS_DICTIONARY.CIS_DEFAULT">
+            <summary>
+            是否默认
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.TBL_MSG_GROUP">
+            <summary>
+            消息群组
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_GROUP.CGROUP_CODE">
+            <summary>
+            群组编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_GROUP.CGROUP_NAME">
+            <summary>
+            群组名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_GROUP.CGROUP_DESC">
+            <summary>
+            群组描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.TBL_MSG_GROUP_USER">
+            <summary>
+            消息群组和用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_GROUP_USER.CUSER_ID">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_GROUP_USER.CGROUP_ID">
+            <summary>
+            群组ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.TBL_MSG_USER">
+            <summary>
+            消息推送用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_USER.CACCOUNT">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_USER.CUSER_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_MSG_USER.CUSER_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE.CTEMP_CONTROL_CODE">
+            <summary>
+            文件管控编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_CHANGE.CTEMP_CONTROL_CODE">
+            <summary>
+            文件管控编号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM">
+            <summary>
+            TBL_NP_TEMPLATE_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CTEMPLATE_ITEM_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CTEMPLATE_ITEM_DESC">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CTEMPLATE_ITEM_TAG">
+            <summary>
+            项目分组标签
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSTANDARD_VALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_SHOW_STANDARD">
+            <summary>
+            是否显示标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CDEVIATION_TYPE">
+            <summary>
+            偏差类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSTANDARD_MAX_VALUE">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSTANDARD_MAX_ALLOW">
+            <summary>
+            上限允许等于
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSTANDARD_MIN_VALUE">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSTANDARD_MIN_ALLOW">
+            <summary>
+            下限允许等于
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CALARM_MAX_VALUE">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CALARM_MIN_VALUE">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CDEFAULT_VALUE_TYPE">
+            <summary>
+            默认值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CDEFAULT_VALUE">
+            <summary>
+            默认值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CINPUT_TYPE">
+            <summary>
+            录入类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CLIST_SOURCE_TYPE">
+            <summary>
+            数据项来源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CLIST_SOURCE">
+            <summary>
+            数据项来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_MUST">
+            <summary>
+            是否必填项
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_KEY_ITEM">
+            <summary>
+            是否关键项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_CHECK_RESULT">
+            <summary>
+            是否校验结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CCHECK_WAY">
+            <summary>
+            校验方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CCHECK_CONTENT">
+            <summary>
+            校验内容
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CITEM_FREQ_PERIOD_ID">
+            <summary>
+            项目频次ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CTOOL_ID">
+            <summary>
+            工具ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_PHYSICS_LAB">
+            <summary>
+            是够物理实验室项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_CHEMISTAY_LAB">
+            <summary>
+            是否化验项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CFORMULA">
+            <summary>
+            补加量公式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSUM_FIELD">
+            <summary>
+            求和值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CINPUT_FORMULA">
+            <summary>
+            结果值公式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.UPPER_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.LOWER_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_SHOW_TOLERANCE">
+            <summary>
+            是否显示公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CSTANDRAD_SOURCE">
+            <summary>
+            标准值来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CINPUT_COUNT">
+            <summary>
+            录入数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CIS_COMPUTE_ITEM">
+            <summary>
+            是否计算项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CCOMPUTE_ITEM_A">
+            <summary>
+            计算项目A
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CCOMPUTE_SYMBOL">
+            <summary>
+            计算符号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CCOMPUTE_ITEM_B">
+            <summary>
+            计算项目B
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_NP_TEMPLATE_ITEM.CUNIT_CONVERSION_CONSTANT">
+            <summary>
+            单位转换常量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG.CASSAY_RESULT">
+            <summary>
+            1正常、2异常
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CASSAY_LOG_ID">
+            <summary>
+            化验主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            项目编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CTEMPLATE_ITEM_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CTEMPLATE_ITEM_DESC">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSEQ">
+            <summary>
+            顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CTEMPLATE_ITEM_TAG">
+            <summary>
+            项目标签
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSTANDARD_VALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSTANDARD_MAX_VALUE">
+            <summary>
+            标准值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSTANDARD_MAX_ALLOW">
+            <summary>
+            是否允许等于上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSTANDARD_MIN_VALUE">
+            <summary>
+            标准值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSTANDARD_MIN_ALLOW">
+            <summary>
+            是否允许等于下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CALARM_MAX_VALUE">
+            <summary>
+            预警值上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CALARM_MIN_VALUE">
+            <summary>
+            预警值下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CITEM_FREQ_ID">
+            <summary>
+            任务频率ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CIS_CHECK_RESULT">
+            <summary>
+            是否校验
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CINPUT_TYPE">
+            <summary>
+            录入框类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CLIST_SOURCE_TYPE">
+            <summary>
+            下拉框数据源类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CLIST_SOURCE">
+            <summary>
+            下拉框数据源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CCHECK_WAY">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CCHECK_CONTENT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CINPUT_VALUE">
+            <summary>
+            录入值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CRESULT">
+            <summary>
+            结果：0不合格、1合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CFORMULA">
+            <summary>
+            补加量公司
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CREPLENISHMENT">
+            <summary>
+            补加量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CINPUT_FORMULA">
+            <summary>
+            结果值计算公式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CSTART_VALUE">
+            <summary>
+            始值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CEND_VALUE">
+            <summary>
+            终值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CTITRATION_VALUE">
+            <summary>
+            滴定值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CPROCESS_INFO">
+            <summary>
+            原因分析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CCORRECTIVE_ACTION">
+            <summary>
+            纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CRETEST_VALUE">
+            <summary>
+            复测值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CRETEST_USER">
+            <summary>
+            复测人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CRETEST_TIME">
+            <summary>
+            复测时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_LOG_ITEM.CRETEST_RESULT">
+            <summary>
+            复测结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.Assay.TBL_QM_ASSAY_RETEST.CRETEST_RESULT">
+            <summary>
+            复测结果
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.Assay.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG">
+            <summary>
+            研发化验任务表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CTASK_NO">
+            <summary>
+            任务编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CWC_NO">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CWC_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CTEMPLATE_CODE">
+            <summary>
+            模板编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CTEMPLATE_NAME">
+            <summary>
+            模板名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CMEDICINE_TANK_ID">
+            <summary>
+            药水缸ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CMEDICINE_TANK_NO">
+            <summary>
+            药水缸编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CMEDICINE_TANK_NAME">
+            <summary>
+            药水缸名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CTASK_STATUS">
+            <summary>
+            任务状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CASSAY_USER">
+            <summary>
+            化验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CASSAY_TIME">
+            <summary>
+            化验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CCHECK_STATUS">
+            <summary>
+            确认状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CCHECK_REMARK">
+            <summary>
+            确认备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CCHECK_USER">
+            <summary>
+            确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CCHECK_TIME">
+            <summary>
+            确认时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM">
+            <summary>
+            研发化验任务项目表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CASSAY_RD_LOG_ID">
+            <summary>
+            任务ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CTEMPLATE_ITEM_ID">
+            <summary>
+            项目ID 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CTEMPLATE_ITEM_CODE">
+            <summary>
+            项目编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CTEMPLATE_ITEM_NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CTEMPLATE_ITEM_DESC">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CSEQ">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CINPUT_VALUE">
+            <summary>
+            录入值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.TBL_QM_ASSAY_RD_LOG_ITEM.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+    </members>
+</doc>

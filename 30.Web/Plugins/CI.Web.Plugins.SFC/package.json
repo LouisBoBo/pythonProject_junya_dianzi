@@ -1,0 +1,50 @@
+{
+  "name": "SFC-vue",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build"
+  },
+  "dependencies": {
+    "axios": "^0.27.2",
+    "browser-md5-file": "^1.1.1",
+    "clipboard": "^2.0.11",
+    "core-js": "^3.8.3",
+    "dayjs": "^1.11.11",
+    "element-ui": "^2.15.9",
+    "hot-hash-webpack-plugin": "^1.0.2",
+    "moment": "^2.30.1",
+    "sortablejs": "^1.15.0",
+    "table-excel": "^2.0.5",
+    "v-contextmenu": "^2.9.0",
+    "vue": "^2.6.14",
+    "vue-fragment": "^1.6.0",
+    "vue-i18n": "^8.28.2",
+    "vue-particles": "^1.0.9",
+    "vue-router": "^3.5.1",
+    "vue-runtime-helpers": "^1.1.2",
+    "vuex": "^3.6.2",
+    "vxe-table": "^3.6.9",
+    "vxe-table-plugin-export-xlsx": "^2.2.2",
+    "webpackbar": "^5.0.2",
+    "xe-utils": "^3.5.7",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.12.16",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-router": "~5.0.0",
+    "@vue/cli-plugin-vuex": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "babel-plugin-component": "^1.1.1",
+    "compression-webpack-plugin": "^10.0.0",
+    "cross-env": "^7.0.3",
+    "element-theme-chalk": "^2.15.9",
+    "file-loader": "^6.2.0",
+    "sass": "^1.32.7",
+    "sass-loader": "^12.0.0",
+    "vue-template-compiler": "^2.6.14"
+  }
+}

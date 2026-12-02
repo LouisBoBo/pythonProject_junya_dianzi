@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.Auth.Catl</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.Test.CatlAuthController.LoginAsync(CI.Server.Plugins.Auth.Catl.Dto.CatlAuthLoginRequest)">
+            <summary>
+            前端发起授权请求后，轮训登录
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Test.CatlAuthController.EntranceAsync(System.String)">
+            <summary>
+            前端授权入口
+            </summary>
+            <param name="state"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.Test.CatlAuthController.CallBackAsync(System.String)">
+            <summary>
+            catl 回调返回code
+            </summary>
+            <param name="code"></param>
+            <param name="state"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

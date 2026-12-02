@@ -1,0 +1,550 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.PCB.Package</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.PCB.Package.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.CommonController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.CommonController.GetMoDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取工单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.CommonController.GetAllProcessDatas(System.String)">
+            <summary>
+            获取所有工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.CommonController.GetAllCustomerDatas(System.String)">
+            <summary>
+            获取所有客户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.CommonController.GetOrderByItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            包装根据产品型号查询工单列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.Package.LabelTemplateController">
+            <summary>
+            标签模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.LabelTemplateController.GetAllTemplateDatas(System.String)">
+            <summary>
+            获取所有标签模板
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.LabelTemplateController.GetTemplateCustomer(System.Int64,System.String)">
+            <summary>
+            标签模板关联客户
+            </summary>
+            <param name="templateId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.LabelTemplateController.GetTemplateItem(System.Int64,System.String)">
+            <summary>
+            标签模板关联产品
+            </summary>
+            <param name="templateId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.LabelTemplateController.AddCustomer(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_LABEL_LINK)">
+            <summary>
+            新增客户
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.LabelTemplateController.AddItem(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_LABEL_LINK)">
+            <summary>
+            新增产品
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.LabelTemplateController.DeleteCustomer(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_LABEL_LINK)">
+            <summary>
+            移除客户
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.LabelTemplateController.DeleteItem(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_LABEL_LINK)">
+            <summary>
+            移除产品
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.Package.PackagePrintController">
+            <summary>
+            包装打印服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetInfo(System.String,System.Int64)">
+            <summary>
+            离线打印：扫描工单获取信息
+            </summary>
+            <param name="orderNo"></param>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetInfo_JYDZ(System.String,System.Int64)">
+            <summary>
+            离线打印：扫描工单获取信息
+            </summary>
+            <param name="orderNo"></param>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.OfflinePrint_JYDZ(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE)">
+            <summary>
+            离线打印
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetInfo_LNDT(System.String,System.Int64)">
+            <summary>
+            离线打印：扫描工单获取信息
+            </summary>
+            <param name="orderNo"></param>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.OfflinePrint_LNDT(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE)">
+            <summary>
+            离线打印
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.OfflinePrint(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE)">
+            <summary>
+            离线打印
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.InnerBoxPrint(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE)">
+            <summary>
+            内箱标签打印
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetPackageRule(System.String,System.Int64)">
+            <summary>
+            外箱标签打印：通过内箱条码获取数据
+            </summary>
+            <param name="barcode"></param>
+            <param name="ruleId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.OuterBoxPrint(System.Collections.Generic.List{CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE})">
+            <summary>
+            外箱标签打印
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetLabelTemplate(System.String,System.Nullable{System.Int64},System.String)">
+            <summary>
+            获取打印标签模板
+            </summary>
+            <param name="labelTemplateType"></param>
+            <param name="itemId"></param>
+            <param name="customerCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetBarcode_N(System.String)">
+            <summary>
+            根据内箱获取信息
+            </summary>
+            <param name="Barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.OuterBoxPrintAll(System.Collections.Generic.List{CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE})">
+            <summary>
+            WPF外箱标签打印 接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.ScrapBox(System.Collections.Generic.List{CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE})">
+            <summary>
+            报废
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.MergeBoxPrint(System.Collections.Generic.List{CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE})">
+            <summary>
+            合箱
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.UnpackingBoxPrint(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE)">
+            <summary>
+            拆箱
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GeneratePrint(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE)">
+            <summary>
+            生成条码
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.PrintPackage(System.Collections.Generic.List{CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE})">
+            <summary>
+            打印条码新增
+            </summary>
+            <param name="ListModel"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetPACKAGE_VARIABLE(System.Int64,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            获取打印参数
+            </summary>
+            <param name="packageOutId"></param>
+            <param name="orderId"></param>
+            <param name="itemId"></param>
+            <param name="cycle"></param>
+            <param name="lotNo"></param>
+            <param name="packageDate"></param>
+            <param name="remark"></param>
+            <param name="cqty"></param>
+            <param name="cbarcode"></param>
+            <param name="Batch_Number"></param>
+            <param name="xout"></param>
+            <param name="cproduction_date"></param>
+            <param name="cps_datetime"></param>
+            <param name="EXPAND1"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetSFC_PACKAGE_RULENO(System.Int64)">
+            <summary>
+            获取流水号字段
+            </summary>
+            <param name="itemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetSFC_PACKAGE_RULE(System.Int64,System.String,System.String)">
+            <summary>
+            获取编码规则变量
+            </summary>
+            <param name="ruleID"></param>
+            <param name="orderNo"></param>
+            <param name="cycle"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetSFC_PACKAGE_RULEJYDZ(System.Int64,System.String,System.String,System.String)">
+            <summary>
+            获取编码规则变量
+            </summary>
+            <param name="ruleID"></param>
+            <param name="orderNo"></param>
+            <param name="cycle"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetLineQty(System.String)">
+            <summary>
+            根据多个工单查询在线数量
+            </summary>
+            <param name="OrderNoS"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetPrintQty(System.String)">
+            <summary>
+            根据选择工单查询已打印的数量
+            </summary>
+            <param name="OrderNoS"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackagePrintController.GetRule_Id(System.Int64,System.Int64)">
+            <summary>
+            根据配置规则ID
+            </summary>
+            <param name="CITEM_ID"></param>
+            <param name="CITEM_RULE_TYPE"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.Package.PackageRuleController">
+            <summary>
+            包装规则
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.GetAllDatas(System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            包装规则查询
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.AddData(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE)">
+            <summary>
+            新增包装规则
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.UpdateData(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE)">
+            <summary>
+            更新包装规则
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.DeleteData(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE)">
+            <summary>
+            删除包装规则
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.Import(System.Collections.Generic.List{CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE})">
+            <summary>
+            导入包装规则
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.GetItemDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取未关联的产品数据
+            </summary>
+            <param name="packageId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.GetSelectItemDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取已关联产品数据
+            </summary>
+            <param name="packageId"></param>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.GetCustomerDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取未关联的客户数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.GetSelectCustomerDatas(System.Int64,System.String,System.Int32,System.Int32)">
+            <summary>
+            获取已关联客户数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.PackageRuleController.Save(System.Collections.Generic.List{CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE_LINK})">
+            <summary>
+            保存包装规则关联数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.Package.ReportController">
+            <summary>
+            包装报表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.ReportController.GetAllDatas(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            包装查询
+            </summary>
+            <param name="orderNo"></param>
+            <param name="moLot"></param>
+            <param name="itemNo"></param>
+            <param name="outerBox"></param>
+            <param name="innerBox"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.ReportController.GetAllDatasJYDZ(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            包装查询
+            </summary>
+            <param name="orderNo"></param>
+            <param name="moLot"></param>
+            <param name="itemNo"></param>
+            <param name="outerBox"></param>
+            <param name="innerBox"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.ReportController.GetAllDatas_WPF(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            包装查询
+            </summary>
+            <param name="orderNo"></param>
+            <param name="moLot"></param>
+            <param name="itemNo"></param>
+            <param name="outerBox"></param>
+            <param name="innerBox"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.Package.UnboxingController">
+            <summary>
+            包装拆箱
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.UnboxingController.GetBarcodeData(System.String)">
+            <summary>
+            包装拆箱
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.Package.UnboxingController.BarcodeUnboxing(CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE)">
+            <summary>
+            条码拆分
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE.CSTATUS">
+            <summary>
+            状态，来源数据字典
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE.CSPLIT_DATETIME">
+            <summary>
+            拆分时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CRULE_NAME">
+            <summary>
+            规则名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CIS_MULTI_ITEM">
+            <summary>
+            是否混产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CIS_MULTI_ORDER">
+            <summary>
+            是否混工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CIS_MULTI_CYCLE">
+            <summary>
+            是否混周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CIS_MULTI_LOT">
+            <summary>
+            是否混批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CIS_MULTI_X">
+            <summary>
+            是否混叉位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CLEN">
+            <summary>
+            长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CWIDTH">
+            <summary>
+            宽
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CHEIGHT">
+            <summary>
+            高
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CPKG_WEIGHT">
+            <summary>
+            净重
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CTOTAL_WEIGHT">
+            <summary>
+            毛重
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CDEVIATION">
+            <summary>
+            误差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CMAX_QTY">
+            <summary>
+            每箱标准数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CMIN_QTY">
+            <summary>
+            单包数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CBOX_TYPE">
+            <summary>
+            纸箱类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CFAIL_RULE">
+            <summary>
+            叉位运算规则
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.Package.TBL_SFC_PACKAGE_RULE.CBOX_WEIGHT">
+            <summary>
+            隔板重量
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.Package.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

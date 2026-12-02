@@ -1,0 +1,181 @@
+﻿<Plugin:WindowPlugin
+    x:Class="CI.Client.Plugins.UD.JY.FP.Package.OffPackage.SelectCustomerPOWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+   xmlns:Plugin="http://schemas.CIMOM.com/plugin"
+    xmlns:metro="http://schemas.CIMOM.com/controls"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:controls="http://schemas.CIMOM.com/controls"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" 
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"    
+    dx:ThemeManager.ThemeName="Office2016White"
+    Height="450" Width="761">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/Strings.zh-cn.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/CI.Controls;component/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <!--ContentStart-->
+    <Grid Name="LayoutRoot"  >
+        <Border Name="outBorder"   BorderBrush="#cdcdcd"  BorderThickness="0"  >
+            <Grid  Background="{StaticResource DialogBackground}"   >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"></RowDefinition>
+                    <RowDefinition Height="45"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="5"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="{StaticResource MenuModuleBackground}" BorderBrush="#cdcdcd" BorderThickness="0,0,0,1" Margin="0,0,0.4,0.2"   >
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="MouseDown">
+                            <i:InvokeCommandAction Command="{Binding ClickCommand}" CommandParameter="MOUSEDOWN"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel   Orientation="Horizontal" Grid.Row="0" Grid.Column="0">
+                            <TextBlock Text="产品"   Foreground="{StaticResource  TitleForeground}"  VerticalAlignment="Center" HorizontalAlignment="Left"  FontSize="13" Margin="5,0,0,0"></TextBlock>
+                        </StackPanel>
+
+                        <!--<TextBlock Margin="450 11 0 10">客户PO：</TextBlock>
+                        <TextBox  Grid.Column="1"  Margin="0.4,8,0,0.4" HorizontalAlignment="Left" Text="{Binding Path=DataContext.Customer_Desc, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                         VerticalAlignment="Center" FontSize="12" Width="98" Height="20"/>-->
+
+
+                        <StackPanel Orientation="Horizontal" Grid.Column="3" Margin="1">
+                            <metro:IconButton BorderThickness="0" ToolTip="最小化"  Visibility="Collapsed"   CommandParameter="BTNMIN"
+                                Margin="0"  Background="Transparent" Style="{StaticResource WindowIconButton }"
+						        Content=""     Command="{Binding ClickCommand}"  VerticalAlignment="Center" HorizontalAlignment="Center"
+						        ImageSource="/CI.Controls;component/Images/Logo/Min.png"
+                                />
+                            <metro:IconButton BorderThickness="0" ToolTip="最大化"  Visibility="Collapsed" CommandParameter="BTNMAX"
+                                Margin="0"  Background="Transparent" Style="{StaticResource WindowIconButton }"
+						        Content=""     Command="{Binding ClickCommand}"  VerticalAlignment="Center" HorizontalAlignment="Center"
+						        ImageSource="/CI.Controls;component/Images/Logo/Max.png"
+                                />
+                            <metro:IconButton BorderThickness="0" ToolTip="关闭" CommandParameter="BTNCLOSE"
+                                Margin="0"  Background="Transparent" Style="{StaticResource WindowIconButton }"
+						        Content=""     Command="{Binding ClickCommand}"  VerticalAlignment="Center" HorizontalAlignment="Center"
+						        ImageSource="/CI.Controls;component/Images/Logo/Close.png"
+                                />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Row="1"  Orientation="Horizontal" HorizontalAlignment="Right"  Width="165" Height="45" Margin="0,0.143,0.429,0" >
+                    <TextBox
+                Width="161"
+			    x:Name="txtSearch1"                 
+                Text="{Binding Customer_DescS, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"                
+ 				controls:TextBoxHelper.Watermark="可输入产品编码" 
+                Style="{StaticResource SearchMetroTextBox}"
+                controls:TextBoxHelper.ButtonCommand="{Binding QueryCustomersCommand}" 
+                     Height="30" RenderTransformOrigin="0.5,0.5">
+                        <TextBox.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform/>
+                                <SkewTransform/>
+                                <RotateTransform Angle="-0.168"/>
+                                <TranslateTransform/>
+                            </TransformGroup>
+                        </TextBox.RenderTransform>
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding QueryCustomersCommand}" 
+                        CommandParameter="{Binding Text, RelativeSource={RelativeSource AncestorType={x:Type TextBox}}}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </StackPanel>
+
+
+                <Grid Grid.Row="2"  >
+                    <dxg:GridControl x:Name="dataGridMain"  ItemsSource="{Binding Datas}" SelectedItem="{Binding SelectData}"
+                 
+                  HorizontalContentAlignment="Center" 
+                 SelectionMode="Row" >
+                        <dxg:GridControl.InputBindings>
+                            <MouseBinding  Gesture="LeftDoubleClick" Command="{Binding CommitCommand}" CommandParameter="{Binding ElementName=grid1, Path=SelectedItem}"/>
+                        </dxg:GridControl.InputBindings>
+
+                        <dxg:GridControl.Columns>
+
+                            <!--<dxg:GridColumn x:Name="CheckData"  HorizontalHeaderContentAlignment="Center" FieldName="选择" ReadOnly="True" AllowColumnFiltering="False"  Header="{Binding DataContext.IsSelectedAll}" Width="35"   FixedWidth="False"  >
+                                --><!--<dxg:GridColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <CheckBox Name="chkSelectAll" IsChecked="{Binding DataContext.IsSelectedAll,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type dxg:GridControl}}}" />
+                                </DataTemplate>
+                            </dxg:GridColumn.HeaderTemplate>--><!--
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding Path=DataContext.RowData.Row.IsChecked,RelativeSource={RelativeSource Mode=TemplatedParent},Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                                        --><!--<CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>--><!--
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>-->
+
+                            <!--<dxg:GridColumn Header="CMO_ID"   Binding="{Binding CMO_ID}" Width="150"  
+                              HorizontalHeaderContentAlignment="Center" >
+                            </dxg:GridColumn>-->
+
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="ITEM_NO" ReadOnly="True"  
+                                    Header="本厂编号"   Width="100" FixedWidth="True" />
+
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="ITEM_VERSION" ReadOnly="True"  
+                                    Header="版本号"   Width="100" FixedWidth="True" />
+
+                            <dxg:GridColumn HorizontalHeaderContentAlignment="Center"    FieldName="CUST_CODE" ReadOnly="True"  
+                                    Header="客户编号"   Width="110" FixedWidth="True" />
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="CUSTOMER_MATL_DESC" ReadOnly="True"  
+                                    Header="客户料号"   Width="120" FixedWidth="True" />
+                            <dxg:GridColumn   HorizontalHeaderContentAlignment="Center"    FieldName="SALES_ORDER" ReadOnly="True"  
+                                    Header="销售单号"   Width="130" FixedWidth="True" />
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="PO_NUMBER" ReadOnly="True"  
+                                    Header="客户订单号"   Width="130" FixedWidth="True" />
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="PARTS_ORDERED" ReadOnly="True"  
+                                    Header="订货数量"   Width="110" FixedWidth="True" />
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="CONF_DATE" ReadOnly="True"  
+                                    Header="下单日期"   Width="110" FixedWidth="True" />
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="ORIG_REQUEST_DATE" ReadOnly="True"  
+                                    Header="市场交期"   Width="110" FixedWidth="True" />
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="SCH_DATE" ReadOnly="True"  
+                                    Header="回复交期"   Width="110" FixedWidth="True" />
+                            <dxg:GridColumn    HorizontalHeaderContentAlignment="Center"    FieldName="CUSTOMER_PART_DESC" ReadOnly="True"  
+                                    Header="客户型号"   Width="110" FixedWidth="True" />
+                        </dxg:GridControl.Columns>
+                        
+                        <dxg:GridControl.View>
+                            <dxg:TableView x:Name="Logview" AutoWidth="True"   ShowGroupPanel="false"  AllowEditing="False" AllowGrouping="False" AllowColumnFiltering="False" AllowPerPixelScrolling="False" AllowScrollHeaders="False" ShowAutoFilterRow="False" 
+                                      AllowFixedColumnMenu="False" UseEvenRowBackground="True"/>
+                        </dxg:GridControl.View>
+                    </dxg:GridControl>
+                </Grid>
+                <Rectangle Visibility="Collapsed" Grid.Row="3" Height="1" StrokeDashArray="2, 4" Opacity="0.5" Fill="Silver"  Margin="10,0,10,0"></Rectangle>
+                <Border Grid.Row="4"   FlowDirection="RightToLeft"     >
+                    <StackPanel Orientation="Horizontal">
+                        <Button Margin="10,0,20,0" Content="{DynamicResource CN_GL_BTNCANCEL}" 
+                                 Name="btnCancel"
+                                Command="{Binding ClickCommand}" 
+                                CommandParameter="BTNCANCEL" 
+                        IsCancel="True"    Style="{StaticResource NormalButtonStyle}"></Button>
+                        <Button Margin="0,0,0,0" Content="{DynamicResource CN_GL_BTNOK}"  Style="{StaticResource KeyButtonStyle}"
+                           Name="btnOK" Command="{Binding CommitCommand}"></Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+    <!--ContentEnd-->
+</Plugin:WindowPlugin>

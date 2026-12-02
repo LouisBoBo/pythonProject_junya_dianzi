@@ -1,0 +1,599 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.EAP</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.EAP.BasicController.Status(CI.Server.Plugins.EAP.EapStatus)">
+            <summary>
+            状态接口
+            </summary>
+            <param name="ss"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAP.BasicController.Alarm(CI.Server.Plugins.EAP.EapAlarm)">
+            <summary>
+            报警接口
+            </summary>
+            <param name="am"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAP.BasicController.Oee(CI.Server.Plugins.EAP.EapOee)">
+            <summary>
+            稼动率接口
+            </summary>
+            <param name="oe"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.HTestController">
+            <summary>
+            电测试数据接口
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAP.HTestController.SaveData(CI.Server.Plugins.EAP.EapHTest)">
+            <summary>
+            电测试机数据采集
+            </summary>
+            <param name="HtestData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAP.HTestController.GetResultData(System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Int32,System.Int32)">
+            <summary>
+            获取电测数据接口
+            </summary>
+            <param name="condition"></param>
+            <param name="sDate"></param>
+            <param name="eDate"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAP.HTestController.GetResultLogData(System.Int64)">
+            <summary>
+            获取电测明细数据接口
+            </summary>
+            <param name="cid"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.MachineCode">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.OrderNo">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.ItemNo">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.BarCode">
+            <summary>
+            当前板条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.TestModel">
+            <summary>
+            测试架型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.TestQty">
+            <summary>
+            测试数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.OpenQty">
+            <summary>
+            开路数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.ShortQty">
+            <summary>
+            短路数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.OpenShortQty">
+            <summary>
+            开短路数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.MiciroOpenQty">
+            <summary>
+            微开数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.MiciroShortQty">
+            <summary>
+            微短数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.PoorFourthLineQty">
+            <summary>
+            四线不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.PassQty">
+            <summary>
+            PASS数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.YieldRate">
+            <summary>
+            PASS概率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.TestVolt">
+            <summary>
+            测试电压
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.InsulationResist">
+            <summary>
+            绝缘电阻
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.ConductionResist">
+            <summary>
+            导通电阻
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.StartTime">
+            <summary>
+            测试开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.EndTime">
+            <summary>
+            测试结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.Result">
+            <summary>
+            测试结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTest.Detailed">
+            <summary>
+            详细测试数据
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.EapHTestData">
+            <summary>
+            电测试机详细结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTestData.Coordinate">
+            <summary>
+            坐标
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTestData.Target">
+            <summary>
+            设定值(目标值)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTestData.Value">
+            <summary>
+            实测值(测试值)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTestData.Result">
+            <summary>
+            结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapHTestData.Unit">
+            <summary>
+            单元号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.EapStatus">
+            <summary>
+            接收设备状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapStatus.MachineCode">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapStatus.Status">
+            <summary>
+            设备状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapStatus.MachineTime">
+            <summary>
+            设备上传时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.EapAlarm">
+            <summary>
+            接收设备报警
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.MachineCode">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.ErrorNo">
+            <summary>
+            报警编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.ErrorMessage">
+            <summary>
+            报警信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.AlarmLevel">
+            <summary>
+            报警等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.StartTime">
+            <summary>
+            报警开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.EndTime">
+            <summary>
+            报警结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.ItemNo">
+            <summary>
+            当前产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.LotNo">
+            <summary>
+            当前工单批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapAlarm.Id">
+            <summary>
+            报警时的唯一id，同一报警的id一致
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.EapOee">
+            <summary>
+            接收稼动率数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapOee.MachineCode">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapOee.Oee">
+            <summary>
+            设备稼动率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapOee.StartTime">
+            <summary>
+            班次开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapOee.EndTime">
+            <summary>
+            班次结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.EapOee.MachineTime">
+            <summary>
+            设备上传稼动率的时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.TBL_EAP_ALARM">
+            <summary>
+            设备报警表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CID">
+            <summary>
+            主键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CMACHINE_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CERROR_NO">
+            <summary>
+            报警代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CERROR_MESSAGE">
+            <summary>
+            报警信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CALERT_LEVEL">
+            <summary>
+            报警等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CSTART_TIME">
+            <summary>
+            报警开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CEND_TIME">
+            <summary>
+            报警结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CLOT_NO">
+            <summary>
+            LOT号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CALARM_ID">
+            <summary>
+            接口上传过来的唯一ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_ALARM.CDATETIME_MODIFIED">
+            <summary>
+            修改时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CID">
+            <summary>
+            唯一ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CMACHINE_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CORDER_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CBARCODE">
+            <summary>
+            PNL码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CTEST_MODEL">
+            <summary>
+            测试架型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CTEST_QTY">
+            <summary>
+            测试数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.COPEN_QTY">
+            <summary>
+            开路数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CSHORT_QTY">
+            <summary>
+            短路数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.COPEN_SHORT_QTY">
+            <summary>
+            开短路数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CMICIRO_OPEN_QTY">
+            <summary>
+            微开数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CMICRO_SHORT_QTY">
+            <summary>
+            微短数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CPOOR_FOURTH_LINE_QTY">
+            <summary>
+            四线不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CPASS_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CYIELD_RETE">
+            <summary>
+            合格率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CTEST_VOLT">
+            <summary>
+            测试电压
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CINSULATION_RESIST">
+            <summary>
+            绝缘电阻
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CCONDUCTION_RESIST">
+            <summary>
+            导通电阻
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CSTART_TIME">
+            <summary>
+            测试开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CEND_TIME">
+            <summary>
+            测试结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CRESULT">
+            <summary>
+            测试结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST.CDATETIME_CREATED">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA">
+            <summary>
+            电测试机详细数据
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CID">
+            <summary>
+            唯一ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CMACHINE_CODE">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CHID">
+            <summary>
+            与主表关联的ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CCOORDINATE">
+            <summary>
+            坐标
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CTARGET">
+            <summary>
+            设定值(目标值)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CVALUE">
+            <summary>
+            实测值(测试值)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CRESULT">
+            <summary>
+            结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_HTEST_DATA.CUNIT">
+            <summary>
+            单元号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.TBL_EAP_OEE">
+            <summary>
+            稼动率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_OEE.CID">
+            <summary>
+            唯一ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_OEE.CDATETIME_MODIFIED">
+            <summary>
+            修改时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.TBL_EAP_PERIOD">
+            <summary>
+            状态碎片图
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_PERIOD.CID">
+            <summary>
+            唯一ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_PERIOD.CDEVICE_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_PERIOD.CSTATUS">
+            <summary>
+            设备状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_PERIOD.CSTART_TIME">
+            <summary>
+            状态开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_PERIOD.CEND_TIME">
+            <summary>
+            状态结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_PERIOD.CIS_END">
+            <summary>
+            当趟状态是否结束标识 Y表示结束 N表示未结束
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_STATUS.CID">
+            <summary>
+            主键
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_STATUS.CDEVICE_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_STATUS.CMACHINE_TIME">
+            <summary>
+            设备时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_STATUS.CMACHINE_NAME">
+            <summary>
+            机器编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_STATUS.CMACHINE_USER">
+            <summary>
+            机器ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_STATUS.CFILE_NAME">
+            <summary>
+            文件名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAP.TBL_EAP_STATUS.CDATETIME_MODIFIED">
+            <summary>
+            修改时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAP.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

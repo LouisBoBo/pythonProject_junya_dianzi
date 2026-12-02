@@ -1,0 +1,779 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.PCB.SPC</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.PCB.SPC.Common.CalcualteLimitInUpBySingleVallue(System.Double[])">
+            <summary>
+            取单值的上下限
+            公式：单值图（上图）的中心线是单值平均数，上限是单值平均值+2.66*极差平均值，下限是单值平均值-2.66*极差平均值
+            </summary>
+            <param name="dataList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.Common.CalcualteLimitInDownBySingleVallue(System.Double[])">
+            <summary>
+            取单值的上下限
+            公式：移动极差图（下图）的中心线是极差平均值，上限是3.27*极差平均值，下限是0*极差平均值
+            </summary>
+            <param name="dataList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.Common.CalcualteLimitInUpByAvgVallue(System.Double[],System.Double[],System.Double)">
+            <summary>
+            取均值的上下限
+            公式：均值图（上图）中心线是均值的平均值，上限是均值的平均值+控制系数对应A2值*平均极差值，
+            下限是均值的平均值-控制系数对应A2值*平均极差值
+            </summary>
+            <param name="dataList"></param>
+            <param name="rangeList"></param>
+            <param name="A2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.Common.CalcualteLimitInDownByAvgValue(System.Double[],System.Double[],System.Double,System.Double)">
+            <summary>
+            取均值的上下限
+            公式：移动极差图（下图）中心线是平均极差值，上限是控制系数对应D4值*平均极差值，
+            下限是控制系数对应D3值*平均极差值
+            </summary>
+            <param name="dataList"></param>
+            <param name="D3"></param>
+            <param name="D4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.Common.GetRangeAvg(System.Double[])">
+            <summary>
+            极差平均值
+            </summary>
+            <param name="dataList"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.SPC.ChartController">
+            <summary>
+            SPC图服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.ChangeDate(System.DateTime)">
+            <summary>
+            日期格式化
+            </summary>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.GetLimitId(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            管控特性验证
+            </summary>
+            <param name="cvariableId"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.Get_IMR_Datas(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            SPC单值图
+            </summary>
+            <param name="Id"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.Get_IMR_Datas1(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            SPC单值差值图
+            </summary>
+            <param name="Id"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.GetSpcNgDataById(System.Int64,System.Int32)">
+            <summary>
+            单值图：通过ID获取数据
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.UpdateNgDatas(CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL)">
+            <summary>
+            单值图：更新异常点
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.Get_Xbar_Datas(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            SPC均值图
+            </summary>
+            <param name="Id"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.Get_Xbar_Datas1(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            SPC均值极差图
+            </summary>
+            <param name="Id"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.GetSpcNgDataById1(System.Int64,System.Int32)">
+            <summary>
+            均值图：通过ID获取数据
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ChartController.UpdateNgDatas1(CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL)">
+            <summary>
+            均值图：更新异常点
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.SPC.CommonController">
+            <summary>
+            公共服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetItemDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品档案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetAllProcessDatas(System.String)">
+            <summary>
+            获取所有工序信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetUnitList">
+            <summary>
+            获取单位
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetEquipmentDatas(System.String,System.Int32)">
+            <summary>
+            获取设备
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetProcess(System.Int32,System.String)">
+            <summary>
+            SPC图车间下拉框查询接口
+            </summary>
+            <param name="type"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetEquipments(System.Int32,System.Int64,System.String)">
+            <summary>
+            SPC图设备下拉框查询接口
+            </summary>
+            <param name="type"></param>
+            <param name="processId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetCharacteristic(System.Int32,System.Int64,System.Int64)">
+            <summary>
+            SPC图管制特性下拉框查询接口
+            </summary>
+            <param name="type"></param>
+            <param name="wcId"></param>
+            <param name="processId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetRuleOfDissentList">
+            <summary>
+            获取判异规则
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.GetItems(System.String,System.Int32,System.Int32)">
+            <summary>
+            获取产品信息
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CommonController.DownloadFile(System.String)">
+            <summary>
+            Excel文件下载
+            </summary>
+            <param name="fileName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController">
+            <summary>
+            管制特性服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.GetProcessList(System.String)">
+            <summary>
+            车间下拉框接口
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.GetControlCharacteristics(System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            管制特性查询
+            </summary>
+            <param name="condition"></param>
+            <param name="processName"></param>
+            <param name="wcName"></param>
+            <param name="chartType"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.AddControlCharacteristic(CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC)">
+            <summary>
+            添加管控限制
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.UpdateControlCharacteristic(CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC)">
+            <summary>
+            更新管控限制
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.DeleteControlCharacteristic(CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC)">
+            <summary>
+            删除管控限制
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.GetLimtById(System.Int64)">
+            <summary>
+            根据ID获取管控限制
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.UpdateCharacteristicLimit(CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT)">
+            <summary>
+            管控限制：更新管控上下限
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.GetRuleLinksById(System.Int64)">
+            <summary>
+            根据ID获取判异规则
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.UpdateCharacteristicRuleLink(System.Collections.Generic.List{CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_RULE_LINK})">
+            <summary>
+            管控限制：更新判异规则
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.GetItemLinkById(System.Int64)">
+            <summary>
+            根据ID获取项目数据
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.UpdateCharacteristicItemLink(System.Collections.Generic.List{CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_ITEM_LINK})">
+            <summary>
+            更新关联项目
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.GetDataLinks(System.Int64)">
+            <summary>
+            根据ID获取关联产品型号数据
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.UpdateCharacteristicDataLinks(System.Collections.Generic.List{CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_DATA_LINK})">
+            <summary>
+            更新关联料号
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.GetItemsByCode(System.Int64,System.String)">
+            <summary>
+            更据药水缸编号或者模板编号获取项目下拉框数据源
+            </summary>
+            <param name="type"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.ControlCharacteristicsController.UpdateStatus(CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC)">
+            <summary>
+            更新管控限制状态
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.SPC.CPKController">
+            <summary>
+            CPK管控服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CPKController.GetMonthOrWeek(System.String,System.Int32)">
+            <summary>
+            获取月和周
+            </summary>
+            <param name="type"></param>
+            <param name="year"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CPKController.GetSampleMonthCpk(System.String,System.Int32,System.Int32)">
+            <summary>
+            单值CPK管控
+            </summary>
+            <param name="type"></param>
+            <param name="year"></param>
+            <param name="monthOrWeek"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.CPKController.GetAvgMonthCpk(System.String,System.Int32,System.Int32)">
+            <summary>
+            均值CPK管控
+            </summary>
+            <param name="type"></param>
+            <param name="year"></param>
+            <param name="monthOrWeek"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.SPC.NgDataController">
+            <summary>
+            异常点一览服务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.GetSpcNgDatas(System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            单值异常点一览
+            </summary>
+            <param name="condition"></param>
+            <param name="processName"></param>
+            <param name="wcName"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.UpdateNgDatas(CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL)">
+            <summary>
+            单值原因分析
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.GetSpcNgDatasUnAudit(System.Int32,System.Int32,System.Int32,System.Int32,System.String,System.String,System.String)">
+            <summary>
+            单值异常点审核数据查询
+            </summary>
+            <param name="type"></param>
+            <param name="dataType"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="processName"></param>
+            <param name="wcName"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.AuditNgDatas(CI.Server.Plugins.PCB.SPC.AuditData)">
+            <summary>
+            单值异常点审核数据提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.GetSpcNgDatas1(System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            均值异常点一览
+            </summary>
+            <param name="condition"></param>
+            <param name="processName"></param>
+            <param name="wcName"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.UpdateNgDatas1(CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL)">
+            <summary>
+            均值原因分析
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.GetSpcNgDatasUnAudit1(System.Int32,System.Int32,System.Int32,System.Int32,System.String,System.String,System.String)">
+            <summary>
+            均值异常点审核数据查询
+            </summary>
+            <param name="type"></param>
+            <param name="dataType"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="processName"></param>
+            <param name="wcName"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.NgDataController.AuditNgDatas1(CI.Server.Plugins.PCB.SPC.AuditData)">
+            <summary>
+            均值异常点审核数据提交
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.SPC.PushUserController">
+            <summary>
+            SPC消息推送人员
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.PushUserController.GetAllUser(System.String)">
+            <summary>
+            获取用户下拉框
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.PushUserController.GetUserList(System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            SPC消息推送查询
+            </summary>
+            <param name="condition"></param>
+            <param name="processName"></param>
+            <param name="wcName"></param>
+            <param name="chartType"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.PushUserController.UpdateDatas(System.Collections.Generic.List{CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER})">
+            <summary>
+            更新数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.PushUserController.DeleteDatas(System.Collections.Generic.List{CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER})">
+            <summary>
+            删除数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.PCB.SPC.PushUserController.ImportDatas(System.Collections.Generic.List{CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER})">
+            <summary>
+            导入数据
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CCRAFT_AUDIT_TIME">
+            <summary>
+            工艺审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CIPQA_AUDIT_TIME">
+            <summary>
+            IPQA审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CQA_AUDIT_TIME">
+            <summary>
+            品保审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CQUALITY_AUDIT_TIME">
+            <summary>
+            品质工程审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CCRAFT_AUDIT_STATUS">
+            <summary>
+            工艺审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CIPQA_AUDIT_STATUS">
+            <summary>
+            IPQA审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CQA_AUDIT_STATUS">
+            <summary>
+            品保审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CQUALITY_AUDIT_STATUS">
+            <summary>
+            品质工程审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CREASON_ANALYSIS">
+            <summary>
+            原因分析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CREDRESS_MEASURE">
+            <summary>
+            纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CPROCESS_NAME">
+            <summary>
+            车间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CWC_NAME">
+            <summary>
+            设备
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CITEM_NAME">
+            <summary>
+            管控项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.Value_Data.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.AVERAGE_AND_RANGE1.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.DATA1.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.XBar_Value.CITEM_NO">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC.CCRITIAL_CONTROL">
+            <summary>
+            是否关键控制项
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC.CSPECIFICATION_UP_LIMIT">
+            <summary>
+            规格上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC.CSPECIFICATION_LOW_LIMIT">
+            <summary>
+            规格下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC.CSTATUS">
+            <summary>
+            0未发布、1已发布
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_FAKE.CSPECIFICATION_UP_LIMIT">
+            <summary>
+            规格上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_FAKE.CSPECIFICATION_LOW_LIMIT">
+            <summary>
+            规格下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_UP_LIMIT">
+            <summary>
+            上控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_MIDDLE">
+            <summary>
+            上控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CUCL_CONTROL_LOW_LIMIT">
+            <summary>
+            上控制图管制下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_UP_LIMIT">
+            <summary>
+            下控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_MIDDLE">
+            <summary>
+            下控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT.CLCL_CONTROL_LOW_LIMIT">
+            <summary>
+            下控制图管制下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT_FAKE.CUCL_CONTROL_UP_LIMIT">
+            <summary>
+            上控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT_FAKE.CUCL_CONTROL_MIDDLE">
+            <summary>
+            上控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT_FAKE.CUCL_CONTROL_LOW_LIMIT">
+            <summary>
+            上控制图管制下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT_FAKE.CLCL_CONTROL_UP_LIMIT">
+            <summary>
+            下控制图管制上限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT_FAKE.CLCL_CONTROL_MIDDLE">
+            <summary>
+            下控制图管制中线
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_CONTROL_CHARACTERISTIC_LIMIT_FAKE.CLCL_CONTROL_LOW_LIMIT">
+            <summary>
+            下控制图管制下限
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CREASON_ANALYSIS">
+            <summary>
+            原因分析
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CREDRESS_MEASURE">
+            <summary>
+            纠正措施
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CCRAFT_AUDIT_MAN">
+            <summary>
+            工艺审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CCRAFT_AUDIT_TIME">
+            <summary>
+            工艺审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CCRAFT_AUDIT_STATUS">
+            <summary>
+            工艺审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CIPQA_AUDIT_MAN">
+            <summary>
+            IPQA审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CIPQA_AUDIT_TIME">
+            <summary>
+            IPQA审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CQA_AUDIT_MAN">
+            <summary>
+            品保审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CQA_AUDIT_TIME">
+            <summary>
+            品保审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CQUALITY_AUDIT_MAN">
+            <summary>
+            品质工程审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_DATA_REAL.CQUALITY_AUDIT_TIME">
+            <summary>
+            CQUALITY_AUDIT_TIME
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER.CPROCESS_ENGINEER">
+            <summary>
+            工艺工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER.CPROCESS_MANAGER">
+            <summary>
+            工艺经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER.CIPQA_ENGINEER">
+            <summary>
+            IPQA工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER.CQUALITY_MANAGER">
+            <summary>
+            品质经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER.CQUALITY_ENGINEER">
+            <summary>
+            品质工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER_FAKE.CPROCESS_ENGINEER">
+            <summary>
+            工艺工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER_FAKE.CPROCESS_MANAGER">
+            <summary>
+            工艺经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER_FAKE.CIPQA_ENGINEER">
+            <summary>
+            IPQA工程师
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER_FAKE.CQUALITY_MANAGER">
+            <summary>
+            品质经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.PCB.SPC.TBL_SPC_PUSH_USER_FAKE.CQUALITY_ENGINEER">
+            <summary>
+            品质工程师
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.PCB.SPC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

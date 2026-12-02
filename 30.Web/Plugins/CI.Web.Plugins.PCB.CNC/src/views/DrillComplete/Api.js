@@ -1,0 +1,20 @@
+import axios from '@/util/api.request'
+//条码获取数据
+export const GetDrillBarcodeInfo = (params) => {
+    return axios.request({
+        url:'/api/cnc/DrillBit/GetDrillBarcodeInfo',
+        method: 'get',
+        params
+    })
+}
+
+
+
+// 保存接口
+export const AddGrind = (data) => {
+    return axios.request({
+        url:'/api/cnc/DrillBit/AddGrind',
+        method: 'post',
+        data
+    })
+}

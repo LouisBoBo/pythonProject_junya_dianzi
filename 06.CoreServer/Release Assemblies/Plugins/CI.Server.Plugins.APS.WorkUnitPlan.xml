@@ -1,0 +1,2347 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.APS.WorkUnitPlan</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController">
+            <summary>
+            工作单元排机
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController._isWriteLog">
+            <summary>
+            记录日志
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.PLAN_SEQ_INCREASE">
+            <summary>
+            排单SEQ增长
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.DONE_SEQ_INCREASE">
+            <summary>
+            完单SEQ增长
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.SUTYPE_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.SUTYPE_SMART_UNIT_CLASS">
+            <summary>
+            智能单元类
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.DIC_WC_TYPE_PARENT">
+            <summary>
+            WC类型母级CODE
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.DIC_WC_TYPE_EQUIPMENT">
+            <summary>
+            WC类型设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotIn(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkShopPlanLotDto)">
+            <summary>
+            Lot 进站，进站排机，出站过数
+            载具绑定到暂存区（AGV或人工绑定）--> 调用过数
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.FindWorkUnit(CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto)">
+            <summary>
+            [排单主逻辑] 基于智能单元类,产能信息找出合适的智能单元
+            (可以多找出，也是排序的，逻辑上使用最优的一个)
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.FindValidWorkUnitIds(CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto)">
+            <summary>
+            基于智能单元类,产能信息找出合适的智能单元Id
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.ResetPlanItems(System.Collections.Generic.List{CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto})">
+            <summary>
+            [对外异步，内部全部走的是同步方法，DB的使用，不支持循环内异步]重新进行排单计划,  如智元B，已排单5，出现故障，5个单需模仿入站，重新进行排单
+            </summary>
+            <param name="input">重设记录</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.SetToTop(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto)">
+            <summary>
+            置顶
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.PutBeforeTarget(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotMoveDto)">
+            <summary>
+            置于某个lot前
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.RefreshCapacity(CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput)">
+            <summary>
+            刷新智能单元产能数据
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.RefreshProductLotAmount(CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput)">
+            <summary>
+            刷新智能单元同产品LOT数
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotUp(System.String)">
+            <summary>
+            查最新可上的料，提供Lot,载具
+            </summary>
+            <param name="workUnitCode">智能单元</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotOnMachine(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto)">
+            <summary>
+            更新上机时间
+            </summary>
+            <param name="input">载具编码可选</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotStart(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto)">
+            <summary>
+            更新生产时间，投板机投首板，触发信号
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotDoneMes(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto)">
+            <summary>
+            Lot 完工。在下满载指令下发成功后，触发该方法
+            逻辑上这里 
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotDone(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto)">
+            <summary>
+            Lot 完工。在下满载指令下发成功后，触发该方法
+            逻辑上这里 
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotOut(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto)">
+            <summary>
+            Lot 出站。载具抬起（AGV或者人工），或者后工序入站（人工）
+            逻辑上这里CARRIERCODE是收料/下满载的载具编码
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.PostGetPlanListByDeviceCode(CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetPlanListInput)">
+            <summary>
+            POST通过设备编码获取排单列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.GetPlanListByDeviceCode(System.String)">
+            <summary>
+            通过设备编码获取排单列表
+            </summary>
+            <param name="deviceCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.GetWorkUnitPlanList(System.String)">
+            <summary>
+            获取排单列表，主要给APP用，已按SEQ逆序
+            </summary>
+            <param name="workUnitCode">智能单元</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.GetWorkUnitPlanListAll(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListSearchDto)">
+            <summary>
+            获取排单列表, 因历史遗留，TBL_APS_WORKUNIT_PLAN.CWC_ID绑定的是智能单元ID
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.GetWorkUnitDoneList(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListSearchDto)">
+            <summary>
+            获取完单列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.GetWorkUnitWithPlanStatisticsByUser(CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetWorkUnitWithPlanStatisticsByUserInput)">
+            <summary>
+            获取工作人元关联智能单元列表(含排单统计)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotPause(CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotStopInput)">
+            <summary>
+            暂停已排工单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotResume(CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotStopInput)">
+            <summary>
+            恢复已暂停工单，恢复到待生产
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.PutBeforeTargetById(CI.Server.Plugins.APS.WorkUnitPlan.Dto.PutBeforeTargetByIdInput)">
+            <summary>
+            拖动调整记录顺序，类似[PutBeforeTarget]
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.GetValidSmartUnitForMove(CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetValidSmartUnitForMoveInput)">
+            <summary>
+            获取可以转的智能单元
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotChangeUnit(CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotChangeUnitInput)">
+            <summary>
+            转移智能单元
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotInByWipCount(CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInByWipCountInput)">
+            <summary>
+            过数排机，1. 结束上一个工序对应任务，2. 排机新工序任务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.CarrierCodeActionWithPlan(CI.Server.Plugins.APS.WorkUnitPlan.Dto.CarrierCodeActionWithPlanInput)">
+            <summary>
+            绑定载具编码给计划
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.NewLotInPlanProcess(CI.Server.Plugins.APS.WorkUnitPlan.Dto.NewLotInPlanProcessInput)">
+            <summary>
+            新LOT进计划处理
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.FindWorkUnitNoAsync(CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto)">
+            <summary>
+            [NoAsync] [排单主逻辑]基于智能单元类,产能信息找出合适的智能单元
+            (可以多找出，也是排序的，逻辑上使用最优的一个)
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.LotInNoAsync(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkShopPlanLotDto)">
+            <summary>
+            [NoAsync] Lot 进站，进站排机，出站过数
+            载具绑定到暂存区（AGV或人工绑定）--> 调用过数 
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.RefreshCapacityNoAsync(CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput)">
+            <summary>
+            [NoAsync] 刷新智能单元产能数据
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.CreateWorkUnitStatics(CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput)">
+            <summary>
+            新建统计
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.CreateWorkUnitStaticsNoAsync(CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput)">
+            <summary>
+            [NoAsync]新建统计
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.PlanMoveToDone(CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDoneOutDto)">
+            <summary>
+            用于迁移PLAN记录到DONE
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Controllers.WorkUnitController.WipScheduleDevice">
+            <summary>
+            WIP排机
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.PageInput`1.Filter">
+            <summary>
+            查询条件
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkShopPlanLotDto">
+            <summary>
+            工作单元计划，每次只排1单，调用方考虑循环
+            动作的触发: 载具进暂存区 -> 工位 -> 智能单元类 -> 智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkShopPlanLotDto.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkShopPlanLotDto.CarrierCode">
+            <summary>
+            make sure the equal
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto">
+            <summary>
+            寻找工作单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto.Lot">
+            <summary>
+            lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto.ProductCode">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto.WorkOrderCode">
+            <summary>
+            工单编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInfoToFindWorkUnitDto.ProcessId">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.FindedWorkUnitDto">
+            <summary>
+            找到的工作单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.FindedWorkUnitDto.WorkUnitId">
+            <summary>
+            智能单元ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.FindedWorkUnitDto.WorkUnitCode">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto">
+            <summary>
+            智能单元+lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto.WorkUnitCode">
+            <summary>
+            工作单元，[智能单元]编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto.ProcessId">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDto.CarrierCode">
+            <summary>
+            载具编码，一般情况lot 1：1 载具。但存在情况，1 lot：N 载具。 
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotMoveDto">
+            <summary>
+            lot移动，在目标Lot前
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotMoveDto.LotTarget">
+            <summary>
+            目标Lot
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDoneOutDto">
+            <summary>
+            lot 完工/出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotDoneOutDto.IsDone">
+            <summary>
+            true = lotdone, false = lotout
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitLotResetDto">
+            <summary>
+            lot 重置
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto">
+            <summary>
+            智能单元排单列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CWC_ID">
+            <summary>
+            智能单元 id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CWC_CODE">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CMO_LOT">
+            <summary>
+            LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CPRODUCT_CODE">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CORDER_NO">
+            <summary>
+            工单编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CUPPER_CARRIER_CODE">
+            <summary>
+            投载具编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CINBOUND_TIME">
+            <summary>
+            进站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CONMACHINE_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CPRODUCTION_TIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CFIRST_PIECE_CHECK_NEEDED">
+            <summary>
+            需求首件检测
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CFIRST_PIECE_CHECK_PASSED">
+            <summary>
+            首件检测通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CWC_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.ROW_NUM">
+            <summary>
+            行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.StatusStr">
+            <summary>
+            状态str
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.WorkStationId">
+            <summary>
+            工位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CarrierOnSiteCode">
+            <summary>
+            单纯展示，载具所在载位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListDto.CURGENT">
+            <summary>
+            紧急程度
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto">
+            <summary>
+            智能单元完单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.CPRODUCTION_TIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.CCOMPLETION_TIME">
+            <summary>
+            完工时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.COUTBOUND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.CLOWER_CARRIER_CODE">
+            <summary>
+            载具编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.CDONE_SEQ">
+            <summary>
+            完工序号,取最大加1,越新的记录，值越大
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.CFEEDING_SITE_CODE">
+            <summary>
+            投料载位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.CRECEIVING_SITE_CODE">
+            <summary>
+            收料载位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListDto.CMATCHING_SET_CODE">
+            <summary>
+            整套编码，芯板配套后的一个套编码，一般为外层LOT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListSearchDto">
+            <summary>
+            工作单元排单查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListSearchDto.Condition">
+            <summary>
+            条件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListSearchDto.CWC_Id">
+            <summary>
+            工位Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListSearchDto.SmartUnitClassId">
+            <summary>
+            智能单元类Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitPlanListSearchDto.SmartUnitId">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListSearchDto">
+            <summary>
+            工作单元完单查询
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListSearchDto.CWC_Id">
+            <summary>
+            工位Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListSearchDto.SmartUnitClassId">
+            <summary>
+            智能单元类Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.WorkUnitDoneListSearchDto.SmartUnitId">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetWorkUnitWithPlanStatisticsByUserInput">
+            <summary>
+            获取工作人元关联智能单元列表(含排单统计)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetWorkUnitWithPlanStatisticsByUserInput.UserName">
+            <summary>
+            登录用户名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetWorkUnitWithPlanStatisticsByUserInput.Condition">
+            <summary>
+            模糊查询
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetPlanListInput">
+            <summary>
+            获取计划列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput">
+            <summary>
+            刷新产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput.WorkUnitCode">
+            <summary>
+            工作单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.RefreshCapacityInput.ProductCode">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotStopInput">
+            <summary>
+            LOT暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotStopInput.PlanId">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.PutBeforeTargetByIdInput">
+            <summary>
+            通过ID调整顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.PutBeforeTargetByIdInput.SourcePlanId">
+            <summary>
+            拖动的记录ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.PutBeforeTargetByIdInput.TargetPlanId">
+            <summary>
+            被压住的记录ID，如放最后，该ID赋值0
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.GetValidSmartUnitForMoveInput.PlanId">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotChangeUnitInput.PlanId">
+            <summary>
+            CID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotChangeUnitInput.SmartUnitId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.LotInByWipCountInput">
+            <summary>
+            过数排机
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.NewLotInPlanProcessInput">
+            <summary>
+            同步使用的dto
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.NewLotInPlanProcessInput.Qty">
+            <summary>
+             lot qty
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.NewLotInPlanProcessInput.CarrierCode">
+            <summary>
+            lot carrier
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Dto.CarrierCodeActionWithPlanInput">
+            <summary>
+            载具动作，编码给计划，只有待加工的可以调整
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Dto.CarrierCodeActionWithPlanInput.Action">
+            <summary>
+            CarrierCodeActionEnum
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.CarrierCodeActionEnum.Bind">
+            <summary>
+            绑定
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.CarrierCodeActionEnum.UnBind">
+            <summary>
+            解绑
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.PlanStatusEnum.WaitingFor">
+            <summary>
+            待上机
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.PlanStatusEnum.Carrying">
+            <summary>
+            搬运中
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.PlanStatusEnum.TempStop">
+            <summary>
+            暂停
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.PlanStatusEnum.OnMachine">
+            <summary>
+            已上机
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.PlanStatusEnum.InProcess">
+            <summary>
+            加工中
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.PlanStatusEnum.Completed">
+            <summary>
+            加工完成
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.APS.WorkUnitPlan.Enums.PlanStatusEnum.ErrorOccurred">
+            <summary>
+            加工异常
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT">
+            <summary>
+            暂存区管理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_CODE">
+            <summary>
+            暂存区编码[mzbm]直接使用MCS/WCS系统的暂存区编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_NAME">
+            <summary>
+            暂存区名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CPROCESS_ID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CWORK_CENTER_CID">
+            <summary>
+            工作中心[mzbm]工位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_USE">
+            <summary>
+            用途
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_CAPACITY">
+            <summary>
+            容量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_UNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CWORKSHOP">
+            <summary>
+            车间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CAREA">
+            <summary>
+            区域
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CPRIORITY">
+            <summary>
+            优先级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_CODESTART">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_NAME1">
+            <summary>
+            暂存区名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_DEPOSIT.CDEPOSIT_DESC1">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION">
+            <summary>
+            载位/储位管理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CDEPOSIT_ID">
+            <summary>
+            暂存区ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CDEPOSIT_CODE">
+            <summary>
+            暂存区编号[mzbm-new]
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_CODE">
+            <summary>
+            储位编码[mzbm]直接使用MCS/WCS系统的载位编号 = MCS_SITE_CODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_NAME">
+            <summary>
+            储位名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_CAPACITY">
+            <summary>
+            容量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_UNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CPOSITION">
+            <summary>
+            AGV位置编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.AGV.TBL_BD_WORKSHOP_LOCATION.CLOCATION_TYPE">
+            <summary>
+            储位类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_CARRIER_STATUS">
+            <summary>
+            载具状态1:1载具
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_CARRIER_STATUS.CCARRIER_LOAD_STATUS">
+            <summary>
+            FULL 满载 ,EMPTY 空载,OPERATING 工作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_CARRIER_STATUS.CMO_ID">
+            <summary>
+            tbl_mo
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_CARRIER_STATUS.CORDER_NO">
+            <summary>
+            工单编号 冗余
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_CARRIER_STATUS.CAGV_ID">
+            <summary>
+            AGV
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_CARRIER_STATUS.CMCS_SITE_ID">
+            <summary>
+            点位
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE">
+            <summary>
+            1载位管理，初期从海康那边同步过来
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CMCS_AGV_MARK">
+            <summary>
+            载位_agv_标识，地码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CCARRIER_MODEL_CODE">
+            <summary>
+            载具型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CTYPE">
+            <summary>
+            10暂存位（立库，一种暂存区的表现形式），12投料位，14收料位，98未定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CBELONG_TO_ID">
+            <summary>
+            所属，可以是暂存区，可以是工作单元，结合TYPE判定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CHIK_MAP_CODE">
+            <summary>
+            海康地图编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CHIK_SITE_TYPE">
+            <summary>
+            海康点位类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CBELONG_TO_REMARK">
+            <summary>
+            所属，载位标记
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SYN_MCS_SITE.CIS_VALID">
+            <summary>
+            有效
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_TMP_EAP_LOG">
+            <summary>
+            eap log
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.COMMON.TBL_3RD_API_INTERACTION_LOG">
+            <summary>
+            第三方API交互的报文记录
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_SMART_UNIT_USER_LINK">
+            <summary>
+            智能单元用户
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS">
+            <summary>
+            TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_NO">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_DESC">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPARENT">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPATH">
+            <summary>
+            名称路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CID_PATH">
+            <summary>
+            ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CIS_ERP">
+            <summary>
+            是否同步ERP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_CONTROL_TYPE">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_SHORT_CODE">
+            <summary>
+            工序描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_TYPE_ID">
+            <summary>
+            工序类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPARENT_PROCESS_ID">
+            <summary>
+            父级工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_PATH">
+            <summary>
+            工序路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CPROCESS_SEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CIS_OUT">
+            <summary>
+            是否委外工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_PROCESS.CIS_COUNT">
+            <summary>
+            是否过数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_WC_PROCESS_LINK">
+            <summary>
+            工位/工站-工序关联
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_WC_PROCESS_LINK.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_WC_PROCESS_LINK.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_BD_WC_PROCESS_LINK.CSEQ">
+            <summary>
+            工序顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_MI_PROCESS_FLOW">
+            <summary>
+            MI工艺流程信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CIS_PRINT">
+            <summary>
+            是否打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CURGENT">
+            <summary>
+            紧急程度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.SFC.TBL_SFC_WIP.CTASK_NO">
+            <summary>
+            投产单号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT">
+            <summary>
+            产品配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK">
+            <summary>
+            产品配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CR_PRODUCT_ID">
+            <summary>
+            产品配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_ID">
+            <summary>
+            参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NO">
+            <summary>
+            参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT">
+            <summary>
+            智能单位类配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK">
+            <summary>
+            智能单位类配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_ID">
+            <summary>
+            配方项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NO">
+            <summary>
+            配方项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSTANDARD_VALUE">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_APS_PROCESS_CYCLE_TIME">
+            <summary>
+            工序周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_APS_PROCESS_CYCLE_TIME.CPROCESS_NO">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_APS_PROCESS_CYCLE_TIME.CTYPE">
+            <summary>
+            类型，10量产，12样品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_APS_PROCESS_CYCLE_TIME.CUSED_MINUES">
+            <summary>
+            用时
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_APS_PROCESS_CYCLE_TIME.CNORMAL_RATIO">
+            <summary>
+            一般系数，急件不乘系数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_APS_PROCESS_CYCLE_TIME.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_APS_PROCESS_CYCLE_TIME.CTIMEOUT">
+            <summary>
+            超时（H）
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NO">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_DESC">
+            <summary>
+            智能单元描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_TYPE">
+            <summary>
+            类型：1智能单元类、2智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CPARENT">
+            <summary>
+            父级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CEXPRESSION">
+            <summary>
+            权重规则
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CWEIGHT">
+            <summary>
+            权重
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_SMART_UNIT.CCAN_WORK">
+            <summary>
+            可以工作 
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_WC.CPATH">
+            <summary>
+            工作中心ID路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_WC.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_WC.CIS_LEAF">
+            <summary>
+            是否叶子节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_BD_WC.CSU_ID">
+            <summary>
+            智能单元Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CMO_LOT">
+            <summary>
+            工单批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CSEQ">
+            <summary>
+            工单批次中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CSTATUS">
+            <summary>
+            工单状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CWC_ID">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CITEM_ID">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL">
+            <summary>
+            TBL_SFC_SO_DETAIL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CQTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CAREA">
+            <summary>
+            下单面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CSPARE_QTY">
+            <summary>
+            备品数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CDELIVERED_QTY">
+            <summary>
+            已交货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CRETURN_QTY">
+            <summary>
+            已退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CSTATUS">
+            <summary>
+            订单明细状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CORDER_NO">
+            <summary>
+            销售订单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CBATCH_NO">
+            <summary>
+            订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CPLAN_DATETIME">
+            <summary>
+            回复交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CMARKET_DATETIME">
+            <summary>
+            市场交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CPRODUCT_NO">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CDELIVERY_DATETIME">
+            <summary>
+            客户交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CPNL_QTY">
+            <summary>
+            订单数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CSET_QTY">
+            <summary>
+            订单数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CCOMPLETED_QTY">
+            <summary>
+            订单完工数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CCUSTOMER_ID">
+            <summary>
+            客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CIS_FINISH">
+            <summary>
+            是否出货完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.ModelsBorrow.TBL_SFC_SO_DETAIL.CORDER_NO_BATCH_NO">
+            <summary>
+            订单批次号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Models.ModelSqlSugarExtensions">
+            <summary>
+            暂时只建议使用单表扩展
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Models.ModelSqlSugarExtensions.CiValid``2(SqlSugar.ISugarQueryable{``0,``1})">
+            <summary>
+            需要别名也必须为 t1,t2
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Models.ModelSqlSugarExtensions.CiValid``3(SqlSugar.ISugarQueryable{``0,``1,``2})">
+            <summary>
+            需要别名也必须为 t1,t2,t3
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <typeparam name="T3"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Models.ModelSqlSugarExtensions.CiValid``4(SqlSugar.ISugarQueryable{``0,``1,``2,``3})">
+            <summary>
+            需要别名也必须为 t1,t2,t3,t4
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <typeparam name="T3"></typeparam>
+            <typeparam name="T4"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Models.ModelSqlSugarExtensions.CiValid``5(SqlSugar.ISugarQueryable{``0,``1,``2,``3,``4})">
+            <summary>
+            需要别名也必须为 t1,t2,t3,t4,t5
+            </summary>
+            <typeparam name="T1"></typeparam>
+            <typeparam name="T2"></typeparam>
+            <typeparam name="T3"></typeparam>
+            <typeparam name="T4"></typeparam>
+            <typeparam name="T5"></typeparam>
+            <param name="queryable"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_PRODUCT_PROCESS_WORKUNIT">
+            <summary>
+            产品-工序匹配的工作单元（智能单元类）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CPRODUCT_ID">
+            <summary>
+            产品ID，TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CPROCESS_ID">
+            <summary>
+            流程/工序id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CWC_ID">
+            <summary>
+            智能单元类Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CWC_CODE">
+            <summary>
+            智能单元类编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE">
+            <summary>
+            工作单元-完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CWC_ID">
+            <summary>
+            智能单元 id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CWC_CODE">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CMO_LOT">
+            <summary>
+            LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CPRODUCT_CODE">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CORDER_NO">
+            <summary>
+            工单编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CUPPER_CARRIER_CODE">
+            <summary>
+            载具编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CINBOUND_TIME">
+            <summary>
+            进站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CONMACHINE_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CPRODUCTION_TIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CFIRST_PIECE_CHECK_NEEDED">
+            <summary>
+            需求首件检测
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CFIRST_PIECE_CHECK_PASSED">
+            <summary>
+            首件检测通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CSEQ">
+            <summary>
+            序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CCOMPLETION_TIME">
+            <summary>
+            完工时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.COUTBOUND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CLOWER_CARRIER_CODE">
+            <summary>
+            载具编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CDONE_SEQ">
+            <summary>
+            完工序号,取最大加1,越新的记录，值越大
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CFEEDING_SITE_CODE">
+            <summary>
+            投料载位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CRECEIVING_SITE_CODE">
+            <summary>
+            收料载位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CMATCHING_SET_CODE">
+            <summary>
+            整套编码，芯板配套后的一个套编码，一般为外层LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_DONE.CWC_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN">
+            <summary>
+            工作单元-排单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CWC_ID">
+            <summary>
+            智能单元 id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CWC_CODE">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CMO_LOT">
+            <summary>
+            LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CPRODUCT_CODE">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CORDER_NO">
+            <summary>
+            工单编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CUPPER_CARRIER_CODE">
+            <summary>
+            载具编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CINBOUND_TIME">
+            <summary>
+            进站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CONMACHINE_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CPRODUCTION_TIME">
+            <summary>
+            生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CFIRST_PIECE_CHECK_NEEDED">
+            <summary>
+            需求首件检测
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CFIRST_PIECE_CHECK_PASSED">
+            <summary>
+            首件检测通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CSEQ">
+            <summary>
+            序号,排序逆序,越新的记录,值越小。
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CFEEDING_SITE_CODE">
+            <summary>
+            投料载位编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.CMATCHING_SET_CODE">
+            <summary>
+            整套编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_PLAN.PI">
+            <summary>
+            PI值
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS">
+            <summary>
+            智能单元-统计
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CWC_ID">
+            <summary>
+            智能单元Id, TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CWC_CODE">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CWC_CLASS_ID">
+            <summary>
+            智能单元类Id, TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CWC_CLASS_CODE">
+            <summary>
+            智能单元类编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CCLASS_PRIORITY">
+            <summary>
+            类优先级, 越大，优先级越高，
+            默认1，新增的记录，按同类最大值+1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CUNIT_CAPACITY">
+            <summary>
+            单位参能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CONMACHINE_CAPACITY">
+            <summary>
+            上机产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CSCHEDULED_CAPACITY">
+            <summary>
+            已排产能
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CPLAN_PRODUCT_CODE">
+            <summary>
+            排机产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CPLAN_PRODUCT_LOT_AMOUNT">
+            <summary>
+            排机产品，已排LOT数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Models.TBL_APS_WORKUNIT_STATISTICS.CLIMIT_SAME_PRODUCT_AMOUNT">
+            <summary>
+            同产品排机限制数
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.APS.WorkUnitPlan.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Utils.EnumberEntity.Description">
+            <summary>
+            枚举的描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Utils.EnumberEntity.Name">
+            <summary>
+            枚举名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.APS.WorkUnitPlan.Utils.EnumberEntity.Value">
+            <summary>
+            枚举对象的值
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Utils.EnumHelper.GetDesc(System.Enum)">
+            <summary>
+            获得描述
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Utils.EnumHelper.GetDescription(System.Enum)">
+            <summary>
+            获得描述
+            </summary>
+            <param name="value">枚举</param>
+            <returns>描述内容</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.APS.WorkUnitPlan.Utils.SpQuery.QueryData(System.Int32,System.String,SqlSugar.ISqlSugarClient)">
+            <summary>
+            通过存储过程获取数据
+            </summary>
+            <param name="type"></param>
+            <param name="orderNo"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

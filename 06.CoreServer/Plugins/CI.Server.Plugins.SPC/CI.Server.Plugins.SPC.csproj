@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+	  <TargetFramework>net6.0</TargetFramework>
+	  <Nullable>enable</Nullable>
+	  <ImplicitUsings>enable</ImplicitUsings>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	  <OutputPath>..\..\Release Assemblies\Plugins\</OutputPath>
+	  <GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;1591;8618</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;1591;8618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Models\OldModel\**" />
+    <Content Remove="Models\OldModel\**" />
+    <EmbeddedResource Remove="Models\OldModel\**" />
+    <None Remove="Models\OldModel\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\SPCController.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="appsettings.Development.json" />
+    <Content Remove="appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\CI.Server.Plugins.DSM\Helpers\DataSetHelper.cs" Link="Helpers\DataSetHelper.cs" />
+    <Compile Include="..\CI.Server.Plugins.DSM\Models\ParameterRequestModel.cs" Link="Models\ParameterRequestModel.cs" />
+    <Compile Include="..\CI.Server.Plugins.DSM\Models\TBL_MD_DATASET.cs" Link="Models\TBL_MD_DATASET.cs" />
+    <Compile Include="..\CI.Server.Plugins.DSM\Models\TBL_MD_DATASET_LOG.cs" Link="Models\TBL_MD_DATASET_LOG.cs" />
+    <Compile Include="..\CI.Server.Plugins.DSM\Models\TBL_MD_DATASET_MODEL.cs" Link="Models\TBL_MD_DATASET_MODEL.cs" />
+    <Compile Include="..\CI.Server.Plugins.DSM\Models\TBL_MD_DATASOURCE.cs" Link="Models\TBL_MD_DATASOURCE.cs" />
+    <Compile Include="..\CI.Server.Plugins.DSM\Models\TBL_MD_DATASOURCE_TYPE.cs" Link="Models\TBL_MD_DATASOURCE_TYPE.cs" />
+    <Compile Include="..\CI.Server.Plugins.Main\Models\TBL_SYS_PARAM.cs" Link="Models\TBL_SYS_PARAM.cs" />
+    <Compile Include="..\CI.Server.Plugins.Main\Models\TBL_SYS_PARAM_TYPE.cs" Link="Models\TBL_SYS_PARAM_TYPE.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CI.Server.Plugins.Common\CI.Server.Plugins.Common.csproj">
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="CI.Base.Core">
+      <HintPath>..\..\Release Assemblies\CI.Base.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="CI.Server.Infrastructure">
+      <HintPath>..\..\Release Assemblies\CI.Server.Infrastructure.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

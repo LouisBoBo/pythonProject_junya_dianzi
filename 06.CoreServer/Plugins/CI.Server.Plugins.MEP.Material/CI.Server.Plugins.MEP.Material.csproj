@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+	  <TargetFramework>net6.0</TargetFramework>
+	  <Nullable>enable</Nullable>
+	  <ImplicitUsings>enable</ImplicitUsings>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	  <OutputPath>..\..\Release Assemblies\Plugins\</OutputPath>
+	  <GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;1591;8618</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;1591;8618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="appsettings.Development.json" />
+    <Content Remove="appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CI.Server.Plugins.Common\CI.Server.Plugins.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="CI.Server.Infrastructure">
+      <HintPath>..\..\Release Assemblies\CI.Server.Infrastructure.dll</HintPath>
+      <Private>False</Private>
+
+    </Reference>
+	  <Reference Include="CI.Base.Core">
+		  <HintPath>..\..\Release Assemblies\CI.Base.Core.dll</HintPath>
+		  <Private>False</Private>
+	  </Reference>
+	
+  </ItemGroup>
+</Project>

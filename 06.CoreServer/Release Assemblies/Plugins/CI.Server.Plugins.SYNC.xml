@@ -1,0 +1,3705 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.SYNC</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncOrgData">
+            <summary>
+            同步组织架构
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncMaterialTypeData">
+            <summary>
+            同步物料类别
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncMaterialItemData">
+            <summary>
+            同步物料信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncProductTypeData">
+            <summary>
+            同步产品类别
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncProductData">
+            <summary>
+            同步产品信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncSupplierData">
+            <summary>
+            同步供应商信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncCustomerData">
+            <summary>
+            同步客户信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncProcessData">
+            <summary>
+            同步工艺流程信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncProcessParamData">
+            <summary>
+            同步工艺参数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncEntrustData">
+            <summary>
+            同步外协工单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncLotData">
+            <summary>
+            同步工单流程卡信息和WIP信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.LotFaCheckProcess(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            LOT,FA检测，20250416【STOP USE】
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncSoData">
+            <summary>
+            同步销售订单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncSoDetailData">
+            <summary>
+            同步销售订单明细
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncUseData">
+            <summary>
+            同步人员信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncUseOrgData">
+            <summary>
+            同步人员组织信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.GetPRODUCT">
+            <summary>
+            获取同步工程数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncIQCData">
+            <summary>
+            同步IQC
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.AddIqcLog(CI.Server.Plugins.SYNC.IQCEntity)">
+            <summary>
+            生成IQC检验任务
+            </summary>
+            <param name="items"></param>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.EntrustApply">
+            <summary>
+            外协申请发起
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.RevokeEntrustApply">
+            <summary>
+            撤销外协申请
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.EntrustOther">
+            <summary>
+            外发操作
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.RevokeEntrustRecord">
+            <summary>
+            撤销外协
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.EntrustOtherReceive">
+            <summary>
+            外协回收
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.EntrustOtherComfire">
+            <summary>
+            外协确认
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.SyncCpPackage">
+            <summary>
+            成品入库
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.CptcUnPacking">
+            <summary>
+            成品退仓
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.PushConfirmECNPass">
+            <summary>
+            ECN升级
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.ErpInventoryControl">
+            <summary>
+            财务盘点-不允许过数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.WipOnlinePk">
+            <summary>
+            盘点操作
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.GetCodeByRule">
+            <summary>
+            生成工单ID
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.GetRecipe(System.Collections.Generic.List{CI.Server.Plugins.SYNC.TBL_BD_ITEM})">
+            <summary>
+            生成配方
+            </summary>
+            <param name="datas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.PushMsg(System.Collections.Generic.List{CI.Server.Plugins.SYNC.TBL_BD_ITEM})">
+            <summary>
+            消息推送
+            </summary>
+            <param name="productDatas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.DoPostRequest(System.String,System.String)">
+            <summary>
+            调用外部API接口
+            </summary>
+            <param name="url"></param>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.AnalysisDataController.DoGetRequest(System.String)">
+            <summary>
+            调用外部API接口
+            </summary>
+            <param name="url"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.DatasController.SyncData(CI.Server.Plugins.SYNC.DatasController.SYNC_MODEL)">
+            <summary>
+            公共接口
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.DatasController.DeleteFlowCard(System.Collections.Generic.List{CI.Server.Plugins.SYNC.NEWFlowCard})">
+            <summary>
+            删除流程卡、WIP、过数记录、报废记录
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.DatasController.GetLotId(CI.Server.Plugins.SYNC.DatasController.LOT_MODEL)">
+            <summary>
+            获取工单ID
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.DatasController.CheckEntrustInsideRecall(System.Collections.Generic.List{CI.Server.Plugins.SYNC.ProductionEntrust})">
+            <summary>
+            外发调回验证接口
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.DatasController.EntrustInsideRecall">
+            <summary>
+            ERP代发调回，删除WIP（CSTATE=D）、MES插入一条过数记录并调ERP接口传给ERP
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.DatasController.WipReturnErpApi(CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG)">
+            <summary>
+            调ERP过数接口
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetCustomerData">
+            <summary>
+            获取ERP系统客户
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetSP_QA_ScrapRecord_QueryM1M2">
+            <summary>
+            老厂报废记录 每小时执行一次
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetWIP_PassRecord">
+            <summary>
+            老厂互调记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetPRODUCTS">
+            <summary>
+            获取同步工程数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetProcessData">
+            <summary>
+            获取ERP系统工艺
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetProcessParam">
+            <summary>
+            获取ERP系统工艺属性
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetProductData">
+            <summary>
+            获取ERP系统产品
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetItemData(System.String)">
+            <summary>
+            获取ERP系统物料
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetENGMaterCore">
+            <summary>
+            批量获取芯板数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetMaZuanZui">
+            <summary>
+            获取钻嘴槽刀
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetENGMaterPP">
+            <summary>
+            批量获取PP数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetProcess_ParamData">
+            <summary>
+            获取ERP工艺参数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetSfc_So">
+            <summary>
+            获取订单资料
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.GetItemType">
+            <summary>
+            获取ERP系统物料类别
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.InsAndUpdateWIPOnline">
+            <summary>
+            重新同步失败的WIP数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.DelWIPOnline">
+            <summary>
+            重新删除失败的WIP数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.SyncUndoIQCErpTx(System.Threading.CancellationToken)">
+            <summary>
+            同步未做的IQC入库
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.ErpDataController.SyncUndoWIPErpTx(System.Threading.CancellationToken)">
+            <summary>
+            同步WIP接口 
+             目前执行逻辑 按时间排序
+                遇到失败了就直接停止不再执行
+            </summary>
+            <param name="token"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.Controllers.HandleProcessCapabilityController">
+            <summary>
+            处理制程能力
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.SYNC.Controllers.HandleProcessCapabilityController.USER_SYS">
+            <summary>
+            系统用户
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.Controllers.HandleProcessCapabilityController.Deal(CI.Server.Plugins.SYNC.Dto.ProcessCapability.DealInputDto)">
+            <summary>
+            处理。目标，处理缓存制程能力值，同时生成产品对应工序，匹配到的智能单元类
+            var processCapability = new HandleProcessCapabilityController(UnitOfWork, HContext, Configuration, LoggerFactory);        
+            await processCapability.Deal(productCode);
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.Controllers.HandleProcessCapabilityController.CheckRecipeItemResult(CI.Server.Plugins.SYNC.Dto.ProcessCapability.RecipeItemCheckInput)">
+            <summary>
+            获取参数结果
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.Controllers.HandleProcessCapabilityController.EvaluateExpression(System.String)">
+            <summary>
+            表达式
+            </summary>
+            <param name="expression"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.SYNC.Controllers.HandleProcessCapabilityController.AddOrDeleteProductProcessWorkUnit(CI.Server.Plugins.SYNC.Dto.ProcessCapability.AddOrDeleteProduceProcessWorkUnitDto)">
+            <summary>
+            避免db链接的重复管理
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.Dto.ProcessCapability.RecipeItemCheckInput">
+            <summary>
+            参数检查入参
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Dto.ProcessCapability.RecipeItemCheckInput.ProductCode">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Dto.ProcessCapability.RecipeItemCheckInput.ProcessCode">
+            <summary>
+            工序编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Dto.ProcessCapability.RecipeItemCheckInput.RecipeItemId">
+            <summary>
+            参数Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Dto.ProcessCapability.RecipeItemCheckInput.MiDatas">
+            <summary>
+            Mi 数据
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.Dto.ProcessCapability.WorkUnitClassVersionDto">
+            <summary>
+            智能单元类-配方版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Dto.ProcessCapability.WorkUnitClassVersionDto.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Dto.ProcessCapability.WorkUnitClassVersionDto.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.Dto.ProcessCapability.TmpCheck">
+            <summary>
+            临时用于验证sql
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_APS_PRODUCT_PROCESS_WORKUNIT">
+            <summary>
+            产品-工序匹配的工作单元（智能单元类）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CPRODUCT_ID">
+            <summary>
+            产品ID，TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CPROCESS_ID">
+            <summary>
+            流程/工序id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CWC_ID">
+            <summary>
+            智能单元类Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_APS_PRODUCT_PROCESS_WORKUNIT.CWC_CODE">
+            <summary>
+            智能单元类编码
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM">
+            <summary>
+            配方项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CRI_NO">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CRI_DATA_TYPE">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CRI_DATA_UNIT">
+            <summary>
+            配方项目数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CVALUE_TYPE">
+            <summary>
+            标准值类型：1固定值、2表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM_PROCESS">
+            <summary>
+            工序关联配方项目
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM_PROCESS.CPROCESS_ID">
+            <summary>
+            工序Id
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_ITEM_PROCESS.CRI_ID">
+            <summary>
+            配方项目Id
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT">
+            <summary>
+            产品配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT">
+            <summary>
+            智能单位类配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK">
+            <summary>
+            智能单位类配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_ID">
+            <summary>
+            配方项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NO">
+            <summary>
+            配方项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSTANDARD_VALUE">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NO">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_DESC">
+            <summary>
+            智能单元描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_SMART_UNIT.CSMART_UNIT_TYPE">
+            <summary>
+            类型：1智能单元类、2智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_SMART_UNIT.CPARENT">
+            <summary>
+            父级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_SMART_UNIT.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_WC_PROCESS_LINK">
+            <summary>
+            工位/工站-工序关联
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_WC_PROCESS_LINK.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_WC_PROCESS_LINK.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ModelsBorrow.TBL_BD_WC_PROCESS_LINK.CSEQ">
+            <summary>
+            工序顺序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK">
+            <summary>
+            产品配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CR_PRODUCT_ID">
+            <summary>
+            产品配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_ID">
+            <summary>
+            参数ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NO">
+            <summary>
+            参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_TYPE">
+            <summary>
+            参数类型:1设备配方、2看板配方、3调度配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CEXPRESSION">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CSTANDARD_VALUE">
+            <summary>
+            标准值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CREAL_VALUE">
+            <summary>
+            实际值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CIS_MUST">
+            <summary>
+            是否必填
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CIS_OK">
+            <summary>
+            是否正确
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CSMART_UNIT_NAME">
+            <summary>
+            智能单元类名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.COLOUR">
+            <summary>
+            颜色：默认黑色
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CSTATUS">
+            <summary>
+            状态:0未审核、1已审核
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT_LINK.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.NewRootObject">
+            <summary>
+            根对象
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.Gx">
+            <summary>
+            工序关联信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Gx.TaskNo_JT">
+            <summary>
+            JT任务编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Gx.TaskNo_M4">
+            <summary>
+            M4任务编号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.Se">
+            <summary>
+            工序开始结束记录
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Se.TaskNo_M4">
+            <summary>
+            M4任务编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Se.StartLayter">
+            <summary>
+            起始层
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Se.StartTechno">
+            <summary>
+            起始工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Se.EndLayter">
+            <summary>
+            结束层
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Se.EndTechno">
+            <summary>
+            结束工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Se.OperaMan">
+            <summary>
+            操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.Se.OperaTime">
+            <summary>
+            操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.FlowCardOperation.ProductID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.FlowCardOperation.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.FlowCardOperation.Unit">
+            <summary>
+            单位（P=件）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.FlowCardOperation.ProcessID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.FlowCardOperation.DeleteReason">
+            <summary>
+            删除原因（如：流程卡作废）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.FlowCardOperation.Operator">
+            <summary>
+            操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.FlowCardOperation.OperationTime">
+            <summary>
+            操作时间（格式：yyyy-MM-dd HH:mm:ss）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_ONLINE.ProductID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_ONLINE.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_ONLINE.Wip">
+            <summary>
+            WIP数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_ONLINE.Unit">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_ONLINE.ProcessID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_ONLINE.ScrapUnit">
+            <summary>
+            报废数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_ONLINE.IsRework">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.ProductID">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.PassType">
+            <summary>
+            过数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.OutQty">
+            <summary>
+            出板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.OutWip">
+            <summary>
+            出板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.OutUnit">
+            <summary>
+            出板单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.OutProcessID">
+            <summary>
+            出板工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.InQty">
+            <summary>
+            收板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.InWIP">
+            <summary>
+            收板数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.InUnit">
+            <summary>
+            收板单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.InProcessID">
+            <summary>
+            收板工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.ScrapUnit">
+            <summary>
+            报废数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ERP_WIP_PASS.IsRework">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.EntrustNo">
+            <summary>
+            委托单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.EntrustLaunchFactory">
+            <summary>
+            委托发起工厂
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ProductID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.FlowCardNo">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ProcessID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.LayoutFor">
+            <summary>
+            布局位置
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.Wip">
+            <summary>
+            在制品数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.Unit">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ScrapSet">
+            <summary>
+            报废设定值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ScrapUnit">
+            <summary>
+            报废单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ProductStyle">
+            <summary>
+            产品样式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.LayerNum">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.FPCParamNo">
+            <summary>
+            FPC参数编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.IsRework">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ReworkOutID">
+            <summary>
+            返工输出ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ReworkReason">
+            <summary>
+            返工原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.ReworkCount">
+            <summary>
+            返工次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.DoYear">
+            <summary>
+            执行年份
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.DoWeek">
+            <summary>
+            执行周
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionEntrust.EDID">
+            <summary>
+            EDI ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.NEWFlowCard">
+            <summary>
+            流程卡信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.NEWWIP">
+            <summary>
+            在制品信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.WorkUnitLotDto">
+            <summary>
+            智能单元+lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.WorkUnitLotDto.Lot">
+            <summary>
+            Lot
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.WorkUnitLotDto.ProcessId">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionBatch.BatchControlNo">
+            <summary>
+            批量管控号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.ProductionBatch.BatchControlNoIsOver">
+            <summary>
+            批量管控号是否结束
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.JSON_TBL_BD_ITEM_TYPE_MODEL.ClassCode">
+            <summary>
+            类别代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.JSON_TBL_BD_ITEM_TYPE_MODEL.ClassName">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.JSON_TBL_BD_ITEM_MODEL.VendorBoardID">
+            <summary>
+            型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.JSON_TBL_BD_PRODUCT_MODEL.CustomerProjectID">
+            <summary>
+            客户项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.JSON_TBL_BD_PRODUCT_MODEL.FaceTechName">
+            <summary>
+            表面处理方式
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.FlowCard">
+             <summary>
+            工单流程卡 
+             </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.WIP.LayoutFor">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.WIP.ProductStyle">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.WIP.LayerNum">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_3RD_API_INTERACTION_LOG">
+            <summary>
+            接口日志
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_3RD_API_INTERACTION_LOG.CAPI_URL">
+            <summary>
+            地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_3RD_API_INTERACTION_LOG.CREQUEST_MESSAGE">
+            <summary>
+            请求报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_3RD_API_INTERACTION_LOG.CRESPONSE_MESSAGE">
+            <summary>
+            响应报文
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_3RD_API_INTERACTION_LOG.CPLUGIN_NAME">
+            <summary>
+            插件名字
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_3RD_API_INTERACTION_LOG.CCONTROLLER_NAME">
+            <summary>
+            controller名字
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER">
+            <summary>
+            TBL_BD_CUSTOMER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CUSTOMER_NO">
+            <summary>
+            客户编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CUSTOMER_SHORT_NO">
+            <summary>
+            客户简码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CUSTOMER_SHORT">
+            <summary>
+            客户简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CUSTOMER_NAME">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CADDRESS">
+            <summary>
+            客户地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CPHONE">
+            <summary>
+            联系电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CUSER">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CSOURCE_ID">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CUSTOMER_DESC">
+            <summary>
+            客户描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CBUSINESS_TYPE">
+            <summary>
+            商机类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CRECORD_DATE">
+            <summary>
+            商机登记日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CGROUP_COMPANY">
+            <summary>
+            集团公司
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CCUSTOMER_TYPE">
+            <summary>
+            客户分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CSALES_ID">
+            <summary>
+            销售人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CBUSINESS_STATUS">
+            <summary>
+            商机状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CINDUSTRY_ID">
+            <summary>
+            所属行业
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CPROVINCE_ID">
+            <summary>
+            所属省
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CCITY_ID">
+            <summary>
+            所属市
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CTEL">
+            <summary>
+            固定电话
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CFAX">
+            <summary>
+            传真
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CREGISTER_DATE">
+            <summary>
+            成立日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CREGISTERED_CAPITAL">
+            <summary>
+            注册资金（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CSTAFF_SIZE">
+            <summary>
+            人员规模（人）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CYEARLY_OUTPUT_VALUE">
+            <summary>
+            年产值（万）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CAUDIT_STATUS">
+            <summary>
+            审核状态(10:审核中,20:审核通过,30:审核未通过)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_CUSTOMER.CDESC">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM.CITEM_WEIGHT">
+            <summary>
+            产品单重
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM.CCUSTOMER_MATERIAL">
+            <summary>
+            客户料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM.CCUSTOMER_MODEL">
+            <summary>
+            客户型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM.CFACE_TECH_NAME">
+            <summary>
+            表面处理方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM.CPCS_SALE_AREA">
+            <summary>
+            销售PCS面积
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE">
+            <summary>
+            TBL_BD_ITEM_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CITEM_TYPE_NO">
+            <summary>
+            类别代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CITEM_TYPE_NAME">
+            <summary>
+            类别名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CITEM_TYPE_BARCODE">
+            <summary>
+            类别条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CITEM_CONTROL_TYPE">
+            <summary>
+            管控方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CPARENT_TYPE_ID">
+            <summary>
+            上级分类
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CITEM_TYPE_PATH">
+            <summary>
+            类别路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CSEQ">
+            <summary>
+            父级下的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_ITEM_TYPE.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PROCESS.CPROCESS_TYPE_ID">
+            <summary>
+            类型：1工序、2工艺
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_BD_PROCESS_PARAMS">
+            <summary>
+            工艺参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PROCESS_PARAMS.CPROCESS_ID">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PROCESS_PARAMS.CIS_PANEL_WIP">
+            <summary>
+            是否Panel结存
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PROCESS_PARAMS.CIS_SET_WIP">
+            <summary>
+            是否Set结存
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PROCESS_PARAMS.CIS_UNIT_WIP">
+            <summary>
+            是否Unit结存
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_BD_PRODUCT">
+            <summary>
+            TBL_BD_PRODUCT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PRODUCT.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_BD_PRODUCT_EXT">
+            <summary>
+            TBL_BD_PRODUCT_EXT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PRODUCT_EXT.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_BD_PRODUCT_TYPE">
+            <summary>
+            TBL_BD_PRODUCT_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_BD_PRODUCT_TYPE.CSOURCE_ID">
+            <summary>
+            来源ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_BD_RULE">
+            <summary>
+            TBL_BD_RULE
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_ERP_BC">
+            <summary>
+            TBL_ERP_BC
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_ERP_DRILL_BIT">
+            <summary>
+            TBL_ERP_DRILL_BIT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_ERP_FACTORY_TRANSFER">
+            <summary>
+            TBL_ERP_FACTORY_TRANSFER
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_ERP_INVENTORY_CONTROL">
+            <summary>
+            TBL_ERP_INVENTORY_CONTROL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_ERP_INVENTORY_CONTROL.CIS_INVENTORY">
+            <summary>
+            是否盘点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_ERP_INVENTORY_CONTROL.CALLOW_PROC_PASS_NUM">
+            <summary>
+            是否允许过数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_ERP_INVENTORY_CONTROL.CALLOW_PACK_DEL">
+            <summary>
+            是否允许成品打包
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_ERP_PP">
+            <summary>
+            TBL_ERP_PP
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_ERP_SCRAP">
+            <summary>
+            TBL_ERP_SCRAP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_JOB_DATA.CSTATUS">
+            <summary>
+            状态：0待解析、1解析成功、2解析失败
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_JOB_DATA.CERROR">
+            <summary>
+            失败信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_BOM">
+            <summary>
+            TBL_MI_BOM
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_DRILL">
+            <summary>
+            TBL_MI_DRILL
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_FLOW_START_END">
+            <summary>
+            TBL_MI_FLOW_START_END
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_FLOW_START_END.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_FLOW_START_END.CSTART_LAYTER">
+            <summary>
+            开始型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_FLOW_START_END.CSTART_TECHNO">
+            <summary>
+            开始工艺
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_FLOW_START_END.CEND_LAYTER">
+            <summary>
+            结束型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_FLOW_START_END.CEND_TECHNO">
+            <summary>
+            结束工艺
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_IMPEDANCE">
+            <summary>
+            TBL_MI_IMPEDANCE
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_LAYOUT">
+            <summary>
+            TBL_MI_LAYOUT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_LAYOUT.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_MILL">
+            <summary>
+            TBL_MI_MILL
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:CI.Server.Plugins.SYNC.TBL_MI_PRESSING" -->
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_FLOW">
+            <summary>
+            TBL_MI_PROCESS_FLOW
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_FLOW_REMARK">
+            <summary>
+            TBL_MI_PROCESS_FLOW_REMARK
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_PARAM">
+            <summary>
+            MI工艺参数信息
+            </summary>
+            <summary>
+            TBL_MI_PROCESS_PARAM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_PARAM.CPROCESS_NO">
+            <summary>
+            工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_PARAM.CPARAM_CODE">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_PARAM.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_PARAM.CDISPLAY_ORDER">
+            <summary>
+            顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_PARAM.CPARAM_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MI_PROCESS_PARAM.CPARAM_DEFAULT_VALUE">
+            <summary>
+            默认值
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_PRODUCT_PARAM">
+            <summary>
+            TBL_MI_PRODUCT_PARAM
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_STRUCT">
+            <summary>
+            TBL_MI_STRUCT
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MI_XRAY_DATA">
+            <summary>
+            TBL_MI_XRAY_DATA
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_MO">
+            <summary>
+            TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CORDER_DATETIME">
+            <summary>
+            工单日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CPARENT_ID">
+            <summary>
+            父级工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.PLAN_CSCRAP_QTY_PCS">
+            <summary>
+            待报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.PLAN_CSCRAP_QTY_PNL">
+            <summary>
+            待报废PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.PLAN_CSCRAP_QTY_SET">
+            <summary>
+            待报废SET数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CPLAN_START_TIME">
+            <summary>
+            预计生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CPLAN_END_TIME">
+            <summary>
+            预计完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CACTULA_START_TIME">
+            <summary>
+            实际生产时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CACTULA_END_TIME">
+            <summary>
+            实际完成时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSO_DTL_ID">
+            <summary>
+            销售单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CIS_MANUAL">
+            <summary>
+            是否手工创建
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CLEVEL">
+            <summary>
+            级别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CORDER_NO">
+            <summary>
+            工单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSCHEDULE_QTY">
+            <summary>
+            已排产数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSOURCE_ORDER_NO">
+            <summary>
+            来源单号：配料单或生产批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CROUTE_ID">
+            <summary>
+            工艺路线ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CMO_LOT">
+            <summary>
+            流程卡号或LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSEQ">
+            <summary>
+            批次顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CIS_ACTIVITY">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSTATUS">
+            <summary>
+            工单状态：来源数据字典SFC_MO_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CPROCESS_ID">
+            <summary>
+            工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CTYPE_ID">
+            <summary>
+            工单类型：10正常拆卡、11返工拆卡
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CPLAN_QTY_PCS">
+            <summary>
+            计划PCS数=报废数+完工数+在线数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CPLAN_QTY">
+            <summary>
+            计划PNL数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.BatchControlNo">
+            <summary>
+            流程管控批号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSCRAP_QTY_PCS">
+            <summary>
+            报废PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CCOMPLETED_QTY">
+            <summary>
+            完工入库数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSOURCE_ID">
+            <summary>
+            来源ID：ERP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CCUST_ORDER">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CEND_CUSTOMER">
+            <summary>
+            终端客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CLAYER">
+            <summary>
+            层数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CUST_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CSCRAP_QTY_PNL">
+            <summary>
+            报废数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CCUT_TYPE">
+            <summary>
+            切割类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CFLOW_CARD_SN">
+            <summary>
+            二维码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CGL_TASK_NO">
+            <summary>
+            补料的TaskNo
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CRECOVER_NO">
+            <summary>
+            回收单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_MO.CRECOVE_STATUS">
+            <summary>
+            1外协申请发起、2撤销外协申请、3外发操作、4撤销外协、5外协回收、6外协确认
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_NP_TEMPLATE_ITEM.CSAMPLING_ID">
+            <summary>
+            抽样基准ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_PROCESS_PARAM">
+            <summary>
+            工艺参数库
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_QM_IQC_FREQUENCY">
+            <summary>
+            TBL_QM_IQC_FREQUENCY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_FREQUENCY.CCOUNT_UNIT">
+            <summary>
+            次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_FREQUENCY.CFREQ_UNIT">
+            <summary>
+            频率单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_FREQUENCY.CFREQ_DESC">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG">
+            <summary>
+            TBL_QM_IQC_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CTEMPLATE_ID">
+            <summary>
+            模版id  TBL_NP_TEMPLATE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CRECEIVING_DTL_ID">
+            <summary>
+            送货单子表id TBL_SRM_RECEIVING_DTL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CITEM_ID">
+            <summary>
+            物料id  TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CINSPECTION_QTY">
+            <summary>
+            检验数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CRESULT">
+            <summary>
+            检验结果  1:合格；0：不合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CAUDIT_USER">
+            <summary>
+            审核用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CAUDIT_REMARK">
+            <summary>
+            审核备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CAUDIT_STATUS">
+            <summary>
+            状态 0待检验,1待审核,2已通过,3已驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.COK_QTY">
+            <summary>
+            合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CNG_QTY">
+            <summary>
+            不合格数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CJUDGMENT_RESULT">
+            <summary>
+            判定结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CJUDGMENT_USER">
+            <summary>
+            判定人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CJUDGMENT_TIME">
+            <summary>
+            判定时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CITEM_NO">
+            <summary>
+            物料编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CITEM_NAME">
+            <summary>
+            物料名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CITEM_SPEC">
+            <summary>
+            物料规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CVENDOR_ID">
+            <summary>
+            供应商编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CVENDOR_SHORT_NAME">
+            <summary>
+            供应商简称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CVENDOR_NAME">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CQTY_RECEIVED">
+            <summary>
+            到货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CQTY_ACCEPTED">
+            <summary>
+            接收数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CQTY_ACC_NOW">
+            <summary>
+            库存数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CPURCH_PRICE">
+            <summary>
+            采购单价
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CTAXL">
+            <summary>
+            税率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CINSTOCK_ID">
+            <summary>
+            到货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CCURRENCY">
+            <summary>
+            币种
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CWH_CODE">
+            <summary>
+            仓库代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CWH_NAME">
+            <summary>
+            仓库名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CCOMPANY_NAME">
+            <summary>
+            公司名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CFACTORY">
+            <summary>
+            厂别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CPURCH_NO">
+            <summary>
+            请购单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CPO_NO">
+            <summary>
+            采购单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CINSPECTION_USER">
+            <summary>
+            检验人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CINSPECTION_TIME">
+            <summary>
+            检验时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CDEL_NO">
+            <summary>
+            送货单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CPRODUCT_DATE">
+            <summary>
+            生产日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CEXPIRATION_DATE">
+            <summary>
+            保质期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CVENDOR_DEL_BATCH">
+            <summary>
+            供应商批次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CACC_UNITS">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CMATER_MODEL">
+            <summary>
+            物料型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG.CMAER_THICK">
+            <summary>
+            厚度
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_LOG_ITEM.CSTATUS">
+            <summary>
+            状态：1正常，2禁用
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_QM_IQC_TEMPLATE_LINK">
+            <summary>
+            IQC模板关联表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_TEMPLATE_LINK.CTEMPLATE_ID">
+            <summary>
+            模板ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_TEMPLATE_LINK.CITEM_ID">
+            <summary>
+            物料ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_TEMPLATE_LINK.CITEM_TYPE_ID">
+            <summary>
+            物料类型ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_TEMPLATE_LINK.CIS_CHANGE">
+            <summary>
+            是否变更
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_IQC_TEMPLATE_LINK.CREMARKS">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL">
+            <summary>
+            MRB报废明细
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CMAIN_ID">
+            <summary>
+            报废主表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CRESPONSIBLE_PROCESS_ID">
+            <summary>
+            责任工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSCRAP_TYPE">
+            <summary>
+            报废类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CDEFECT_ID">
+            <summary>
+            缺陷
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSCRAP_QTY_PNL">
+            <summary>
+            报废数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSCRAP_QTY_SET">
+            <summary>
+            报废数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSCRAP_QTY_UNIT">
+            <summary>
+            报废数量UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSCRAP_UNIT">
+            <summary>
+            报废单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSCRAP_GROSS_AREA">
+            <summary>
+            报废毛面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSCRAP_GROSS_NET_AREAS">
+            <summary>
+            报废净面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CPROCESS_CYCLE">
+            <summary>
+            报废责任工序周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CIS_RED_CHONG">
+            <summary>
+            是否红冲
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CRED_CHONG_QTY_PNL">
+            <summary>
+            红冲数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CRED_CHONG_QTY_SET">
+            <summary>
+            红冲数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CRED_CHONG_QTY_UNIT">
+            <summary>
+            红冲数量UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CIS_REWORK">
+            <summary>
+            是否返工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CIS_OUTGOING">
+            <summary>
+            是否外发
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CIS_OUTSOURCING">
+            <summary>
+            是否外协
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CIS_MATERIAL">
+            <summary>
+            是否材料质量报废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CIS_MATERIAL_SUPPLIER">
+            <summary>
+            材料供应商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CIS_OUTSOURCING_SUPPLIER">
+            <summary>
+            外协厂商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_DETAIL.CSTATUS">
+            <summary>
+            状态：1未红冲、2已红冲、3已取消
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN">
+            <summary>
+            MRB报废主表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSCRAP_NO">
+            <summary>
+            报废单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSCRAP_DATE">
+            <summary>
+            报废时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSCRAP_USER">
+            <summary>
+            报废人员
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSCRAP_PROCESS_ID">
+            <summary>
+            报废工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CPROCESS_SEQ">
+            <summary>
+            报废时，作业单所在步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CCUSTOMER_CODE">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CITEM_ID">
+            <summary>
+            产品型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CORDER_NO">
+            <summary>
+            工单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CBARCODE">
+            <summary>
+            条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CCYCLE">
+            <summary>
+            周期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSTATUS">
+            <summary>
+            状态：1待审批、2审批中 3 已报废 4重新提交
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSCRAP_TYPE">
+            <summary>
+            报废类型：1生产报废,2盘点报废,3成品报废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CPPROVAL">
+            <summary>
+            当前审批节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSPLICING">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CBATCH_CODE">
+            <summary>
+            批量管控号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CORDER_QTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CBOARD_LEVEL">
+            <summary>
+            板层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CPRODUCTION_TYPE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CPRODUCT_TYPE">
+            <summary>
+            产品类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSCRAP_NET_AREA">
+            <summary>
+            报废净面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CSCRAP_AREA">
+            <summary>
+            报废毛面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_MRB_MAIN.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_QM_UNQUALIFIED_PROCESS">
+            <summary>
+            不合格品返工流程
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_UNQUALIFIED_PROCESS.CAPPLY_ID">
+            <summary>
+            申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_UNQUALIFIED_PROCESS.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_UNQUALIFIED_PROCESS.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_UNQUALIFIED_PROCESS.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_QM_UNQUALIFIED_PROCESS.CFLOW_INDEX">
+            <summary>
+            流程索引
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK">
+            <summary>
+            LOT锁定
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_NO">
+            <summary>
+            锁定编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_TYPE">
+            <summary>
+            锁定类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_REASON">
+            <summary>
+            锁定原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_DESC">
+            <summary>
+            锁定描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_USER">
+            <summary>
+            锁定人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_TIME">
+            <summary>
+            锁定时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CUNLOCK_USER">
+            <summary>
+            解锁人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CUNLOCK_TIME">
+            <summary>
+            解锁时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CUNLOCK_DESC">
+            <summary>
+            解锁备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CMO_LOT">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CORDER_NO">
+            <summary>
+            工单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CPRODUCT_NO">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_QTY_PNL">
+            <summary>
+            锁定数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CLOCK_QTY_PCS">
+            <summary>
+            锁定数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_LOT_LOCK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CSTATUS">
+            <summary>
+            状态，来源数据字典
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CCUSTOMER_ITEM_NO">
+            <summary>
+            客户料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CCUSTOMER_ITEM_NAME">
+            <summary>
+            客户型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CLOCATION_ID">
+            <summary>
+            货位ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CSPLIT_DATETIME">
+            <summary>
+            拆分时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CIS_REPRINT">
+            <summary>
+            是否补打
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CBOX_SPEC">
+            <summary>
+            箱规
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CUSTOMER_ORDER_NO">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CTASK_NO">
+            <summary>
+            投产单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE.CWHARE_NAME">
+            <summary>
+            仓库
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL">
+            <summary>
+            TBL_SFC_PACKAGE_DETAIL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CPACKAGE_ID">
+            <summary>
+            包装条码表CID：TBL_SFC_PACKAGE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CBARCODE">
+            <summary>
+            外箱条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CSALES_ORDER">
+            <summary>
+            销售订单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CTASK_NO">
+            <summary>
+            投产单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CMO_LOT">
+            <summary>
+            流程卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CQTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CRETURN_TIME">
+            <summary>
+            退仓时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CPROCESS_NO">
+            <summary>
+            工序代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_PACKAGE_DETAIL.CPROCESS_NAME">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT">
+            <summary>
+            产品配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CITEM_ID">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CPROCESS_ID">
+            <summary>
+            工序ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核驳回、3审核中
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT">
+            <summary>
+            工艺审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER_GC">
+            <summary>
+            工程审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME_GC">
+            <summary>
+            工艺审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC_GC">
+            <summary>
+            工艺审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT_GC">
+            <summary>
+            工艺审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER_PZ">
+            <summary>
+            品质审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME_PZ">
+            <summary>
+            品质审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC_PZ">
+            <summary>
+            品质审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT_PZ">
+            <summary>
+            品质审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_USER_PB">
+            <summary>
+            品保审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_TIME_PB">
+            <summary>
+            品保审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_DESC_PB">
+            <summary>
+            品保审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CAUDIT_RESULT_PB">
+            <summary>
+            品保审核结果
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_RECIPE_PRODUCT.CRECIPE_TYPE">
+            <summary>
+            配方类型：1产品配方、2工单配方
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_SO">
+            <summary>
+            TBL_SFC_SO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CORDER_NO">
+            <summary>
+            订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CPRODUCT_NO">
+            <summary>
+            产品
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CCUSTOMER_ID">
+            <summary>
+            客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CBATCH_QTY">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CDEL_UNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CDEL_QTY">
+            <summary>
+            交货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CDEL_DATE">
+            <summary>
+            交货日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CSTATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CPLAN_DEL_DATE">
+            <summary>
+            计划交货日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CORDER_NO_BATCH_NO">
+            <summary>
+            订单批次号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CFIRST_PLAN_DEL_DATE">
+            <summary>
+            第一次计划交货日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CCUSTOMER_ORDER_NO">
+            <summary>
+            客户订单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CDEL_REMARK">
+            <summary>
+            交货备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO.CCUSTOMER_PO">
+            <summary>
+            终端客户订单
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL">
+            <summary>
+            TBL_SFC_SO_DETAIL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CQTY">
+            <summary>
+            订单数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CAREA">
+            <summary>
+            下单面积
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CUNIT">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CSPARE_QTY">
+            <summary>
+            备品数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CDELIVERED_QTY">
+            <summary>
+            已交货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CRETURN_QTY">
+            <summary>
+            已退货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CSTATUS">
+            <summary>
+            订单明细状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CORDER_NO">
+            <summary>
+            销售订单
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CBATCH_NO">
+            <summary>
+            订单行号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CPLAN_DATETIME">
+            <summary>
+            回复交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CMARKET_DATETIME">
+            <summary>
+            市场交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CPRODUCT_NO">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CDELIVERY_DATETIME">
+            <summary>
+            客户交期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CPNL_QTY">
+            <summary>
+            订单数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CSET_QTY">
+            <summary>
+            订单数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CCOMPLETED_QTY">
+            <summary>
+            订单完工数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CCUSTOMER_ID">
+            <summary>
+            客户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CIS_FINISH">
+            <summary>
+            是否出货完成
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_SO_DETAIL.CORDER_NO_BATCH_NO">
+            <summary>
+            订单批次号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_TASK_NO">
+            <summary>
+            TBL_SFC_TASK_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_TASK_NO.CTASK_NO_SO">
+            <summary>
+            销售订单：TaskNo_JT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_TASK_NO.CTASK_NO_MO">
+            <summary>
+            工单：TaskNo_M4
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_WIP">
+            <summary>
+            TBL_SFC_WIP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CWIP_PATH">
+            <summary>
+            在制品路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPRE_PROCESS_SEQ">
+            <summary>
+            上一工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CQC_NUM">
+            <summary>
+            检验次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CIS_HOLD">
+            <summary>
+            是否暂停
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CTYPE">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPARENT_ID">
+            <summary>
+            父在制品ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSTATUS">
+            <summary>
+            1入站、2上机、3下机、4出站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPRE_WORKSTATION_ID">
+            <summary>
+            上一个工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CWORKSTATION_ID">
+            <summary>
+            当前工站
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPROCESS_ACTION_ID">
+            <summary>
+            当前工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CNG_NUM">
+            <summary>
+            维修次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSEQ">
+            <summary>
+            PNL码的顺序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CIS_PRINT">
+            <summary>
+            是否打印
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CREWORK_STEP">
+            <summary>
+            返工前步骤号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSTORAGE_PNL_QTY">
+            <summary>
+            待入库PNL数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CSTORAGE_PCS_QTY">
+            <summary>
+            待入库PCS数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CUNQUALIFIED_APPLY_ID">
+            <summary>
+            关联不合格申请单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CFACTORY">
+            <summary>
+            工厂
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG">
+            <summary>
+            TBL_SFC_WIP_LOG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CITEM_NO">
+            <summary>
+            产品编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CITEM_NAME">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CITEM_SPEC">
+            <summary>
+            产品规格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPRE_SCAN_DATETIME">
+            <summary>
+            前一个工序扫描时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPRE_PROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPROCESS_SEQ">
+            <summary>
+            当前工序顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CIS_COMPLETED">
+            <summary>
+            是否完工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CIS_SCRAP">
+            <summary>
+            是否废弃
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CIS_NG">
+            <summary>
+            是否维修
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CHOST_NAME">
+            <summary>
+            电脑名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CSCAN_DATE">
+            <summary>
+            扫描日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CWIP_ID">
+            <summary>
+            WIP表ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CWIP_NO">
+            <summary>
+            在制品编号/流程卡号CMO_LOT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CBARCODE_CATEGORY">
+            <summary>
+            条形码类别：LOT、PNL、SET、PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CSCAN_BARCODE">
+            <summary>
+            条形码/工单编号CORDER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CORDER_ID">
+            <summary>
+            工单ID：TBL_MO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CSCHEDULE_ID">
+            <summary>
+            排产ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CITEM_ID">
+            <summary>
+            产品ID：TBL_BD_ITEM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CWC_ID">
+            <summary>
+            智能单元ID：TBL_BD_SMART_UNIT
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPRE_PROCESS_ID">
+            <summary>
+            上一工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPRE_PROCESS_STATUS_ID">
+            <summary>
+            上一工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPRE_PROCESS_ACTION_ID">
+            <summary>
+            上一工序操作
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPROCESS_ID">
+            <summary>
+            当前工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPROCESS_STATUS_ID">
+            <summary>
+            当前工序状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPROCESS_ACTION_ID">
+            <summary>
+            上一工序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CNEXT_PROCESS_ID">
+            <summary>
+            下一个工序ID：TBL_BD_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CSTART_TIME">
+            <summary>
+            入站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CSTART_PROD_TIME">
+            <summary>
+            上机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CEND_TIME">
+            <summary>
+            出站时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CEND_PROD_TIME">
+            <summary>
+            下机时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CQTY">
+            <summary>
+            数量PNL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CQTY_SET">
+            <summary>
+            数量SET
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CQTY_PCS">
+            <summary>
+            数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CSPARE_QTY">
+            <summary>
+            剩余数量PCS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CNG_QTY">
+            <summary>
+            不良数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CSCAN_TYPE">
+            <summary>
+            类型：1自动、2人工
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CQC_RESULT">
+            <summary>
+            检验结果是否合格
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPROD_TYPE">
+            <summary>
+            生产类型：1生产生产、2返工生产、3外发生产
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CLAYOUT_FOR">
+            <summary>
+            拼板方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CPRODUCT_STYLE">
+            <summary>
+            生产类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CLAYER_NUM">
+            <summary>
+            层次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CTASK_NO">
+            <summary>
+            任务单号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_SFC_WIP_LOG.CENTRUST_NO">
+            <summary>
+            外发单号
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH">
+            <summary>
+            TBL_UD_EMOBILE_PUSH
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CCLASS">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CUSER_CODE">
+            <summary>
+            用户账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CUSER_NAME">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CLOT_NO">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CMSG">
+            <summary>
+            推送消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CIS_PUSH">
+            <summary>
+            是否推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CNEED_LOCK">
+            <summary>
+            (备用字段)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CTYPE_CODE">
+            <summary>
+            类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CTYPE_NAME">
+            <summary>
+            类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CLINK_ID">
+            <summary>
+            链接ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CPUSH_USERS">
+            <summary>
+            推送用户，多个用户使用英文分号分开
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.SYNC.TBL_UD_EMOBILE_PUSH.CSOURCE_NAME">
+            <summary>
+            数据来源名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.SYNC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.SYNC.PluginConsts.ERPAddress">
+            <summary>
+            ERP接口地址
+            </summary>
+        </member>
+    </members>
+</doc>

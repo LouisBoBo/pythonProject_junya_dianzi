@@ -1,0 +1,2363 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.EAM</name>
+    </assembly>
+    <members>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetFormulaItem(System.Int64,System.String)">
+            <summary>
+            获取 配方项目
+            </summary>
+            <param name="CWC_ID"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetItemDatas(System.String)">
+            <summary>
+            获取所有物料信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetSmartUnit(System.String)">
+            <summary>
+            获取智能单元
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetEquipmentType(System.String)">
+            <summary>
+            获取设备类型
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetEquipmentModel(System.String)">
+            <summary>
+            获取设备型号
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetSupplier(System.String)">
+            <summary>
+            获取设备供应商
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetEquipmentDatas(System.Nullable{System.Int64},System.String)">
+            <summary>
+            获取设备信息
+            </summary>
+            <param name="id"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetEquipmentInfo(System.Int64)">
+            <summary>
+            根据ID获取设备信息
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetAppEquipmentInfo(System.String)">
+            <summary>
+            根据资产编号或者设备编码获取设备信息
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.AddEquipmentInfo(CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO)">
+            <summary>
+            新增设备
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.UpdateEquipmentInfo(CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO)">
+            <summary>
+            更新设备
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetSmartUnitDatas(System.String)">
+            <summary>
+            工作中心条件查询接口，返回左边根节点数据
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.ParseFile(CI.Server.Plugins.EAM.FILE_MODEL)">
+            <summary>
+            解析文件
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.SaveImages(System.Collections.Generic.List{CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_FILE})">
+            <summary>
+            设备文件上传
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetStandardImg(System.Int64)">
+            <summary>
+            获取设备文件
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.DeleteStandardImg(System.Int64)">
+            <summary>
+            删除设备文件
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.UpdateUnitClass(CI.Server.Plugins.EAM.BD_WC_DTO)">
+            <summary>
+            调整智能单元类
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.UpdateRecipeItem(System.String,System.String)">
+            <summary>
+            更新设备测点配方项
+            </summary>
+            <param name="CTAG_NAME"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetEquipmentDutyUser">
+            <summary>
+            获取所有设备负责人
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.UpdateEquipmentDutyUser(System.String,System.String)">
+            <summary>
+            更新设备负责人
+            </summary>
+            <param name="dutyUser"></param>
+            <param name="newDutyUser"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetUser(System.String)">
+            <summary>
+            获取用户
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetEquipmentTypePage(System.String,System.Int32,System.Int32)">
+            <summary>
+            设备类型分页查询
+            </summary>
+            <param name="condition"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.AddEquipmentType(CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_TYPE)">
+            <summary>
+            设备类型添加
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.UpdateEquipmentType(CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_TYPE)">
+            <summary>
+            设备类型修改
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.UpdateEquipmentTypeCstate(System.Int64,System.String)">
+            <summary>
+            更新设备类型禁用状态
+            </summary>
+            <param name="cid">CID</param>
+            <param name="state">状态，A：可用，D：禁用</param>
+            <returns>结果数据</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamInfoController.GetSpareDatas(System.String)">
+            <summary>
+            设备备件信息
+            </summary>
+            <param name="code">设备编码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncAnyClocationCode(System.String)">
+            <summary>
+            查询操作库位是否存在
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncQuerySpareInfo(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询备件档案下拉框
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncQueryEquipmentModel(System.String,System.Int32,System.Int32)">
+            <summary>
+            查询设备型号
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncAddEquipmentModelSpare(CI.Server.Plugins.EAM.EquipmentModelSparDto)">
+            <summary>
+            新增设备型号ID查询关联备件
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncDeleteEquipmentModelSpare(System.Int64)">
+            <summary>
+            移除设备型号ID查询关联备件
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncAddEquipment_Modele(CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL)">
+            <summary>
+            新增/编辑设备型号
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncDeleteEquipment_Modele(System.Int64)">
+            <summary>
+            删除设备型号
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncQuerySpareInfoName(System.Int64,System.Int32,System.Int32)">
+            <summary>
+            查询设备型号和关联备件关系
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.GetEmpolyInfo(System.String)">
+            <summary>
+            查询接收人下拉框
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncAddSpareInventoryLog(System.String,System.String,System.Int32,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            查询出入库历史记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncStockIn(CI.Server.Plugins.EAM.StockInDto)">
+            <summary>
+            入库
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncUpdateStockIn(CI.Server.Plugins.EAM.StockInDto)">
+            <summary>
+            出库
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncUpdateScrap(CI.Server.Plugins.EAM.StockInDto)">
+            <summary>
+            报废
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.SyncScrapLog(System.String,System.String,System.Int32,System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            查询报废历史记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.GetItemDatas(System.String)">
+            <summary>
+            获取物料信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.GetSpareDatas(System.String,System.Int32,System.Int32)">
+            <summary>
+            备品备件查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.AddSpareInfo(CI.Server.Plugins.EAM.TBL_EAM_SPARE_INFO)">
+            <summary>
+            备品备件--新增
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.UpdateSpareInfo(CI.Server.Plugins.EAM.TBL_EAM_SPARE_INFO)">
+            <summary>
+            备品备件--更新
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.DeleteSpareInfo(CI.Server.Plugins.EAM.TBL_EAM_SPARE_INFO)">
+            <summary>
+            备品备件--删除
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.EamSpareController.GetSpareInventory(System.String)">
+            <summary>
+            获取实际库存
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.Controllers.EquipmentReciptController">
+            <summary>
+            lzf
+            http://localhost:5159/api/eam/quipmentRecipt/Edit
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.EquipmentReciptController.GetList(System.Int64)">
+            <summary>
+            获取 设备测点维护列表
+            </summary>
+            <param name="CWC_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.EquipmentReciptController.Edit(System.Collections.Generic.List{CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_RECIPT})">
+            <summary>
+            新增或修改 设备测点维护列表
+            </summary>
+            <param name="CWC_ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.EquipmentReciptController.Remove(System.Int64)">
+            <summary>
+            移除 设备测点维护列表
+            </summary>
+            <param name="CID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.RepairTowMessagePush">
+            <summary>
+            推送二级消息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.RepairThreeMessagePush">
+            <summary>
+            推送3级消息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.ProcessSupervisorMessagePush">
+            <summary>
+            工序主管推送消息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.ManagerMessagePush">
+            <summary>
+            经理推送消息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.DirectorMessagePush">
+            <summary>
+            总监推送消息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GeneralMessagePush">
+            <summary>
+            副总推送消息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GetRepairStatus">
+            <summary>
+            获取维修状态
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GetRepairApply(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            设备报修查询
+            </summary>
+            <param name="status"></param>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.DeleteRepairApply(CI.Server.Plugins.EAM.TBL_EAM_REPAIR)">
+            <summary>
+            删除设备报修
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.UpdateAssignment(CI.Server.Plugins.EAM.TBL_EAM_REPAIR)">
+            <summary>
+            提交指派数据（指派多人）
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GetRepairConsole(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            维修工作台数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GetUserRepair">
+            <summary>
+            获取当前登录用户的维修单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.UpdateRepairConsole(CI.Server.Plugins.EAM.TBL_EAM_REPAIR)">
+            <summary>
+            提交维修工作台数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.WorkbenchReject(CI.Server.Plugins.EAM.TBL_EAM_REPAIR)">
+            <summary>
+            维修工作台驳回
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.WorkbenchPause(CI.Server.Plugins.EAM.TBL_EAM_REPAIR)">
+            <summary>
+            维修工作台暂停
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GetRepairComplete(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            故障关闭数据
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.UpdateRepairClose(CI.Server.Plugins.EAM.TBL_EAM_REPAIR)">
+            <summary>
+            提交故障关闭数据
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GetCodeByRule(System.String)">
+            <summary>
+            通过编码规则获取编码，异常则返回GUID
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Controllers.RepairController.GetWorkShop(System.String)">
+            <summary>
+            车间下拉框 包括工位
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.Import(CI.Server.Plugins.EAM.IMPORT_OBJ)">
+            <summary>
+            导入模板项目到审核列表中
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.BeginTempVersionChange(System.Nullable{System.Int64})">
+            <summary>
+            开始操作模板版本变更，获取模板及项目信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.SaveTempVersionChange(CI.Server.Plugins.EAM.TEMP_VERSION_CHANGE_RESPONSE)">
+            <summary>
+            保存模板变更信息，不提交审核
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.CommitAuditTempVersionChange(CI.Server.Plugins.EAM.TEMP_VERSION_CHANGE_RESPONSE)">
+            <summary>
+            将模板变更信息提交审核
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetChangingTemp">
+            <summary>
+            获取进行中的变更记录信息
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTempChangeList(System.String)">
+            <summary>
+            获取指定模板的变更记录
+            </summary>
+            <param name="TempNo">模板编号</param>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTempChangeDetailsList(System.Int64)">
+            <summary>
+            获取指定模板的某次变更记录详情
+            </summary>
+            <param name="CHID">变更模板ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetAllTempChangeDetailsList(System.Int64)">
+            <summary>
+            获取指定模板的所有变更记录详情
+            </summary>
+            <param name="CTEMP_ID">变更模板ID</param>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWaitAuditTemp(System.String)">
+            <summary>
+            获取待审核模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetAuditTempDtl(System.Int64)">
+            <summary>
+            获取变更记录模板详细
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.TempVersionChangeAuditOK_old(System.Collections.Generic.List{CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TEMP_H})">
+            <summary>
+            模板变更审核通过
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.TempVersionChange_old(CI.Server.Plugins.EAM.TEMP_VERSION_CHANGE_RESPONSE,SqlSugar.SqlSugarClient)">
+            <summary>
+            审核通过执行转换逻辑
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.TempVersionChangeAuditNG(System.Collections.Generic.List{CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TEMP_H})">
+            <summary>
+            模板变更审核驳回
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.SendMsg(System.Collections.Generic.List{CI.Server.Plugins.EAM.TBL_MSG_USER},System.String,System.String)">
+            <summary>
+            发送消息推送
+            </summary>
+            <param name="users"></param>
+            <param name="title"></param>
+            <param name="content"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetAllTemp(CI.Server.Plugins.EAM.PageObj)">
+            <summary>
+            获取所有模板
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.UpdateTempWc_old(CI.Server.Plugins.EAM.UPDATE_TEMP_WC)">
+            <summary>
+            批量绑定模板设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWcByTempId(CI.Server.Plugins.EAM.PageObj1)">
+            <summary>
+            更具模板获取工作中心的数据
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.UnBindingTempWc(CI.Server.Plugins.EAM.UPDATE_TEMP_WC)">
+            <summary>
+            批量解绑模板设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetNotSelectedWc(System.Int64,System.String)">
+            <summary>
+            未选设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetSelectedWc(System.Int64,System.String)">
+            <summary>
+            已选设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.DeleteTemp(System.Int64)">
+            <summary>
+            模板删除
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.UpdateWcState(CI.Server.Plugins.EAM.TBL_BD_WC)">
+            <summary>
+            修改工作中心表状态禁止生成保养任务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTempSelect(System.String,System.String)">
+            <summary>
+            获取设备保养模板下拉框数据
+            </summary>
+            <param name="condition"></param>
+            <param name="wcNo">车间编码</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWcByTemplate(System.String,System.Int64)">
+            <summary>
+            通过模板id获取关联设备
+            </summary>
+            <param name="condition"></param>
+            <param name="temp_id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetMaintainEsopReport(System.Int64,System.Int64,System.String)">
+            <summary>
+            获取模板详细月数据
+            </summary>
+            <param name="temp_id"></param>
+            <param name="deviceid"></param>
+            <param name="month"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.MaintainController.GETWCTASKINFO_RST.CTASKS">
+            <summary>
+            待执行任务列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWcTaskInfo(CI.Server.Plugins.EAM.GETWCTASKINFO)">
+            <summary>
+            获取工作中心待执行任务信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWcTaskInfoTimeOut(CI.Server.Plugins.EAM.GETWCTASKINFO)">
+            <summary>
+            获取工作中心超时任务信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.MaintainController.GETTASKITEMS.CWC_NO">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.MaintainController.GETTASKITEMS.CEMPOLYEE_NO">
+            <summary>
+            员工编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.MaintainController.GETTASKITEMS.CHIDS">
+            <summary>
+            任务的CID列表  ps:一开始是任务CID，但是app前端js的数值类型的最大范围是到900开头的，2的53次方，超过这个，ID会溢出会修改掉，任务标号和ID是一样的，所以前端传过来的是CTASK_NO的值，同样可以当CID使用
+            </summary>
+            
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTaskItems(CI.Server.Plugins.EAM.MaintainController.GETTASKITEMS)">
+            <summary>
+            根据任务ID获取任务详细
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTaskTempItems(System.String)">
+            <summary>
+            获取任务详情
+            </summary>
+            <param name="hids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTaskTempItemsTimeOut(System.String)">
+            <summary>
+            获取超时任务详情
+            </summary>
+            <param name="hids"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.MaintainController.GETWCTEMPFREQ_RST.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWcTempFreq(CI.Server.Plugins.EAM.GETWCTASKINFO)">
+            <summary>
+            获取工作中心保养模板包含频次信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWcTempItems(CI.Server.Plugins.EAM.GETWCTASKINFO)">
+            <summary>
+            获取工作中心保养模板信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+            
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.MaintainCommit_old(System.Collections.Generic.List{CI.Server.Plugins.EAM.WC_TEMP_IFO_RESPONSE})">
+            <summary>
+            保养提交接口
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.MaintainCommitTimeOut(System.Collections.Generic.List{CI.Server.Plugins.EAM.WC_TEMP_IFO_RESPONSE})">
+            <summary>
+            超时保养提交接口
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTimeoutWcTaskInfo(CI.Server.Plugins.EAM.GETWCTASKINFO)">
+            <summary>
+            获取工作中心超时任务信息
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTimeOutTaskTempItems(System.String)">
+            <summary>
+            获取任务详情
+            </summary>
+            <param name="hids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.MaintainTimeOutCommit(System.Collections.Generic.List{CI.Server.Plugins.EAM.WC_TEMP_IFO_RESPONSE})">
+            <summary>
+            超时保养提交接口
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetLog(CI.Server.Plugins.EAM.MaintainController.INSPEC_GETLOG)">
+            <summary>
+            保养任务查询
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetLog_APP(CI.Server.Plugins.EAM.MaintainController.INSPEC_GETLOG)">
+            <summary>
+            APP设备保养记录查询
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetUnExecutedTasks(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.String,System.Int32)">
+            <summary>
+            获取保养超时任务
+            </summary>
+            <param name="condition"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="parentWcNo"></param>
+            <param name="count"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetNoCheckLog(CI.Server.Plugins.EAM.MaintainController.INSPEC_GETLOG)">
+            <summary>
+            获取未确认任务
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.MaintainCheck(CI.Server.Plugins.EAM.MaintainController.CHEKCK_OBJ)">
+            <summary>
+            保养确认
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTaskGroupList(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取任务维护列表
+            </summary>
+            <param name="parentWcNo">车间</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetExecutedTaskList(System.Int64,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            获取任务维护明细列表
+            </summary>
+            <param name="wcId">车间ID</param>
+            <param name="startTime">开始时间</param>
+            <param name="endTime">结束时间</param>
+            <param name="condition">关键字查询</param>
+            <param name="pageIndex">页码</param>
+            <param name="pageSize">每页记录数</param>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetUnExecutedReport(System.String,System.DateTime,System.DateTime,System.Int32,System.Int32,System.String,System.Int32)">
+            <summary>
+            异常维护报表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWaitingTasks(System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            获取待保养任务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetUserWaitingTasks(System.String,System.String,System.String)">
+            <summary>
+            获取当前登录用户的待保养任务
+            </summary>
+            <param name="templateName"></param>
+            <param name="parentWcNo"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWaitingTasksByUserId(System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            获取任务保养任务 通过用户id选择设备是否显示
+            </summary>
+            <param name="templateName"></param>
+            <param name="parentWcNo"></param>
+            <param name="condition"></param>
+            <param name="datepart"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <param name="count"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.SubmitWaitingRemark_old(System.Collections.Generic.List{CI.Server.Plugins.EAM.MaintainController.SUBMIT_WAITING_REMARK})">
+            <summary>
+            提交待保养备注
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.SubmitChangeTime(CI.Server.Plugins.EAM.MaintainController.CHANGE_TIME)">
+            <summary>
+            任务时间修改
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.SubmitChangeTimeMult(System.Collections.Generic.List{CI.Server.Plugins.EAM.MaintainController.CHANGE_TIME})">
+            <summary>
+            任务时间修改（批量）
+            </summary>
+            <param name="models"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetChangeLog(System.Int64)">
+            <summary>
+            根据任务ID获取更改时间日志
+            </summary>
+            <param name="taskId">任务ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTemplateByWorkshop(System.String)">
+            <summary>
+            通过车间获取模板
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTemplateByWc(System.String,System.String)">
+            <summary>
+            获取设备保养模板
+            </summary>
+            <param name="parentWcNo">车间编码</param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetMonthData(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            保养月度总览
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="Condition"></param>
+            <param name="DateType"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetMonthPlan(System.String,System.String,System.String)">
+            <summary>
+            月度保养计划
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetYearPlan(System.String,System.String,System.String)">
+            <summary>
+            年度保养计划
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetGroupData(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            根据车间分组查询保养任务情况
+            </summary>
+            <param name="WC_NO">车间编号</param>
+            <param name="startDt"></param>
+            <param name="endDt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetRes_Maintain_Record(System.String,System.Int64,System.String)">
+            <summary>
+            保养记录报表查询
+            </summary>
+            <param name="tempid"></param>
+            <param name="deviceid"></param>
+            <param name="month"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetWorkShop(System.String)">
+            <summary>
+            获取车间信息
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetMachineDataByWc(System.Int64,System.String)">
+            <summary>
+            通过车间获取设备
+            </summary>
+            <param name="workShopId">车间ID</param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTemplateByWc1(System.Int64,System.String)">
+            <summary>
+            通过设备获取模板
+            </summary>
+            <param name="wcId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.CloseOutTimeTask">
+            <summary>
+            关闭超时任务并生成新的任务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.SubmitWaitingRemark(System.Collections.Generic.List{CI.Server.Plugins.EAM.MaintainController.SUBMIT_WAITING_REMARK})">
+            <summary>
+            提前维护不保养任务信息并生成新任务
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GenerateNoTaskInfo(System.Nullable{System.DateTime})">
+            <summary>
+            检查模板是否生成任务，未生成的补上
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.MaintainCommit(System.Collections.Generic.List{CI.Server.Plugins.EAM.WC_TEMP_IFO_RESPONSE})">
+            <summary>
+            保养提交接口
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.UpdateTempWc(CI.Server.Plugins.EAM.UPDATE_TEMP_WC)">
+            <summary>
+            批量绑定模板设备
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.TempVersionChangeAuditOK(System.Collections.Generic.List{CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TEMP_H})">
+            <summary>
+            模板变更审核通过
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.TempVersionChange(CI.Server.Plugins.EAM.TEMP_VERSION_CHANGE_RESPONSE,SqlSugar.SqlSugarClient)">
+            <summary>
+            审核通过执行转换逻辑
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.MaintainController.GetTemplateByDevice(System.Int64,System.String)">
+            <summary>
+            通过设备ID获取模板
+            </summary>
+            <param name="wcId"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetProcesssEffectInfoByTag(System.Int32)">
+            <summary>
+            获取工序
+            </summary>
+            <param name="tag">0 工序</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetWorkShop(System.String)">
+            <summary>
+            车间下拉框
+            </summary>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetDataByWc(System.String)">
+            <summary>
+            设备下拉框
+            </summary>
+            <param name="contition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetList(CI.Server.Plugins.EAM.requestDto)">
+            <summary>
+            保养日历展示
+            </summary>
+            <param name="model">{"startDate": "2025-04-01","endDate": "2025-04-07","cwcIds": [1, 2, 3]}</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetLog(CI.Server.Plugins.EAM.requestDto)">
+            <summary>
+            日历中保养设备明细
+            </summary>
+            <param name="model">{"startDate": "2025-04-01","endDate": "2025-04-07","cwcIds": [1, 2, 3]}</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetHorizontalData(System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            水平线报表
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetHorizontalAlarm(System.String,System.String)">
+            <summary>
+            水平报警报表
+            </summary>
+            <param name="wcName"></param>
+            <param name="tagName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetHorizontalAlarmDtl(System.Int64,System.DateTime,System.DateTime)">
+            <summary>
+            水平报警报表
+            </summary>
+            <param name="tagId"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.ReportController.ALARM_MODEL.CDATETIME_CREATED">
+            <summary>
+            报警时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.ReportController.ALARM_MODEL.CVALUE">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.ReportController.ALARM_MODEL.CDATETIME_REMOVE">
+            <summary>
+            解除时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.ReportController.ALARM_MODEL.CSUSTAIN_DATE">
+            <summary>
+            延续时间
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetMaintenance_Duration(System.String,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime,System.Int32,System.Int32)">
+            <summary>
+            设备维修统计时长报表(New)
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="Condition"></param>
+            <param name="DateType"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetEQUIPMENT_CHECK_REPORT(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            设备点检统计报表(New)
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="Condition"></param>
+            <param name="DateType"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetEQUIPMENT_CHECK_REPORT_HY(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            设备点检统计报表(New)
+            </summary>
+            <param name="ProcessName"></param>
+            <param name="WcName"></param>
+            <param name="Condition"></param>
+            <param name="DateType"></param>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetEQUIPMENT_CHECK_REPORT_Details(System.Int64,System.String,System.String)">
+            <summary>
+            点检记录报表产看明细
+            </summary>
+            <param name="deviceid"></param>
+            <param name="month"></param>
+            <param name="CSHIFT_NO"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetEQUIPMENT_CHECK_REPORTAllCount(System.String)">
+            <summary>
+            计算总的NG数、OK数、待检数
+            </summary>
+            <param name="StartDate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetForDetails(CI.Server.Plugins.EAM.DTO.TaskTypeEnum,CI.Server.Plugins.EAM.DTO.MonthEnum,CI.Server.Plugins.EAM.DTO.DataTypeEnum)">
+            <summary>
+            获取【保养情况】or【点检】详情
+            </summary>
+            <param name="type">保养情况:BY,点检:DJ</param>
+            <param name="month">上月:lastMonth,本月:ThisMonth</param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetMaintainYearReport(System.String,System.Int64,System.String)">
+            <summary>
+            保养年度报表
+            </summary>
+            <param name="tempid"></param>
+            <param name="deviceid"></param>
+            <param name="month"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ReportController.GetTPMEquipmentFailureStats(System.DateTime,System.DateTime,System.String,System.String)">
+            <summary>
+            设备故障统计 
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.ToolController.GetCodeByRule(System.String)">
+            <summary>
+            通过编码规则获取编码，异常则返回GUID
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.DateTimeExtension.AddMinutesForCandidate(System.DateTime,System.Double,System.String,System.Int32)">
+            <summary>
+            只对月份进行扩展 按照日历上的月 
+            </summary>
+            <param name="dateTime"></param>
+            <param name="minites"></param>
+            <param name="cfreq_unit"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.DateTimeExtension.AddMinutesForBoundy(System.DateTime,System.Int32)">
+            <summary>
+            添加结束时间
+            时间边界 跨月 跨年
+            备注：如果涉及到季度则可能的时间边界 边界为：跨季度 跨月 跨年
+            </summary>
+            <param name="dateTime"></param>
+            <param name="CALLOW_TIME"></param>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.DTO.EquipmentIntegrityRateDTO.TotalCount">
+            <summary>
+            设备总数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.DTO.EquipmentIntegrityRateDTO.IntactRate">
+            <summary>
+            设备完好率 = （设备状态再用+闲置）/总设备数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.DTO.EquipmentIntegrityRateDTO.Percentage">
+            <summary>
+            设备类型占比
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.DTO.EquipmentIntegrityRateDTO.Count">
+            <summary>
+            某一设备类型的数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.DTO.EquipmentIntegrityRateDTO.Type">
+            <summary>
+            设备类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.DTO.EquipmentIntegrityRateDTO.Color">
+            <summary>
+            前端展示颜色
+             {"A(关键)", color: "#5cb85c" }
+             {"B(重要)", color: "#f0ad4e" }
+             {"C(一般)", color: "#d9534f" }
+             {"D(次要)", color: "#337ab7" }
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.DataTypeEnum.未执行">
+            <summary>
+            已关闭
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.RepairStatusEnum.EAM_REPAIR_STATUS_CLOSE">
+            <summary>
+            关闭
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.RepairStatusEnum.EAM_REPAIR_STATUS_COMPLETE">
+            <summary>
+            完成
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.RepairStatusEnum.EAM_REPAIR_STATUS_ASSIGNMENT">
+            <summary>
+            指派
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.RepairStatusEnum.EAM_REPAIR_STATUS_REJECT">
+            <summary>
+            驳回
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.RepairStatusEnum.EAM_REPAIR_STATUS_REPAIR">
+            <summary>
+            维修
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.RepairStatusEnum.EAM_REPAIR_STATUS_NEW">
+            <summary>
+            待接单
+            </summary>
+        </member>
+        <member name="F:CI.Server.Plugins.EAM.DTO.RepairStatusEnum.EAM_REPAIR_STATUS_CPAUSE">
+            <summary>
+            暂停
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CSMART_UNIT_NO">
+            <summary>
+            智能单元编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CSMART_UNIT_NAME">
+            <summary>
+            智能单元名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CSMART_UNIT_DESC">
+            <summary>
+            智能单元描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CSMART_UNIT_TYPE">
+            <summary>
+            类型：1智能单元类、2智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CPARENT">
+            <summary>
+            父级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CWC_ID">
+            <summary>
+            工站ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CEXPRESSION">
+            <summary>
+            权重规则
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_BD_SMART_UNIT.CWEIGHT">
+            <summary>
+            权重
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_RECIPT">
+            <summary>
+            设备配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_RECIPT.CWC_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_RECIPT.CRI_ID">
+            <summary>
+            配方项ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_RECIPT.CRI_NO">
+            <summary>
+            配方项编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_RECIPT.CTAG_NAME">
+            <summary>
+            测点名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_EAM_EQUIPMENT_RECIPT.CTAG_PATH">
+            <summary> 
+            PLC地址 测点地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_EAM_PM_INSPECTION_H.CTASK_STATUS">
+            <summary>
+            任务状态（0待执行,1已执行,2已关闭(未执行)）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_EAM_PM_INSPECTION_H.CWORK_SHOP">
+            <summary>
+            车间 =>在看板里面也叫做工序
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT">
+            <summary>
+            智能单位类配方
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT.CSU_ID">
+            <summary>
+            智能单元类ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT.CVERSION">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT.CSTATUS">
+            <summary>
+            状态：0待审核、1审核通过、2审核不通过
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_USER">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT.CAUDIT_DESC">
+            <summary>
+            审核描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK">
+            <summary>
+            智能单位类配方参数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSU_R_ID">
+            <summary>
+            智能单元类配方ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_ID">
+            <summary>
+            配方项目ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NO">
+            <summary>
+            配方项目编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_NAME">
+            <summary>
+            配方项目名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DESC">
+            <summary>
+            配方项目描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_UNIT">
+            <summary>
+            数据单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_TYPE">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CVALUE_TYPE">
+            <summary>
+            标准值类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSTANDARD_VALUE">
+            <summary>
+            表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_TOLERANCE">
+            <summary>
+            上公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_TOLERANCE">
+            <summary>
+            下公差
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMAX_VALUE">
+            <summary>
+            上限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CMIN_VALUE">
+            <summary>
+            下限值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CSEQ">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.Models.TBL_SFC_RECIPE_SMART_UNIT_LINK.CRI_DATA_TYPE_NAME">
+            <summary>
+            配方项目数据类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.GETWCTASKINFO.CWC_NO">
+            <summary>
+            工作中心编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.GETWCTASKINFO.CEMPOLYEE_NO">
+            <summary>
+            员工编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.GETWCTASKINFO.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_BD_DRILL_PARAM_FILE">
+            <summary>
+            钻孔参数文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_DRILL_PARAM_FILE.CFTP_PATH">
+            <summary>
+            FTP路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_DRILL_PARAM_FILE.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_DRILL_PARAM_FILE.CDRILL_TYPE">
+            <summary>
+            钻机类型
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY">
+            <summary>
+            频率表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CFREQ_TYPE">
+            <summary>
+            频率类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CFREQ_NAME">
+            <summary>
+            频率名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CFREQ_UNIT">
+            <summary>
+            频率单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CFREQ_UNIT_TIMES">
+            <summary>
+            生成次数
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CMIN_TIME">
+            <summary>
+            任务间隔时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CALLOW_TIME">
+            <summary>
+            任务有效时长，不能大于间隔时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CFREQ_DESC">
+            <summary>
+            频率描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CCRON">
+            <summary>
+            CRON表达式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_FREQUENCY.CIS_USE_CRON">
+            <summary>
+            是否使用CRON表达式
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_BD_SUPPLIER">
+            <summary>
+            TBL_BD_SUPPLIER
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_BD_WC_LINK_EAP">
+            <summary>
+            TBL_BD_WC_LINK_EAP
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WC_LINK_EAP.CWC_NO">
+            <summary>
+            设备编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WC_LINK_EAP.CSERVER_SERIAL">
+            <summary>
+            边缘序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WC_LINK_EAP.CDEVICE_SERIAL">
+            <summary>
+            设备序号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WC_LINK_EAP.CTAG_ID">
+            <summary>
+            TAG_ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_BD_WORK_CALENDAR">
+            <summary>
+            工厂日历
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WORK_CALENDAR.CCALENDAR_DAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WORK_CALENDAR.CIS_WORKING_DAY">
+            <summary>
+            类型，0：休息日，1：工作日
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WORK_CALENDAR.CWORK_TIME">
+            <summary>
+            工作日长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_BD_WORK_CALENDAR.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_FILE">
+            <summary>
+            设备文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_FILE.CEQUIPMENT_ID">
+            <summary>
+            设备ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_FILE.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_FILE.CFILE_PATH">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO">
+            <summary>
+            设备档案
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEQUIPMENT_NO">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEQUIPMENT_TYPE_ID">
+            <summary>
+            设备类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEQUIPMENT_NAME">
+            <summary>
+            设备名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEQUIPMENT_MODEL_ID">
+            <summary>
+            设备型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEQUIPMENT_BRAND_ID">
+            <summary>
+            设备品牌
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CSTATUS">
+            <summary>
+            设备状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CSUPPLIER_ID">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CPURCHASE_WAY">
+            <summary>
+            购买方式
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CMANUFACTURER">
+            <summary>
+            制造商
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CMANUFACTURE_DATE">
+            <summary>
+            制造日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CPURCHASE_DATE">
+            <summary>
+            采购日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CINSTALL_DATE">
+            <summary>
+            安装日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEFFECTIVE_DATE">
+            <summary>
+            有效日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CDUTY_DEPARTMENT">
+            <summary>
+            责任部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CDUTY_USER">
+            <summary>
+            责任人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CIMAGE_PATH">
+            <summary>
+            图片地址
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CIS_CONNECT">
+            <summary>
+            是否联机
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CASSET_NUMBER">
+            <summary>
+            资产编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CSMART_UNIT_ID">
+            <summary>
+            智能单元
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CMANUFACTURER_CODE">
+            <summary>
+            厂商编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CFACE_ID">
+            <summary>
+            人脸识别ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEQUIPMENT_GRADE">
+            <summary>
+            等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CEFFICIENCY">
+            <summary>
+            设备功率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CVOLTAGE">
+            <summary>
+            设备电压
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_INFO.CELECTRIC_CURRENT">
+            <summary>
+            设备电流
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL">
+            <summary>
+            设备型号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL.CEQUIPMENT_MODEL_CODE">
+            <summary>
+            设备型号编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL.CEQUIPMENT_MODEL_NAME">
+            <summary>
+            设备型号名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL.CEQUIPMENT_MODEL_DESC">
+            <summary>
+            设备型号描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL_SPARE">
+            <summary>
+            设备型号和备件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL_SPARE.CEQUIPMENT_MODEL_ID">
+            <summary>
+            设备型号ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_EQUIPMENT_MODEL_SPARE.CSPARE_ID">
+            <summary>
+            备件档案ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CTASK_NO">
+            <summary>
+            任务编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CTASK_TYPE">
+            <summary>
+            任务类型（自动任务、手动任务、主动任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CTASK_TAG">
+            <summary>
+            任务标签（用于区分任务属于哪一个频次的第几次任务）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CTASK_STATUS">
+            <summary>
+            任务状态（0待执行,1已执行,2已关闭(未执行)）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CCHECK_USER">
+            <summary>
+            审核人/确认人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CIS_INTERVAL">
+            <summary>
+            是否按间隔生成任务
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CNO_PM_TIME">
+            <summary>
+            不执行操作时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CNO_PM_USER_NAME">
+            <summary>
+            不执行操作人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CFREQ">
+            <summary>
+            任务频率
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK.CBEFORE_TASK_ID">
+            <summary>
+            上一次任务ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_MAINTAIN_TASK_ITEM.CIS_INTERVAL">
+            <summary>
+            是否按间隔生成任务
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CAPPLY_MAN">
+            <summary>
+            维修单申请人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CAPPLY_DATE">
+            <summary>
+            报修时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CIS_PUST">
+            <summary>
+            设备部消息推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CIS_PRODUCTION_PUST">
+            <summary>
+            生产部消息推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CWAIT_MATERIAL_DATE">
+            <summary>
+            开始待料时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CWAIT_MATERIAL_DATES">
+            <summary>
+            待料时长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CAPPLY_DATES">
+            <summary>
+            影响时长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CSTART_REPAIR_DATES">
+            <summary>
+            维修时长
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CSCORE">
+            <summary>
+            评分
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CCAUSE">
+            <summary>
+            故障原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CAUDIT_DEPARTMNT">
+            <summary>
+            审核部门
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CAUDIT_USERNAME">
+            <summary>
+            审核/驳回人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CAUDIT_STATUS">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CWC_CHILDREN">
+            <summary>
+            设备故障子节点(设备ID)  
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CPAUSE_MAN">
+            <summary>
+            暂停人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CPAUSE_DATE">
+            <summary>
+            暂停开始时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CPAUSE_DATE_END">
+            <summary>
+            暂停结束时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CIS_5WHY">
+            <summary>
+            是否提交5WHY报告
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CFILE_NAME">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CFILE_PATH">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CPAUSE_REMARKS">
+            <summary>
+            暂停备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CREPAIR_MATERIAL">
+            <summary>
+            材料耗用信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CREPAIR_MAN_PRE_NAME">
+            <summary>
+            指派人，单个或多个
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CREPAIR_MAN_PRE_LIST">
+            <summary>
+            指派人集合（预指派的）
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CWORK_SHOP">
+            <summary>
+            车间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CPROCESS_NAME">
+            <summary>
+            工序名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CRESPONSIBLE_USERNAME">
+            <summary>
+            设备第一责任人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CEQUIPMENT_GRADE">
+            <summary>
+            设备状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR.CREPAIR_MAN_DISPLAY_NAME">
+            <summary>
+            维修人展示名字
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_EAM_REPAIR_MAN">
+            <summary>
+            指派人员列表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR_MAN.CREPAIR_ID">
+            <summary>
+            维修单ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR_MAN.CREPAIR_CODE">
+            <summary>
+            维修单编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR_MAN.CREPAIR_MAN_CODE_PRE">
+            <summary>
+            指派人账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_REPAIR_MAN.CREPAIR_MAN_NAME_PRE">
+            <summary>
+            指派人名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_SPARE_INFO.CSPARE_DESC">
+            <summary>
+            备件描述
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_EAM_SPARE_SCRAP">
+            <summary>
+            备件报废
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_SPARE_SCRAP.CSPARE_ID">
+            <summary>
+            备件ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_SPARE_SCRAP.CQTY">
+            <summary>
+            报废数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_SPARE_SCRAP.CREASON">
+            <summary>
+            报废原因
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAM_SPARE_SCRAP.CLOCATION_ID">
+            <summary>
+            库位ID
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_EAP_TAG">
+            <summary>
+            TBL_EAP_TAG
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CSERVER_ID">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CSERVER_NAME">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CSERVER_SERIAL">
+            <summary>
+            原子名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CDEVICE_ID">
+            <summary>
+            原子描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CDEVICE_SERIAL">
+            <summary>
+            原子描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CDEVICE_NAME">
+            <summary>
+            原子描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CGROUP_SERIAL">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CGROUP_NAME">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CTAG_PATH">
+            <summary>
+            原子文件
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CTAG_NAME">
+            <summary>
+            参数集
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CTAG_ALIAS">
+            <summary>
+            参数集
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CTAG_DESC">
+            <summary>
+            进制
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CRADIX">
+            <summary>
+            进制
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CSEQ">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CTAG_SERIAL">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CTAG_ID">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CUNIT">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CSHOW_TYPE">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CMIN_VALUE">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_EAP_TAG.CMAX_VALUE">
+            <summary>
+            原子类别
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_MSG_USER">
+            <summary>
+            消息推送用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_MSG_USER.CACCOUNT">
+            <summary>
+            账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_MSG_USER.CUSER_NAME">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_MSG_USER.CUSER_TYPE">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_MSG_USER.CDEPARTMENT">
+            <summary>
+            部门
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_SYS_PARAM">
+            <summary>
+            TBL_SYS_PARAM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_TYPE">
+            <summary>
+            参数分类(来源TBL_SYS_PARAM_TYPE)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_CODE">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_VALUE_SHOW_TYPE">
+            <summary>
+            参数值显示类型(下拉框、文本框、复选框等)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_VALUE_TYPE">
+            <summary>
+            参数值类型(来自于数据字典(用于值转换):整型、字符串、BOOL、FLOAT)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_VALUE">
+            <summary>
+            参数值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_VALUE_EXT">
+            <summary>
+            参数扩展值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_VALUE_SOURCE">
+            <summary>
+            参数值来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CPARAM_VALUE_EXPR">
+            <summary>
+            参数校验表达式(正规则表达式，用于检验)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CSEQ">
+            <summary>
+            参数在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_SYS_PARAM.CREMARK">
+            <summary>
+            备注信息
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH">
+            <summary>
+            TBL_UD_EMOBILE_PUSH
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CDATETIME">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CDAY">
+            <summary>
+            日期
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CCLASS">
+            <summary>
+            班次
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CUSER_CODE">
+            <summary>
+            用户账号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CUSER_NAME">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CITEM_NO">
+            <summary>
+            料号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CLOT_NO">
+            <summary>
+            LOT卡号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CMSG">
+            <summary>
+            推送消息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CIS_PUSH">
+            <summary>
+            是否推送
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CNEED_LOCK">
+            <summary>
+            (备用字段)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CTYPE_CODE">
+            <summary>
+            类型编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CTYPE_NAME">
+            <summary>
+            类型名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CLINK_ID">
+            <summary>
+            链接ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CREMARK">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CPUSH_USERS">
+            <summary>
+            推送用户，多个用户使用英文分号分开
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_EMOBILE_PUSH.CSOURCE_NAME">
+            <summary>
+            数据来源名称
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.TBL_UD_SZBM_BARCODE">
+            <summary>
+            深圳博敏条码表
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_SZBM_BARCODE.CPNL_BARCODE">
+            <summary>
+            PNL条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_SZBM_BARCODE.CSET_BARCODE">
+            <summary>
+            Set条码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_SZBM_BARCODE.CMACHINE_NO">
+            <summary>
+            设备编号
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.TBL_UD_SZBM_BARCODE.CUSER_NAME">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.EAM.WC_TEMP.CFREQS">
+            <summary>
+            频次列表
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.EAM.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Repository.EquipmentRep.EquipmentInfoQuery">
+            <summary>
+            设备基础信息查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.EAM.Repository.EquipmentRep.EquipmentWCQuery">
+            <summary>
+            获取车间下的维修设备
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

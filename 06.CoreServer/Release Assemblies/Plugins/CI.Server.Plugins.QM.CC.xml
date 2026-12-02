@@ -1,0 +1,924 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CI.Server.Plugins.QM.CC</name>
+    </assembly>
+    <members>
+        <member name="T:CI.Server.Plugins.QM.CC.ApprovalController">
+            <summary>
+            8D功能管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.GetApproval(System.Int64)">
+            <summary>
+            获取所有审批数据
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.GetPageData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            8D报告查询列表
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="custmoerModel"></param>
+            <param name="createdUser">发起人</param>
+            <param name="receiveUser">接收人</param>
+            <param name="status"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.GetApprovalData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            8D报告审批列表
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="startUser"></param>
+            <param name="receiveUser"></param>
+            <param name="custmoerModel"></param>
+            <param name="status"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.ApprovalSubmit(CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL)">
+            <summary>
+            8D报告审批确认
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.UpdateApproval(System.Collections.Generic.List{CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL})">
+            <summary>
+            审批
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.GetAuditData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.Int32,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            IPQA审核列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.SaveAudit(System.Collections.Generic.List{CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION})">
+            <summary>
+            IPQA审核保存
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.DeleteData(CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION)">
+            <summary>
+            8D报告删除
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.EffectVerification(CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION)">
+            <summary>
+            效果验证
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ApprovalController.GetProductWareHouse">
+            <summary>
+            测试操作数据库(查询条件表达式)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.CC.CauseController">
+            <summary>
+            8D功能管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CauseController.GetProCauseData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            产生原因列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CauseController.GetOutCauseData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            原因分析D4
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="custmoerModel"></param>
+            <param name="custmoerNo"></param>
+            <param name="startUser"></param>
+            <param name="receiveUser">接收人</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CauseController.GetCauseFactorFile(System.Int64)">
+            <summary>
+            获取因素的文件
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CauseController.UpdateCause(CI.Server.Plugins.QM.CC.TBL_QM_CC_CAUSE)">
+            <summary>
+            产生原因分析
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CauseController.UpdateCauseD4(CI.Server.Plugins.QM.CC.TBL_QM_CC_CAUSE)">
+            <summary>
+            原因分析D4
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CauseController.UpdateOutCause(CI.Server.Plugins.QM.CC.TBL_QM_CC_CAUSE)">
+            <summary>
+            流出原因分析
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CauseController.GetProductWareHouse">
+            <summary>
+            测试操作数据库(查询条件表达式)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.CC.CorrectiveController">
+            <summary>
+            8D功能管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetProCorrectiveData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            产生原因措施
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetOutCorrectiveData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            D5纠正措施
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="custmoerModel"></param>
+            <param name="custmoerNo"></param>
+            <param name="startUser"></param>
+            <param name="receiveUser">接收人</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetProCorrective(System.Int64)">
+            <summary>
+            产生原因纠正措施
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetOutCorrective(System.Int64)">
+            <summary>
+            发生原因纠正措施
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetCorrectiveFile(System.Int64)">
+            <summary>
+            获取纠正措施的文件
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.UpdateCorrective(System.Collections.Generic.List{CI.Server.Plugins.QM.CC.TBL_QM_CC_CORRECTIVE})">
+            <summary>
+            更新纠正措施
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetProImplementData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            产生原因实施措施
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetOutImplementData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            D6实施措施
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="custmoerModel"></param>
+            <param name="custmoerNo"></param>
+            <param name="startUser"></param>
+            <param name="receiveUser">接收人</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetCorrectiveExecute(System.Int64)">
+            <summary>
+            实施纠正措施
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.UpdateProCauseExecute(CI.Server.Plugins.QM.CC.TBL_QM_CC_CORRECTIVE_EXECUTE)">
+            <summary>
+            实施纠正措施：产生原因
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.UpdateOutCauseExecute(CI.Server.Plugins.QM.CC.TBL_QM_CC_CORRECTIVE_EXECUTE)">
+            <summary>
+            实施纠正措施：发生原因
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.CorrectiveController.GetProductWareHouse">
+            <summary>
+            测试操作数据库(查询条件表达式)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.CC.ExceptionController">
+            <summary>
+            8D功能管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetProcessData(System.String,System.Int32)">
+            <summary>
+            获取工序
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetItemInfo(System.Int64)">
+            <summary>
+            获取产品信息
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetItemData(System.String,System.Int32)">
+            <summary>
+            获取物料信息
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetUserData(System.String,System.Int32)">
+            <summary>
+            获取用户信息
+            </summary>
+            <param name="condition"></param>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetUserById(System.String)">
+            <summary>
+            获取用户ID
+            </summary>
+            <param name="userId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetPageData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            异常描述列表：只查询D3围堵措施的数据
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="startUser"></param>
+            <param name="receiveUser">接收人</param>
+            <param name="custmoerModel"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetImages(System.Int64)">
+            <summary>
+            通过异常描述ID获取图片
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetGroup(System.Int64)">
+            <summary>
+            通过异常ID获取小组
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetCerm(System.Int64,System.Int32)">
+            <summary>
+            获取围堵措施
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.DeleteException(CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION)">
+            <summary>
+            删除异常描述
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.AddException(CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION)">
+            <summary>
+            新增异常描述
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.UpdateException(CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION)">
+            <summary>
+            更新异常描述
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.ExceptionController.GetProductWareHouse">
+            <summary>
+            测试操作数据库(查询条件表达式)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.CC.FileController">
+            <summary>
+            8D功能管理-文件上传下载
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.FileController.GetFile(System.Int64)">
+            <summary>
+            获取8D报告文件
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.FileController.GetPageData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            8D报告上传列表
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="custmoerModel"></param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.FileController.AddFile(System.Collections.Generic.List{CI.Server.Plugins.QM.CC.TBL_QM_CC_FILE})">
+            <summary>
+            8D报告文件上传
+            </summary>
+            <param name="list"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.FileController.DownloadFile(System.Int64)">
+            <summary>
+            下载文件
+            </summary>
+            <returns>fileId</returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.FileController.DocumentToBase64Str(System.String)">
+            <summary>
+            下载文件
+            </summary>
+            <param name="code">模板编号</param>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.FileController.GetProductWareHouse">
+            <summary>
+            测试操作数据库(查询条件表达式)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.CC.PreventController">
+            <summary>
+            8D功能管理
+            </summary>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.PreventController.GetPageData(System.Int32,System.Int64,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            D7预防再发生列表
+            </summary>
+            <param name="dataType"></param>
+            <param name="excepProcessId"></param>
+            <param name="dutyProcessId"></param>
+            <param name="itemNo"></param>
+            <param name="custmoerModel"></param>
+            <param name="startUser">发起人</param>
+            <param name="receiveUser">接收人</param>
+            <param name="startTime"></param>
+            <param name="endTime"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.PreventController.GetPrevent(System.Int64)">
+            <summary>
+            获取预防再发生
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.PreventController.UpdatePrevent(CI.Server.Plugins.QM.CC.TBL_QM_CC_PREVENT)">
+            <summary>
+            更新预防再发生
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CI.Server.Plugins.QM.CC.PreventController.GetProductWareHouse">
+            <summary>
+            测试操作数据库(查询条件表达式)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL.CAPPROVAL_LEVEL">
+            <summary>
+            审批职位：产生工序责任经理、流出工序责任经理、质量经理、总监
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL.CAPPROVAL_USER">
+            <summary>
+            审批人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL.CAPPROVAL_TIME">
+            <summary>
+            审批时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL.CSTATUS">
+            <summary>
+            0待审批 1审批通过 2审批驳回
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL.CAPPROVAL_PROCESS">
+            <summary>
+            审批工艺节点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_APPROVAL.CAPPROVAL_NODE">
+            <summary>
+            审批节点：10一级审批(产生工序责任经理、流出工序责任经理)、20二级审批(质量经理)、30三级审批(总监)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CCUSTOMER_NO">
+            <summary>
+            客户代码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CCOMPLAINT_LEVEL">
+            <summary>
+            投诉等级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CSHIPMENT_QTY">
+            <summary>
+            出货数量
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CSHIPMENT_UNIT">
+            <summary>
+            出货数量的单位
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CDUTY_PROCESS_MANAGER">
+            <summary>
+            产生责任经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.COUT_PROCESS_MANAGER">
+            <summary>
+            流出责任经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CQUALITY_MANAGER">
+            <summary>
+            质量经理
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CDIRECTOR">
+            <summary>
+            总监
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CSTATUS">
+            <summary>
+            1待开始、2进行中、3已完成、4回退
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CAUDIT_MAN">
+            <summary>
+            审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CAUDIT_TIME">
+            <summary>
+            审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CIPQA_AUDIT_MAN">
+            <summary>
+            IPQA审核人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CIPQA_AUDIT_TIME">
+            <summary>
+            IPQA审核时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CIPQA_AUDIT_STATUS">
+            <summary>
+            IPQA审核状态
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CIPQA_AUDIT_REMARK">
+            <summary>
+            IPQA审核备注
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CEFFECT_VERIFICATION">
+            <summary>
+            效果验证
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CIS_SYNC_CUSTOMER">
+            <summary>
+            是否同步客户版：Y:是、N：否
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CRECEIVE_USER">
+            <summary>
+            接收人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CDELIVERY_TIME_DATE">
+            <summary>
+            出货时间
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CIS_RETURNED">
+            <summary>
+            是否退货
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CFAULT_LOCATION">
+            <summary>
+            不良发生地点
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CCUSTOMER_INSPECTION_TOOL">
+            <summary>
+            客户检验工具
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CCUSTOMER_IMPACT">
+            <summary>
+            客户影响
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CAPPROVAL_NODE">
+            <summary>
+            审批节点：10一级审批、20二级审批、30三级审批
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CPROMOTER_USER">
+            <summary>
+            发起人
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_QM_CC_EXCEPTION.CRECEIVE_USER_NAME">
+            <summary>
+            接收人
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM">
+            <summary>
+            TBL_SYS_PARAM
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_TYPE">
+            <summary>
+            参数分类(来源TBL_SYS_PARAM_TYPE)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_CODE">
+            <summary>
+            参数编码
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_NAME">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_DESC">
+            <summary>
+            参数描述
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_VALUE_SHOW_TYPE">
+            <summary>
+            参数值显示类型(下拉框、文本框、复选框等)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_VALUE_TYPE">
+            <summary>
+            参数值类型(来自于数据字典(用于值转换):整型、字符串、BOOL、FLOAT)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_VALUE">
+            <summary>
+            参数值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_VALUE_EXT">
+            <summary>
+            参数扩展值
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_VALUE_SOURCE">
+            <summary>
+            参数值来源
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CPARAM_VALUE_EXPR">
+            <summary>
+            参数校验表达式(正规则表达式，用于检验)
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CSEQ">
+            <summary>
+            参数在分组中的顺序
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CIS_SYS">
+            <summary>
+            是否系统级
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.TBL_SYS_PARAM.CREMARK">
+            <summary>
+            备注信息
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CEXCEP_CODE">
+            <summary>
+            CEXCEP_CODE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CCUSTOMER_NO">
+            <summary>
+            CCUSTOMER_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COCCUR_DATE">
+            <summary>
+            COCCUR_DATE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CITEM_NO">
+            <summary>
+            CITEM_NO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CITEM_ID">
+            <summary>
+            CITEM_ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CFEEDBACK_DATE">
+            <summary>
+            CFEEDBACK_DATE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COCCUR_PLACE">
+            <summary>
+            COCCUR_PLACE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CBAD_RATIO">
+            <summary>
+            CBAD_RATIO
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CSHIPMENT_QTY">
+            <summary>
+            CSHIPMENT_QTY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CCUSTOMER_MODEL">
+            <summary>
+            CCUSTOMER_MODEL
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CMATERIAL_PLACE">
+            <summary>
+            CMATERIAL_PLACE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CBAD_QTY">
+            <summary>
+            CBAD_QTY
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CCHECK_USER">
+            <summary>
+            CCHECK_USER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CBAD_TYPE">
+            <summary>
+            CBAD_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CNEED_DATE">
+            <summary>
+            CNEED_DATE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CDUTY_PROCESS_ID">
+            <summary>
+            CDUTY_PROCESS_ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CDUTY_PROCESS_USER">
+            <summary>
+            CDUTY_PROCESS_USER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COUT_PROCESS_ID">
+            <summary>
+            COUT_PROCESS_ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COUT_PROCESS_USER">
+            <summary>
+            COUT_PROCESS_USER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CPRODUCT_STAGE">
+            <summary>
+            CPRODUCT_STAGE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CEXCEP_PROCESS_ID">
+            <summary>
+            CEXCEP_PROCESS_ID
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CEXCEP_DESC">
+            <summary>
+            CEXCEP_DESC
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CSTATUS">
+            <summary>
+            CSTATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CREMARK">
+            <summary>
+            CREMARK
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CCUR_PROCESS">
+            <summary>
+            CCUR_PROCESS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CPRO_CAUSE_STATUS">
+            <summary>
+            CPRO_CAUSE_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COUT_CAUSE_STATUS">
+            <summary>
+            COUT_CAUSE_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CPRO_MEASURE_STATUS">
+            <summary>
+            CPRO_MEASURE_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COUT_MEASURE_STATUS">
+            <summary>
+            COUT_MEASURE_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CPRO_IMPLEMENT_STATUS">
+            <summary>
+            CPRO_IMPLEMENT_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COUT_IMPLEMENT_STATUS">
+            <summary>
+            COUT_IMPLEMENT_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CPREVENT_STATUS">
+            <summary>
+            CPREVENT_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CDATA_TYPE">
+            <summary>
+            CDATA_TYPE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CIPQA_AUDIT_MAN">
+            <summary>
+            CIPQA_AUDIT_MAN
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CIPQA_AUDIT_TIME">
+            <summary>
+            CIPQA_AUDIT_TIME
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CIPQA_AUDIT_STATUS">
+            <summary>
+            CIPQA_AUDIT_STATUS
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CIPQA_AUDIT_REMARK">
+            <summary>
+            CIPQA_AUDIT_REMARK
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CIS_SYNC_CUSTOMER">
+            <summary>
+            CIS_SYNC_CUSTOMER
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.Remark">
+            <summary>
+            Remark
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CPRO_CAUSE">
+            <summary>
+            CPRO_CAUSE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CCORRECTIVE1">
+            <summary>
+            CCORRECTIVE1
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.COUT_CAUSE">
+            <summary>
+            COUT_CAUSE
+            </summary>
+        </member>
+        <member name="P:CI.Server.Plugins.QM.CC.VM_Complaint_Details.CCORRECTIVE2">
+            <summary>
+            CCORRECTIVE2
+            </summary>
+        </member>
+        <member name="T:CI.Server.Plugins.QM.CC.PluginConsts">
+            <summary>
+            定义公共常量结构
+            </summary>
+        </member>
+    </members>
+</doc>

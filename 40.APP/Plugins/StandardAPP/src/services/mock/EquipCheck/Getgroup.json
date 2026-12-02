@@ -1,0 +1,23 @@
+{
+   
+    "data": [
+        {
+            "CGROUPNAME": "分组1",  
+            "CGROUPCODE": "1",
+            "CID": 100001
+        },
+        {
+            "CGROUPNAME": "分组2",  
+            "CGROUPCODE": "2",
+            "CID": 100002
+        },
+        {
+            "CGROUPNAME": "分组3",  
+            "CGROUPCODE": "3",
+            "CID": 100003
+        }
+    ],
+    "Success": true,
+    "TotalRows": 3,
+    "Content": "成功获取数据"
+}
